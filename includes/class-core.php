@@ -1,0 +1,65 @@
+<?php
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+if (!class_exists('CWG_Instock_Core')) {
+
+    class CWG_Instock_Core {
+
+        protected $process_mail;
+
+        public function __construct() {
+            add_action('plugins_loaded', array($this, 'initialize'));
+
+            add_action('woocommerce_product_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
+            add_action('woocommerce_variation_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
+            add_action('cwginstock_trigger_status', array($this, 'trigger_instock_status'), 999, 3);
+        }
+
+        public function initialize() {
+            $this->process_mail = new CWG_Instock_Mail_Process();
+        }
+
+        public function action_based_on_stock_status($id, $stockstatus, $obj) {
+            if ($stockstatus == 'instock') {
+                do_action('cwginstock_trigger_status', $id, $stockstatus, $obj);
+            }
+        }
+
+        public function trigger_instock_status($id, $stockstatus, $obj) {
+            //perform action or trigger dispatch process
+
+            if ($obj->is_type('variation')) {
+                $main_obj = new CWG_Instock_API(0, $id, '', 0);
+                $get_posts = apply_filters('cwginstock_trigger_status_variation', $main_obj->get_list_of_subscribers(), $id);
+                if (is_array($get_posts) && !empty($get_posts)) {
+                    foreach ($get_posts as $each_id) {
+                        $this->process_mail->push_to_queue($each_id);
+                    }
+                    $this->process_mail->save()->dispatch();
+                    $total = count($get_posts);
+                    $logger = new CWG_Instock_Logger('info', "Variation Instock Background Process started - Total: $total");
+                    $logger->record_log();
+                }
+            } else {
+                //for simple
+                $main_obj = new CWG_Instock_API($id, 0);
+                $get_posts = apply_filters('cwginstock_trigger_status_product', $main_obj->get_list_of_subscribers(), $id);
+                if (is_array($get_posts) && !empty($get_posts)) {
+                    foreach ($get_posts as $each_id) {
+                        $this->process_mail->push_to_queue($each_id);
+                    }
+                    $this->process_mail->save()->dispatch();
+                    $total = count($get_posts);
+                    $logger = new CWG_Instock_Logger('info', "Instock Background Process started - Total: $total");
+                    $logger->record_log();
+                }
+            }
+        }
+
+    }
+
+    new CWG_Instock_Core();
+}

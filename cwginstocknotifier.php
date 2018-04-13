@@ -1,0 +1,165 @@
+<?php
+
+/*
+ *
+ * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
+ * Plugin URI: http://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
+ * Description: Notify subscribed buyers when products in stock
+ * Version: 1.0
+ * Author: codewoogeek
+ * Author URI: http://codewoogeek.online
+ * Text Domain: cwginstocknotifier
+ * Domain Path: /languages
+ *
+ * @package     cwginstocknotifier
+ * @author      codewoogeek
+ * @copyright   2018 CodeWooGeek eCommerce Solutions
+ * @license     GPL-3.0+
+ * License URI: http://www.gnu.org/licenses/gpl-3.0.txt
+ * @icons used from https://www.flaticon.com/authors/roundicons
+ */
+
+if (!defined('ABSPATH')) {
+    exit; // avoid direct access to the file
+}
+
+require('includes/library/WP_Persistent_Notices.php');
+require_once 'includes/library/wp-async-request.php';
+require_once 'includes/library/wp-background-process.php';
+
+if (!class_exists('CWG_Instock_Notifier')) {
+
+    class CWG_Instock_Notifier {
+
+        /**
+         *
+         * @var string Version
+         */
+        public $version = '1.0';
+
+        /**
+         *
+         * @var instance object
+         */
+        protected static $_instance = null;
+
+        /**
+         * @see CWG_Instock_Notifier()
+         * @return object
+         */
+        public static function instance() {
+            if (is_null(self::$_instance)) {
+                self::$_instance = new self();
+            }
+            return self::$_instance;
+        }
+
+        /**
+         * @return error when this function called as it is private method
+         */
+        private function __wakeup() {
+
+        }
+
+        /**
+         * @return error when this function called as it is a private method, so clonning will be forbidden
+         */
+        private function __clone() {
+
+        }
+
+        /**
+         * construct the class
+         */
+        public function __construct() {
+            include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+            $this->avoid_header_sent();
+            $this->initialize();
+            $this->include_files();
+            $this->define_constant();
+            $this->load_plugin_textdomain();
+            add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'));
+            add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_scripts'));
+        }
+
+        /**
+         * Avoid Header already sent issue
+         */
+        public function avoid_header_sent() {
+            ob_start();
+        }
+
+        /**
+         * Include necessary files to load
+         */
+        public function include_files() {
+            include('includes/admin/class-post-type.php');
+            include('includes/frontend/class-product.php');
+            include('includes/class-ajax.php');
+            include('includes/class-core.php');
+            include('includes/class-api.php');
+            include('includes/class-mailer.php');
+            include('includes/admin/class-settings.php');
+            include('includes/class-instock-mailer.php');
+            include('includes/class-subscribe-mailer.php');
+            include('includes/class-logger.php');
+            include('includes/admin/class-extra.php');
+        }
+
+        public function initialize() {
+            require_once('includes/class-background-mail-process.php');
+        }
+
+        public function define_constant() {
+            $this->define('CWGINSTOCK_PLUGINURL', plugins_url('/', __FILE__));
+            $this->define('CWGINSTOCK_DIRNAME', basename(dirname(__FILE__)));
+            $this->define('CWGINSTOCK_FILE', __FILE__);
+        }
+
+        private function define($name, $value) {
+            if (!defined($name)) {
+                define($name, $value);
+            }
+        }
+
+        public function enqueue_scripts() {
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery'), $this->version);
+            wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version);
+            wp_register_script('cwginstock_jquery_blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version);
+            wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.css', array(), $this->version);
+            wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version);
+            wp_register_script('cwginstock_bootstrap_js', CWGINSTOCK_PLUGINURL . 'assets/js/bootstrap.min.js', array('jquery'), $this->version);
+        }
+
+        public function admin_enqueue_scripts() {
+            wp_enqueue_style('cwginstock_admin_css', CWGINSTOCK_PLUGINURL . '/assets/css/admin.css', array(), $this->version);
+        }
+
+        public function load_plugin_textdomain() {
+
+            $domain = 'cwginstocknotifier';
+            $dir = untrailingslashit(WP_LANG_DIR);
+            $locale = apply_filters('plugin_locale', get_locale(), $domain);
+
+            if ($exists = load_textdomain($domain, $dir . '/plugins/' . $domain . '-' . $locale . '.mo')) {
+                return $exists;
+            } else {
+                load_plugin_textdomain($domain, FALSE, basename(dirname(__FILE__)) . '/languages/');
+            }
+        }
+
+    }
+
+    /**
+     * @since 1.0
+     * @return object
+     */
+    function CWG_Instock_Notifier() {
+        include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+        if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
+            return CWG_Instock_Notifier::instance();
+        }
+    }
+
+    CWG_Instock_Notifier();
+}

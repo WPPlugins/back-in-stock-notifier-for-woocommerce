@@ -1,0 +1,201 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+if (!class_exists('CWG_Instock_Settings')) {
+
+    class CWG_Instock_Settings {
+
+        public function __construct() {
+            add_action('admin_menu', array($this, 'add_settings_menu'));
+            add_action('admin_init', array($this, 'register_manage_settings'));
+            add_action('admin_init', array($this, 'default_value'));
+        }
+
+        public function add_settings_menu() {
+            add_submenu_page('edit.php?post_type=cwginstocknotifier', 'Settings', 'Settings', 'manage_options', 'cwg-instock-mailer', array($this, 'manage_settings'));
+        }
+
+        public function manage_settings() {
+            echo "<div class='wrap'>";
+            settings_errors();
+            ?>
+            <form action='options.php' method='post'>
+                <h1><?php _e('WooCommerce Instock Mailer Settings', 'cwginstocknotifier'); ?></h1>
+                <?php
+                settings_fields('cwginstocknotifier_settings');
+                do_action('cwginstocksettings_before_section');
+                do_settings_sections('cwginstocknotifier_settings');
+                submit_button();
+                ?>
+            </form>
+            <?php
+            echo "</div>";
+        }
+
+        public function register_manage_settings() {
+//delete_option('csb_settings');
+            register_setting('cwginstocknotifier_settings', 'cwginstocksettings');
+            add_settings_section('cwginstock_section', __('Frontend Form', 'cwginstocknotifier'), array($this, 'section_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwg_instock_form_title', __('Title for Subscribe Form', 'cwginstocknotifier'), array($this, 'form_title'), 'cwginstocknotifier_settings', 'cwginstock_section');
+            add_settings_field('cwg_instock_form_placeholder', __('Placeholder for Email Field', 'cwginstocknotifier'), array($this, 'form_email_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section');
+            add_settings_field('cwg_instock_form_button', __('Button Label', 'cwginstocknotifier'), array($this, 'button_label'), 'cwginstocknotifier_settings', 'cwginstock_section');
+
+            add_settings_section('cwginstock_section_error', __('Message Settings', 'cwginstocknotifier'), array($this, 'error_section_heading'), 'cwginstocknotifier_settings');
+
+            add_settings_field('cwg_instock_sub_success', __('Success Subscription Message', 'cwginstocknotifier'), array($this, 'success_subscription_message'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+            add_settings_field('cwg_instock_already_exists', __('Email Already Subscribed Message', 'cwginstocknotifier'), array($this, 'email_already_subscribed'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+
+
+            add_settings_field('cwg_instock_error_email_empty', __('Email Field Empty Error', 'cwginstocknotifier'), array($this, 'empty_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+            add_settings_field('cwg_instock_error_email_invalid', __('Invalid Email Error', 'cwginstocknotifier'), array($this, 'invalid_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+
+
+            add_settings_section('cwginstock_section_mail', __('Mail Settings', 'cwginstocknotifier'), array($this, 'mail_settings_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwg_instock_success_subscription_mail', __('Enable Success Subscription Mail', 'cwginstocknotifier'), array($this, 'success_subscription_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_success_subscription_subject', __('Success Subscription Mail Subject', 'cwginstocknotifier'), array($this, 'success_subscription_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_success_subscription_message', __('Success Subscription Mail Message', 'cwginstocknotifier'), array($this, 'success_subscription_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+
+            add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'cwginstocknotifier'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'cwginstocknotifier'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'cwginstocknotifier'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+
+            do_action('cwginstock_register_settings');
+        }
+
+        public function section_heading() {
+            _e("Customize the Frontend Subscribe Form when Product become out of stock", 'cwginstocknotifier');
+        }
+
+        public function form_title() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[form_title]' value='<?php echo $options['form_title']; ?>'/>
+            <?php
+        }
+
+        public function form_email_placeholder() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[form_placeholder]' value='<?php echo $options['form_placeholder']; ?>'/>
+            <?php
+        }
+
+        public function button_label() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[button_label]' value='<?php echo $options['button_label']; ?>'/>
+            <?php
+        }
+
+        public function error_section_heading() {
+            _e("Customize Error Message and its Visibility", 'cwginstocknotifier');
+        }
+
+        public function empty_email_address() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[empty_error_message]' value='<?php echo $options['empty_error_message']; ?>'/>
+            <?php
+        }
+
+        public function invalid_email_address() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[invalid_email_error]' value='<?php echo $options['invalid_email_error']; ?>'/>
+            <?php
+        }
+
+        public function mail_settings_heading() {
+            _e('Customize Email Message and its corresponding settings', 'cwginstocknotifier');
+        }
+
+        public function success_subscription_mail() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[enable_success_sub_mail]' <?php isset($options['enable_success_sub_mail']) ? checked($options['enable_success_sub_mail'], 1) : ''; ?> value="1"/>
+            <?php
+        }
+
+        public function success_subscription_mail_subject() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[success_sub_subject]' value='<?php echo $options['success_sub_subject']; ?>'/>
+            <?php
+        }
+
+        public function success_subscription_mail_message() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <textarea rows="15" cols="50" name="cwginstocksettings[success_sub_message]"><?php echo $options['success_sub_message']; ?></textarea>
+            <?php
+        }
+
+        public function enable_instock_mail() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[enable_instock_mail]' <?php isset($options['enable_instock_mail']) ? checked($options['enable_instock_mail'], 1) : ''; ?> value="1"/>
+            <?php
+        }
+
+        public function instock_mail_subject() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[instock_mail_subject]' value='<?php echo $options['instock_mail_subject']; ?>'/>
+            <?php
+        }
+
+        public function instock_mail_message() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <textarea rows="15" cols="50" name="cwginstocksettings[instock_mail_message]"><?php echo $options['instock_mail_message']; ?></textarea>
+            <?php
+        }
+
+        public function success_subscription_message() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[success_subscription]' value='<?php echo $options['success_subscription']; ?>'/>
+            <?php
+        }
+
+        public function email_already_subscribed() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[already_subscribed]' value='<?php echo $options['already_subscribed']; ?>'/>
+            <?php
+        }
+
+        public function default_value() {
+            //delete_option('cwginstocksettings');
+            $success_subscribe_message = "Dear {subscriber_email}, <br/>"
+                    . "Thank you for subscribing/opting-in to #{product_name}. You will receive this communication occasionally.";
+            $instock_message = "Hello {email_id}, <br/>"
+                    . "Thank you for registering for {product_name} sale. {product_name} available for purchase for a limited time until stocks last. <br/> Hurry to add this product {product_name} directly to cart {cart_link}";
+            $data = apply_filters('cwginstock_default_values', array(
+                'form_title' => 'Email when stock available',
+                'form_placeholder' => 'Your Email Address',
+                'button_label' => 'Subscribe Now',
+                'empty_error_message' => 'Email Address cannot be empty',
+                'invalid_email_error' => 'Please enter valid Email Address',
+                'enable_success_sub_mail' => '1',
+                'success_sub_subject' => 'You subscribed to {product_name} at {shopname}',
+                'success_sub_message' => $success_subscribe_message,
+                'enable_instock_mail' => '1',
+                'instock_mail_subject' => 'Product {product_name} has back in stock',
+                'instock_mail_message' => $instock_message,
+                'success_subscription' => 'You have successfully subscribed, we will inform you when this product back in stock',
+                'already_subscribed' => 'Seems like you have already subscribed to this product',
+            ));
+
+            if (is_array($data) && !empty($data)) {
+                add_option('cwginstocksettings', $data);
+            }
+            do_action('cwginstock_settings_default');
+        }
+
+    }
+
+    new CWG_Instock_Settings();
+}
