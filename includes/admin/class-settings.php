@@ -42,6 +42,8 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwg_instock_form_placeholder', __('Placeholder for Email Field', 'cwginstocknotifier'), array($this, 'form_email_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section');
             add_settings_field('cwg_instock_form_button', __('Button Label', 'cwginstocknotifier'), array($this, 'button_label'), 'cwginstocknotifier_settings', 'cwginstock_section');
 
+            add_settings_section('cwginstock_section_visibility', __('Visibility Settings', 'cwginstocknotifier'), array($this, 'visibility_section_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'cwginstocknotifier'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_section('cwginstock_section_error', __('Message Settings', 'cwginstocknotifier'), array($this, 'error_section_heading'), 'cwginstocknotifier_settings');
 
             add_settings_field('cwg_instock_sub_success', __('Success Subscription Message', 'cwginstocknotifier'), array($this, 'success_subscription_message'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
@@ -86,6 +88,17 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <input type='text' style='width: 400px;' name='cwginstocksettings[button_label]' value='<?php echo $options['button_label']; ?>'/>
+            <?php
+        }
+
+        public function visibility_section_heading() {
+            _e("Visibility Settings for Subscriber Form Frontend", 'cwginstocknotifier');
+        }
+
+        public function hide_form_for_guest() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[hide_form_guests]' <?php isset($options['hide_form_guests']) ? checked($options['hide_form_guests'], 1) : ''; ?> value="1"/>
             <?php
         }
 

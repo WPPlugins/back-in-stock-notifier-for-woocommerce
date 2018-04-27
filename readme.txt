@@ -1,6 +1,6 @@
 === Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro ===
 Contributors: codewoogeek
-Tags: back in stock, back in stock notifier, ecommerce, out of stock waitlist, product waitlist subscription, waitlist, woocommerce, woocommerce availability, woocommerce back in stock, woocommerce waitlist, wordpress waitlist, in stock, in stock notify, waitinglist, waitlist, woocommerce, woocommerce in stock, woocommerce in stock mailer, woocommerce mailer, woocommerce notify, woocommerce product waitlist, woocommerce stock, woocommerce subscription, woocommerce waitinglist, woocommerce waitlist
+Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: http://codewoogeek.online
 Requires at least: 4.7
 Tested up to: 4.9.5
@@ -9,16 +9,47 @@ Stable tag: trunk
 License: GPL-3.0+
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
-Automatically send mail to your subscribers when Product Back In Stock - Supported Product Types are Simple/Variable/Grouped/Simple Subscription and Variable Subscription.
+Automatically send mails to your subscribers when Product Back In Stock - Supported Product Types are Simple/Variable/Grouped/Simple Subscription and Variable Subscription.
 
 == Description ==
-<strong>Back In Stock Notifier</strong> is the Free Premium Plugin. It will send a mail automatically to the subscribed users when product back in stock. We support <strong>Simple Product/ Variable Product/ Grouped Product/ Subscription Product</strong> as well.
+<strong>Back In Stock Notifier</strong> is a WooCommerce Waitlist Pro Plugin which displays the Email Subscription form in frontend when a product is Out of Stock. When Product Back in Stock, this plugin will notifies the subscribers by email in a background process. Many of the existing plugins are loop through the subscribers to send mail so here there is many chance it will either fail/timeout. This plugin is designed to overcome this problem by sending a mail using background process, so that it will not fail till the completion of loop, by this you can turn your subscribers to customers.
+
+== Supported Product Types of WooCommerce == 
+<ul>
+<li>Simple</li>
+<li>Variable</li>
+<li>Grouped</li>
+<li>Simple Subscription</li>
+<li>Variable Subscription</li>
+</ul>
 
 We designed this product to manage subscribers in one place and what happen if we send instock mail for 10000+ subscribers, definitely server will crash or timeout issue/sometime duplicate mail to be sent to the subscribers.
 
 We designed this plugin to overcome this situation by sending a mail in a background means asynchronous way so that mail will be sent to the respective user without any issue.
 
-We designed the frontend subscribe form based on bootstrap and hence it is responsive. There is no restriction behind core functionality and it is absolutely free.
+== Features ==
+<ul>
+ 	<li><strong>Advanced Waitlist Plugin for WooCommerce</strong>.</li>
+ 	<li>Shows the <strong>Email Subscription Form</strong> when Product is Out of Stock.</li>
+ 	<li><strong>Automatically notify by email</strong> when product comes <strong>Back In Stock</strong>.</li>
+ 	<li>Works with <strong>Simple Product, Variable Product, Grouped Product, Simple Subscription and Variable Subscription (Product Level and Variant Level)</strong>.</li>
+ 	<li><strong>Turn the interested visitors into customers</strong> using the Back In Stock Notifier.</li>
+ 	<li>Works for both <strong>Guests and Members</strong>.</li>
+ 	<li>For Members their <strong>Email Id is pre-filled in the Subscription Form</strong>.</li>
+ 	<li><strong>Duplicate Email Id checked for each Product</strong> and hence the same Email Id will not be duplicated for the same Product Notify List.</li>
+ 	<li><strong>Error Message customization</strong> options.</li>
+ 	<li><strong>Mail subject and message are customizable</strong> in Admin Settings.</li>
+ 	<li><strong>Translation Ready</strong>.</li>
+ 	<li><strong>ADD-ON $5.00: WPML Compatible</strong>.</li>
+ 	<li><strong>ADD-ON $5.00: Subscription Mail with Unsubscribe Option.</li>
+ 	<li><strong>Subscribed Email Ids</strong> can be <strong>deleted from the backend</strong>.</li>
+ 	<li><strong>ADD-ON $5.00: Ban Email Ids and Domains</strong>.</li>
+ 	<li><strong>ADD-ON $5.00: Custom CSS to customize frontend Subscriber Form</strong>.</li>
+ 	<li><strong>ADD-ON $5.00: Export Waitlist as CSV file</strong>.</li>
+ 	<li>Notification Mails are <strong>highly customizable</strong>.</li>
+ 	<li><strong>Works out of the box</strong>.</li>
+ 	<li><strong>Simple and Easy to use</strong>.</li>
+</ul>
 
 == Extensions ==
 We keep support this plugin based on our paid extensions. Anyone can afford to buy our extensions as it is only <strong>$5.00  </strong>and it can be used for your unlimited sites(we don't have any restrictions). Our Add-ons will add value to the core product.
@@ -34,26 +65,30 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
 </ol>
 &nbsp;
 
-<a href="https://codewoogeek.online/shop/back-in-stock-notifier/wpml/"><strong>WPML - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro</strong></a>
+[<strong>WPML - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/wpml/)
 
 This Addon is based on WPML, for sending a mail to your subscribed user based on their language will has more potential rather than sending from site language. If you are already using WPML then you already knows the pros. After activation, this plugin will register <strong>admin_texts_cwginstocknotifiersettings </strong>for string translation. Then we pick the subscriber current language, check the translated text available for that language and finally we mail to the corresponding user. This Addon is necessary when you want to make use of WPML.
 
-<a href="https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/"><strong>Unsubscribe - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro</strong></a>
+[<strong>Unsubscribe - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/)
 
 If you subscribed wrongly to the product/someone wrongly subscribed to the product without your notice, using this addon anytime that user can unsubscribe from the list. For All Members(guests as well) Success Subscriber mail will have unsubscribe link (using our shortcode). For members they can anytime unsubscribe from their my account which has subscribed lists.
 
-<a href="https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/"><strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a>
+[<strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/)
 
 This Add-on gives great value to the core and it blocks disposable email domains/public email domains also specific email addresses. Website like mailinator etc.. will allow to create the email and subscribe to the product and hence this will give one more check with email address to avoid fake domains being subscribed.
 
-<a href="https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/"><strong>Export CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro</strong></a>
+[<strong>Export CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/)
 
 Export your subscriber lists to CSV data, where it can be used for your records/you can use those email ids for promotional emails/ subscribe to the newsletter etc. As soon as the plugin active Export CSV button will appear above the list table of Subscribers and by click the button will export the csv data
 
-<a href="https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/"><strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro</strong></a>
+[<strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/)
 
 Everyone want to customize their subscriber form, by the way they want an easy method to design. Using this Addon we designed the settings to customize the subscriber form like Color/Size/ and with Custom CSS. This addon will very much helpful to others without customize css files.
 
+
+== Support ==
+
+You can contact us via support Forum of WordPress or by creating a support ticket from our site https://codewoogeek.online/ 
 
 == Installation ==
 
@@ -87,5 +122,8 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.1
+- Form Visibility for Guests
+
 Version 1.0
 - Initial Release

@@ -3,7 +3,7 @@
     <type>org.netbeans.modules.php.project</type>
     <configuration>
         <data xmlns="http://www.netbeans.org/ns/php-project/1">
-            <name>Instock Notifier</name>
+            <name>Back In Stock Notifier for WooCommerce</name>
         </data>
     </configuration>
 </project>
