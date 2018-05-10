@@ -1,13 +1,13 @@
 === Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro ===
 Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
-Donate link: http://codewoogeek.online
+Donate link: https://codewoogeek.online
 Requires at least: 4.7
 Tested up to: 4.9.5
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPL-3.0+
-License URI: http://www.gnu.org/licenses/gpl-3.0.txt
+License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
 Automatically send mails to your subscribers when Product Back In Stock - Supported Product Types are Simple/Variable/Grouped/Simple Subscription and Variable Subscription.
 
@@ -88,7 +88,7 @@ Everyone want to customize their subscriber form, by the way they want an easy m
 
 == Support ==
 
-You can contact us via support Forum of WordPress or by creating a support ticket from our site https://codewoogeek.online/ 
+You can contact us via support Forum of WordPress or by creating a support ticket from our site [https://codewoogeek.online/](https://codewoogeek.online/) 
 
 == Installation ==
 
@@ -122,8 +122,15 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.3
+New: Subscriber Bubble Count in Admin Menu
+
+Version 1.2
+Fix: CSS Override
+Fix: Block UI keep loading issue on subscribe
+
 Version 1.1
-- Form Visibility for Guests
+New: Form Visibility for Guests
 
 Version 1.0
 - Initial Release

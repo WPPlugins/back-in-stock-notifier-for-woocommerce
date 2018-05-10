@@ -86,8 +86,10 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                         <div class="form-group center-block" style="text-align:center;">
                                             <input type="submit" style="width:100%; padding-top:5px; background:skyblue; color:white;" name="cwgstock_submit" class="cwgstock_button" value="<?php echo $button_label; ?>"/>
                                         </div>
+
+                                        <div class="cwgstock_output"></div>
                                     </div>
-                                    <div class="cwgstock_output"></div>
+
                                 </div>
                             </div>
                         </div>

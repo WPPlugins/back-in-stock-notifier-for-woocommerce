@@ -36,6 +36,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
             // Bulk action unset edit
             add_filter('bulk_actions-edit-cwginstocknotifier', array($this, 'remove_from_bulk_actions'));
+
+            add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
         }
 
         /**
@@ -121,6 +123,23 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 'show_in_admin_status_list' => true,
                 'label_count' => _n_noop('Purchased <span class="count">(%s)</span>', 'Purchased <span class="count">(%s)</span>'),
             ));
+        }
+
+        public function display_subscribers_count() {
+            global $menu;
+            $count_posts = wp_count_posts('cwginstocknotifier');
+            $count = $count_posts->cwg_subscribed;
+            if ($count >= 1) {
+                foreach ($menu as $key => $value) {
+
+                    if ($menu[$key][2] == 'edit.php?post_type=cwginstocknotifier') {
+
+                        $menu[$key][0] .= ' <span class="update-plugins"><span class="plugin-count">' . $count . '</span></span>';
+
+                        return;
+                    }
+                }
+            }
         }
 
         public function add_columns($columns) {

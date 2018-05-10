@@ -18,7 +18,6 @@ function cwginstock_isEmail(email) {
 jQuery(function () {
 
     jQuery(document).on('click', '.cwgstock_button', function () {
-        jQuery(document).ajaxStart(jQuery.blockUI({message: null})).ajaxStop(jQuery.unblockUI);
         var email_id = jQuery('.cwgstock_email').val();
         if (email_id == '') {
             jQuery('.cwgstock_output').fadeIn();
@@ -31,6 +30,8 @@ jQuery(function () {
                 jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + invalidemail + "</div>");
                 return false;
             }
+
+            // jQuery(document).ajaxStart().ajaxStop(jQuery.unblockUI);
             var data = {
                 action: 'cwginstock_product_subscribe',
                 product_id: product_id,
@@ -40,7 +41,7 @@ jQuery(function () {
                 security: security,
                 dataobj: cwginstock,
             };
-
+            jQuery.blockUI({message: null});
             jQuery.ajax({
                 type: "post",
                 url: ajaxurl,
@@ -48,14 +49,14 @@ jQuery(function () {
                 success: function (msg) {
                     jQuery('.cwgstock_output').fadeIn(2000);
                     jQuery('.cwgstock_output').html(msg);
-
+                    jQuery.unblockUI();
                 },
                 error: function (request, status, error) {
                     if (request.responseText === '-1' || request.responseText === -1) {
                         jQuery('.cwgstock_output').fadeIn(2000);
                         jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + security_error + "</div>");
-
                     }
+                    jQuery.unblockUI();
                 }
             });
         }

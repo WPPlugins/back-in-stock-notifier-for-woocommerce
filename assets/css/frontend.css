@@ -1,0 +1,13 @@
+.cwginstock-panel-heading h4 {
+    color:#fff;
+}
+
+.center-block {
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
