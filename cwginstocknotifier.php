@@ -5,7 +5,7 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products in stock
- * Version: 1.3
+ * Version: 1.4
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
@@ -35,7 +35,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.3';
+        public $version = '1.4';
 
         /**
          *
@@ -74,9 +74,9 @@ if (!class_exists('CWG_Instock_Notifier')) {
         public function __construct() {
             include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
             $this->avoid_header_sent();
+            $this->define_constant();
             $this->initialize();
             $this->include_files();
-            $this->define_constant();
             $this->load_plugin_textdomain();
             add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'));
             add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_scripts'));
@@ -114,6 +114,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             $this->define('CWGINSTOCK_PLUGINURL', plugins_url('/', __FILE__));
             $this->define('CWGINSTOCK_DIRNAME', basename(dirname(__FILE__)));
             $this->define('CWGINSTOCK_FILE', __FILE__);
+            $this->define('CWGSTOCKPLUGINBASENAME', plugin_basename(__FILE__));
         }
 
         private function define($name, $value) {

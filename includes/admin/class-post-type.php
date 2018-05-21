@@ -38,6 +38,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             add_filter('bulk_actions-edit-cwginstocknotifier', array($this, 'remove_from_bulk_actions'));
 
             add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
+
+            add_filter('plugin_action_links_' . CWGSTOCKPLUGINBASENAME, array($this, 'plugin_action_links'));
         }
 
         /**
@@ -349,10 +351,16 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             return $actions;
         }
 
+        public function plugin_action_links($links) {
+            $action_links = array(
+                'settings' => '<a href="' . esc_url(get_admin_url(null, 'edit.php?post_type=cwginstocknotifier&page=cwg-instock-mailer')) . '">Settings</a>',
+                'add-ons' => '<a href="' . esc_url(get_admin_url(null, 'edit.php?post_type=cwginstocknotifier&page=cwg-instock-extensions')) . '">Add-ons</a>',
+                'support' => '<a href="https://codewoogeek.online" target="_blank">Custom Development and Support</a>',
+            );
+            return array_merge($action_links, $links);
+        }
+
     }
 
     new CWG_Instock_Post_Type();
 }
-
-
-

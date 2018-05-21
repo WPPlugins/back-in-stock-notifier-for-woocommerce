@@ -122,6 +122,10 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.4
+Fix: Debug Notice - session had already been started - ignoring session_start()
+Tweak: Added Quick Links to Settings Page in Plugin Actions
+
 Version 1.3
 New: Subscriber Bubble Count in Admin Menu
 

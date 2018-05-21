@@ -53,7 +53,9 @@ if (!class_exists('WP_Persistent_Notices')) {
         public function admin_init() {
             // add a filter and that returns true to replace or prevent the session initialization functionality
             if (!apply_filters('wp_persistent_notices_replace_initialization', false)) {
-                session_start();
+                if (!isset($_SESSION)) {
+                    session_start();
+                }
             }
         }
 
