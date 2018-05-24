@@ -30,11 +30,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             $get_option = get_option('cwginstocksettings');
             $check_visibility = isset($get_option['hide_form_guests']) && $get_option['hide_form_guests'] != '' && !is_user_logged_in() ? false : true;
             if ($check_visibility) {
-                wp_enqueue_script('jquery');
-                wp_enqueue_script('cwginstock_jquery_blockui');
-                wp_enqueue_style('cwginstock_frontend_css');
-                wp_enqueue_style('cwginstock_bootstrap');
-                wp_enqueue_script('cwginstock_bootstrap_js');
+
                 //wp_enqueue_script('cwginstock_jquery_validation');
                 do_action('cwg_instock_before_subscribe_form');
                 $product_id = $product->get_id();
@@ -43,21 +39,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                 } else {
                     $variation_id = 0;
                 }
-
-                $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'cwginstocknotifier');
-                $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'cwginstocknotifier');
-                $translation_array = apply_filters('cwginstock_localization_array', array(
-                    'ajax_url' => admin_url('admin-ajax.php'),
-                    'product_id' => $product_id,
-                    'variation_id' => $variation_id,
-                    'user_id' => get_current_user_id(),
-                    'security' => wp_create_nonce('product_id-' . $product_id),
-                    'security_error' => __("Something went wrong, please try after sometime", 'cwginstocknotifier'),
-                    'empty_email' => $get_empty_msg,
-                    'invalid_email' => $invalid_msg,
-                ));
-                wp_localize_script('cwginstock_js', 'cwginstock', $translation_array);
-                wp_enqueue_script('cwginstock_js');
+                $security = wp_create_nonce('codewoogeek-product_id-' . $product_id);
                 ob_start();
                 $placeholder = isset($get_option['form_placeholder']) && $get_option['form_placeholder'] != '' ? $get_option['form_placeholder'] : __('Your Email Address', 'cwginstocknotifier');
                 $button_label = isset($get_option['button_label']) && $get_option['button_label'] != '' ? $get_option['button_label'] : __('Subscribe Now', 'cwginstocknotifier');
@@ -83,8 +65,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                             <input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php echo $placeholder; ?>" value="<?php echo $email; ?>" />
                                         </div>
                                         <?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
+                                        <input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo $product_id; ?>"/>
+                                        <input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo $variation_id; ?>"/>
+                                        <input type="hidden" class="cwg-security" name="cwg-security" value="<?php echo $security; ?>"/>
                                         <div class="form-group center-block" style="text-align:center;">
-                                            <input type="submit" style="width:100%; padding-top:5px; background:skyblue; color:white;" name="cwgstock_submit" class="cwgstock_button" value="<?php echo $button_label; ?>"/>
+                                            <input type="submit" style="width:100%;padding-top:5px;background:skyblue;color:white;" name="cwgstock_submit" class="cwgstock_button" value="<?php echo $button_label; ?>"/>
                                         </div>
 
                                         <div class="cwgstock_output"></div>

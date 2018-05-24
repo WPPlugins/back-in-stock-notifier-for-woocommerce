@@ -5,7 +5,7 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products in stock
- * Version: 1.4
+ * Version: 1.5
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
@@ -35,7 +35,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.4';
+        public $version = '1.5';
 
         /**
          *
@@ -124,12 +124,35 @@ if (!class_exists('CWG_Instock_Notifier')) {
         }
 
         public function enqueue_scripts() {
-            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery'), $this->version);
-            wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version);
-            wp_register_script('cwginstock_jquery_blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version);
-            wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.css', array(), $this->version);
-            wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version);
-            wp_register_script('cwginstock_bootstrap_js', CWGINSTOCK_PLUGINURL . 'assets/js/bootstrap.min.js', array('jquery'), $this->version);
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery'), $this->version, false);
+            wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version, false);
+            wp_register_script('cwginstock_jquery_blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, false);
+            wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.css', array(), $this->version, false);
+            wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
+            wp_register_script('cwginstock_bootstrap_js', CWGINSTOCK_PLUGINURL . 'assets/js/bootstrap.min.js', array('jquery'), $this->version, false);
+
+
+            $get_option = get_option('cwginstocksettings');
+            $check_visibility = isset($get_option['hide_form_guests']) && $get_option['hide_form_guests'] != '' && !is_user_logged_in() ? false : true;
+            if ($check_visibility) {
+                wp_enqueue_script('jquery');
+                wp_enqueue_script('cwginstock_jquery_blockui');
+                wp_enqueue_style('cwginstock_frontend_css');
+                wp_enqueue_style('cwginstock_bootstrap');
+                wp_enqueue_script('cwginstock_bootstrap_js');
+
+                $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'cwginstocknotifier');
+                $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'cwginstocknotifier');
+                $translation_array = apply_filters('cwginstock_localization_array', array(
+                    'ajax_url' => admin_url('admin-ajax.php'),
+                    'user_id' => get_current_user_id(),
+                    'security_error' => __("Something went wrong, please try after sometime", 'cwginstocknotifier'),
+                    'empty_email' => $get_empty_msg,
+                    'invalid_email' => $invalid_msg,
+                ));
+                wp_localize_script('cwginstock_js', 'cwginstock', $translation_array);
+                wp_enqueue_script('cwginstock_js');
+            }
         }
 
         public function admin_enqueue_scripts() {

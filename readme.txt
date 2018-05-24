@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 4.9.5
+Tested up to: 4.9.6
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPL-3.0+
@@ -122,6 +122,13 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5
+Fix: Bootstrap CSS override Theme CSS
+Tweak: Code Revamped
+Tweak: Block UI for only subscribe box instead of page
+New: Quick View Compatibility
+
+
 Version 1.4
 Fix: Debug Notice - session had already been started - ignoring session_start()
 Tweak: Added Quick Links to Settings Page in Plugin Actions

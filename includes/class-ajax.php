@@ -20,7 +20,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 $obj = new CWG_Instock_API();
                 $post_data = $obj->post_data_validation($_POST);
                 $product_id = $post_data['product_id'];
-                check_ajax_referer('product_id-' . $product_id, 'security');
+                check_ajax_referer('codewoogeek-product_id-' . $product_id, 'security');
                 //for success
                 do_action('cwginstock_ajax_data', $post_data);
                 $get_option = get_option('cwginstocksettings');
