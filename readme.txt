@@ -122,6 +122,10 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.1
+Fix: Bootstrap JS Conflict
+Tweak: Code Improvement for enqueue script
+
 Version 1.5
 Fix: Bootstrap CSS override Theme CSS
 Tweak: Code Revamped

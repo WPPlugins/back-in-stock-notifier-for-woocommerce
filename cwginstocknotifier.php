@@ -5,11 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products in stock
- * Version: 1.5
+ * Version: 1.5.1
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
  * Domain Path: /languages
+ * WC requires at least: 2.2.0
+ * WC tested up to: 3.4.0
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -35,7 +37,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.5';
+        public $version = '1.5.1';
 
         /**
          *
@@ -78,7 +80,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             $this->initialize();
             $this->include_files();
             $this->load_plugin_textdomain();
-            add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'));
+            add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'), 999);
             add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_scripts'));
         }
 
@@ -123,23 +125,27 @@ if (!class_exists('CWG_Instock_Notifier')) {
             }
         }
 
+        public function check_script_is_already_loaded($handle, $list = 'enqueued') {
+            return wp_script_is($handle, $list);
+        }
+
         public function enqueue_scripts() {
             wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery'), $this->version, false);
             wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version, false);
-            wp_register_script('cwginstock_jquery_blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, false);
+            $check_already_enqueued = $this->check_script_is_already_loaded('jquery-blockui');
+            if (!$check_already_enqueued) {
+                wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, false);
+            }
             wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
-            wp_register_script('cwginstock_bootstrap_js', CWGINSTOCK_PLUGINURL . 'assets/js/bootstrap.min.js', array('jquery'), $this->version, false);
-
 
             $get_option = get_option('cwginstocksettings');
             $check_visibility = isset($get_option['hide_form_guests']) && $get_option['hide_form_guests'] != '' && !is_user_logged_in() ? false : true;
             if ($check_visibility) {
                 wp_enqueue_script('jquery');
-                wp_enqueue_script('cwginstock_jquery_blockui');
+                wp_enqueue_script('jquery-blockui');
                 wp_enqueue_style('cwginstock_frontend_css');
                 wp_enqueue_style('cwginstock_bootstrap');
-                wp_enqueue_script('cwginstock_bootstrap_js');
 
                 $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'cwginstocknotifier');
                 $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'cwginstocknotifier');
@@ -164,7 +170,6 @@ if (!class_exists('CWG_Instock_Notifier')) {
             $domain = 'cwginstocknotifier';
             $dir = untrailingslashit(WP_LANG_DIR);
             $locale = apply_filters('plugin_locale', get_locale(), $domain);
-
             if ($exists = load_textdomain($domain, $dir . '/plugins/' . $domain . '-' . $locale . '.mo')) {
                 return $exists;
             } else {
