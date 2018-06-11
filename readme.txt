@@ -9,9 +9,12 @@ Stable tag: trunk
 License: GPL-3.0+
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
-Automatically send mails to your subscribers when Product Back In Stock - Supported Product Types are Simple/Variable/Grouped/Simple Subscription and Variable Subscription.
+Automatically send mails to your subscribers when Product Back In Stock - Supported Product Types are Simple,Variable,Grouped,Simple Subscription and Variable Subscription.
 
 == Description ==
+
+[<strong>Live Demo</strong>](https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/)
+
 <strong>Back In Stock Notifier</strong> is a WooCommerce Waitlist Pro Plugin which displays the Email Subscription form in frontend when a product is Out of Stock. When Product Back in Stock, this plugin will notifies the subscribers by email in a background process. Many of the existing plugins are loop through the subscribers to send mail so here there is many chance it will either fail/timeout. This plugin is designed to overcome this problem by sending a mail using background process, so that it will not fail till the completion of loop, by this you can turn your subscribers to customers.
 
 == Supported Product Types of WooCommerce == 
@@ -37,6 +40,7 @@ We designed this plugin to overcome this situation by sending a mail in a backgr
  	<li>Works for both <strong>Guests and Members</strong>.</li>
  	<li>For Members their <strong>Email Id is pre-filled in the Subscription Form</strong>.</li>
  	<li><strong>Duplicate Email Id checked for each Product</strong> and hence the same Email Id will not be duplicated for the same Product Notify List.</li>
+	<li><strong>Option to Show Waitlist Subscribe Form on Back Orders</strong></li>
  	<li><strong>Error Message customization</strong> options.</li>
  	<li><strong>Mail subject and message are customizable</strong> in Admin Settings.</li>
  	<li><strong>Translation Ready</strong>.</li>
@@ -122,6 +126,10 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.2
+New: Option to show Subscribe Form on Back Order
+Tweak: Added WooCommerce Compatibility 2.6.x
+
 Version 1.5.1
 Fix: Bootstrap JS Conflict
 Tweak: Code Improvement for enqueue script

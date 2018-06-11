@@ -28,8 +28,13 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             return apply_filters('cwginstock_from_name', get_option('woocommerce_email_from_name', $from_name));
         }
 
+        public function format_data($message) {
+            $replace = html_entity_decode($message);
+            return $replace;
+        }
+
         public function get_subject() {
-            return apply_filters('cwgsubscribe_subject', do_shortcode($this->replace_shortcode($this->get_subject)), $this->subscriber_id);
+            return apply_filters('cwgsubscribe_subject', $this->format_data(do_shortcode($this->replace_shortcode($this->get_subject))), $this->subscriber_id);
         }
 
         public function get_message() {
@@ -66,7 +71,6 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             $to = $this->email;
             $from_name = $this->from_name();
             $from_email = $this->from_email();
-
 
             $headers[] = "From: $from_name<$from_email>";
             $headers[] = "Content-Type: text/html; charset=UTF-8";

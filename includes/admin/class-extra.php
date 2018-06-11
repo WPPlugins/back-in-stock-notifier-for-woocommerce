@@ -58,6 +58,38 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
                     width:200px;
                 }
 
+                .pricetag{
+                    white-space:nowrap;
+                    position:relative;
+                    margin:0 5px 0 10px;
+                    displaY:inline-block;
+                    height:25px;
+                    border-radius: 0 5px 5px 0;
+                    padding: 0 25px 0 15px;
+                    background:green;
+                    border: 0 solid green;
+                    border-top-width:1px;
+                    border-bottom-width:1px;
+                    color:#fff;
+                    line-height:23px;
+                }
+
+                .pricetag:before{
+                    position:absolute;
+                    content:"\25CF";
+                    color:white;
+                    text-shadow: 0 0 1px #333;
+                    font-size:11px;
+                    line-height:0px;
+                    text-indent:12px;
+                    left:-15px;
+                    width: 1px;
+                    height:0px;
+                    border-right:14px solid green;
+                    border-top:  13px solid transparent;
+                    border-bottom:  13px solid transparent;
+                }
+
             </style>
             <?php
             $this->display_as_html();
@@ -65,6 +97,7 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 
         public function display_as_html() {
             $array_of_extensions = array(
+                'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/',
                 'WPML - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/wpml/',
                 'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/',
                 'Ban Email Domains and Email Addresses - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/',
@@ -97,7 +130,9 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
                 </ol>
 
                 <?php
+                $i = 1;
                 foreach ($array_of_extensions as $name => $url) {
+
                     $final_url = $url != '' ? $url : 'http://codewoogeek.online/product-category/back-in-stock-notifier/';
                     ?>
 
@@ -108,14 +143,26 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
                                     <?php echo $name; ?>
                                 </span>
                                 <?php if ($url != '') { ?>
+                                    <?php if ($i == 1) { ?>
+                                        <span class="pricetag">$20.00</span>
+                                    <?php } ?>
                                     <span class="cwg-addon-bottom" style="font-weight:bold;">
-                                        <?php echo get_submit_button('Unlimited Sites for $5.00'); ?>
+
+                                        <?php
+                                        if ($i == 1) {
+                                            $text = "Unlimited Sites for $20.00";
+                                        } else {
+                                            $text = "Unlimited Sites for $5.00";
+                                        }
+                                        echo get_submit_button($text);
+                                        ?>
                                     </span>
                                 <?php } ?>
                             </span>
                         </a>
                     </div>
                     <?php
+                    $i++;
                 }
                 ?>
                 <div class="clear"></div>

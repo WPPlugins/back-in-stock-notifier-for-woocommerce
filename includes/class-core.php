@@ -22,7 +22,7 @@ if (!class_exists('CWG_Instock_Core')) {
             $this->process_mail = new CWG_Instock_Mail_Process();
         }
 
-        public function action_based_on_stock_status($id, $stockstatus, $obj) {
+        public function action_based_on_stock_status($id, $stockstatus, $obj = '') {
             if ($stockstatus == 'instock') {
                 do_action('cwginstock_trigger_status', $id, $stockstatus, $obj);
             }
@@ -30,7 +30,9 @@ if (!class_exists('CWG_Instock_Core')) {
 
         public function trigger_instock_status($id, $stockstatus, $obj) {
             //perform action or trigger dispatch process
-
+            if (!$obj) {
+                $obj = wc_get_product($id);
+            }
             if ($obj->is_type('variation')) {
                 $main_obj = new CWG_Instock_API(0, $id, '', 0);
                 $get_posts = apply_filters('cwginstock_trigger_status_variation', $main_obj->get_list_of_subscribers(), $id);

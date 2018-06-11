@@ -19,9 +19,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         }
 
         public function display_subscribe_box($product, $variation = array()) {
-            if (!$variation && !$product->is_in_stock()) {
+            $get_option = get_option('cwginstocksettings');
+            $visibility_backorder = isset($get_option['show_on_backorders']) && $get_option['show_on_backorders'] == '1' ? true : false;
+            if (!$variation && !$product->is_in_stock() || ((!$variation && (($product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1)) || $product->is_on_backorder(1)) && $visibility_backorder))) {
                 return $this->html_subscribe_form($product);
-            } elseif ($variation && !$variation->is_in_stock()) {
+            } elseif ($variation && !$variation->is_in_stock() || (($variation && (($variation->managing_stock() && $variation->backorders_allowed() && $variation->is_on_backorder(1)) || $variation->is_on_backorder(1)) && $visibility_backorder))) {
                 return $this->html_subscribe_form($product, $variation);
             }
         }

@@ -27,8 +27,13 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             return apply_filters('cwginstock_from_name', get_option('woocommerce_email_from_name', $from_name));
         }
 
+        public function format_data($message) {
+            $replace = html_entity_decode($message);
+            return $replace;
+        }
+
         public function get_subject() {
-            return apply_filters('cwginstock_subject', do_shortcode($this->replace_shortcode($this->get_subject)), $this->subscriber_id);
+            return apply_filters('cwginstock_subject', $this->format_data(do_shortcode($this->replace_shortcode($this->get_subject))), $this->subscriber_id);
         }
 
         public function get_message() {
