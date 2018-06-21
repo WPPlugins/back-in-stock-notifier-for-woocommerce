@@ -9,6 +9,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function __construct() {
             add_action('woocommerce_simple_add_to_cart', array($this, 'display_in_simple_product'), 31);
+            add_action('woocommerce_after_variations_form', array($this, 'display_in_no_variation_product'));
             add_action('woocommerce_grouped_add_to_cart', array($this, 'display_in_simple_product'), 32);
             add_filter('woocommerce_available_variation', array($this, 'display_in_variation'), 10, 3);
         }
@@ -16,6 +17,16 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         public function display_in_simple_product() {
             global $product;
             echo $this->display_subscribe_box($product);
+        }
+
+        public function display_in_no_variation_product() {
+            global $product;
+            // Get Available variations?
+            $get_variations = count($product->get_children()) <= apply_filters('woocommerce_ajax_variation_threshold', 30, $product);
+            $get_variations = $get_variations ? $product->get_available_variations() : false;
+            if (!$get_variations) {
+                echo $this->display_subscribe_box($product);
+            }
         }
 
         public function display_subscribe_box($product, $variation = array()) {

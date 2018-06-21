@@ -126,6 +126,9 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.3
+Tweak: Subscribe Form Display by default on no variation Variable Product
+ 
 Version 1.5.2
 New: Option to show Subscribe Form on Back Order
 Tweak: Added WooCommerce Compatibility 2.6.x
