@@ -264,8 +264,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
         public function manage_row_actions($actions, $post) {
             $post_status = get_post_status($post->ID);
-            if ($post->post_type == 'cwginstocknotifier' && $post_status != 'trash') {
-                $newactions = array();
+            $newactions = array();
+            $check_gdpr_eraser = get_post_meta($post->ID, 'cwginstock_subscriber_personal_data_deleted', true);
+
+            if ($post->post_type == 'cwginstocknotifier' && $post_status != 'trash' && $check_gdpr_eraser != 'yes') {
+
                 $post_id = intval($post->ID);
                 $newactions['id'] = "<span class='id' style='color:#a0a0a0;'>" . __('ID:', 'cwginstocknotifier') . " $post_id" . "</span>";
                 /*
@@ -285,7 +288,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
                 $newactions['trash'] = $actions['trash'];
                 return apply_filters('cwginstocknotifier_row_actions', $newactions);
+            } elseif ($post_status != 'trash') {
+                $newactions['trash'] = $actions['trash'];
+                $actions = $newactions;
             }
+
             return $actions;
         }
 

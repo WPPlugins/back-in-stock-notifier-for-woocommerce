@@ -126,6 +126,9 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.4
+New: GDPR Support Export/Erase Personal Data
+
 Version 1.5.3
 Tweak: Subscribe Form Display by default on no variation Variable Product
  
