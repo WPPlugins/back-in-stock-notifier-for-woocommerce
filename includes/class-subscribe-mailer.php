@@ -78,6 +78,7 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message(), $headers);
 
             do_action('cwg_instock_after_subscribe_mail', $to, $this->subscriber_id);
+            do_action('cwg_instock_mail_send_as_copy', $to, $this->get_subject(), $this->format_html_message(), $headers);
             if ($sendmail) {
                 do_action('cwg_subscribe_mail_sent_success', $this->subscriber_id);
                 return true;

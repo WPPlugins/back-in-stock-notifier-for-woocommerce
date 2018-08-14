@@ -82,7 +82,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                         <input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo $variation_id; ?>"/>
                                         <input type="hidden" class="cwg-security" name="cwg-security" value="<?php echo $security; ?>"/>
                                         <div class="form-group center-block" style="text-align:center;">
-                                            <input type="submit" style="width:100%;padding-top:5px;background:skyblue;color:white;" name="cwgstock_submit" class="cwgstock_button" value="<?php echo $button_label; ?>"/>
+                                            <input type="submit" style="width:100%;padding-top:5px;background:skyblue;color:white;" name="cwgstock_submit" class="cwgstock_button" <?php echo apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id); ?> value="<?php echo $button_label; ?>"/>
                                         </div>
 
                                         <div class="cwgstock_output"></div>

@@ -76,6 +76,7 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             $mailer = WC()->mailer();
             $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message(), $headers);
             do_action('cwg_instock_after_instock_mail', $to, $this->subscriber_id);
+
             if ($sendmail) {
                 do_action('cwg_instock_mail_sent_success', $this->subscriber_id);
                 return true;

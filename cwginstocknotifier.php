@@ -5,7 +5,7 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products in stock
- * Version: 1.5.5
+ * Version: 1.5.6
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
@@ -25,7 +25,9 @@ if (!defined('ABSPATH')) {
     exit; // avoid direct access to the file
 }
 
-require('includes/library/WP_Persistent_Notices.php');
+if (isset($_GET['post_type']) && $_GET['post_type'] == 'cwginstocknotifier') {
+    require('includes/library/WP_Persistent_Notices.php');
+}
 require_once 'includes/library/wp-async-request.php';
 require_once 'includes/library/wp-background-process.php';
 
@@ -37,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.5.5';
+        public $version = '1.5.6';
 
         /**
          *
@@ -107,6 +109,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             include('includes/class-logger.php');
             include('includes/class-privacy.php');
             include('includes/admin/class-extra.php');
+            include('includes/class-google-recaptcha.php');
         }
 
         public function initialize() {
@@ -131,12 +134,13 @@ if (!class_exists('CWG_Instock_Notifier')) {
         }
 
         public function enqueue_scripts() {
-            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery'), $this->version, false);
-            wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version, false);
+            wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version, true);
             $check_already_enqueued = $this->check_script_is_already_loaded('jquery-blockui');
             if (!$check_already_enqueued) {
-                wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, false);
+                wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery', 'jquery-blockui'), $this->version, true);
+
             wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
 

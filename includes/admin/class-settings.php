@@ -59,10 +59,13 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwg_instock_success_subscription_mail', __('Enable Success Subscription Mail', 'cwginstocknotifier'), array($this, 'success_subscription_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
             add_settings_field('cwg_instock_success_subscription_subject', __('Success Subscription Mail Subject', 'cwginstocknotifier'), array($this, 'success_subscription_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
             add_settings_field('cwg_instock_success_subscription_message', __('Success Subscription Mail Message', 'cwginstocknotifier'), array($this, 'success_subscription_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_success_subscription_copy', __('Additionally Send this Subscription mail as a copy to specific email ids', 'cwginstocknotifier'), array($this, 'enable_copy_subscription'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_success_subscription_copy_recipients', __('Enter Email Ids separated by commas that you want to receive subscription copy mail', 'cwginstocknotifier'), array($this, 'subscription_copy_recipients'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 
             add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'cwginstocknotifier'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
             add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'cwginstocknotifier'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
             add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'cwginstocknotifier'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+
 
             do_action('cwginstock_register_settings');
         }
@@ -139,6 +142,14 @@ if (!class_exists('CWG_Instock_Settings')) {
             <?php
         }
 
+        public function enable_copy_subscription() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type="checkbox" name="cwginstocksettings[enable_copy_subscription]" <?php isset($options['enable_copy_subscription']) ? checked($options['enable_copy_subscription'], 1) : ''; ?> value ='1'/>
+            <?php
+            echo "<p>" . __('For Example: If admin/shop owner want to receive email copy of subcribers then enable this option followed by enter their email ids', 'cwginstocknotifier') . "</p>";
+        }
+
         public function success_subscription_mail_subject() {
             $options = get_option('cwginstocksettings');
             ?>
@@ -150,6 +161,13 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <textarea rows="15" cols="50" name="cwginstocksettings[success_sub_message]"><?php echo $options['success_sub_message']; ?></textarea>
+            <?php
+        }
+
+        public function subscription_copy_recipients() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <textarea rows='15' cols='50' name='cwginstocksettings[subscription_copy_recipients]'><?php echo $options['subscription_copy_recipients']; ?></textarea>
             <?php
         }
 

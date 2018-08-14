@@ -288,7 +288,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
                 $newactions['trash'] = $actions['trash'];
                 return apply_filters('cwginstocknotifier_row_actions', $newactions);
-            } elseif ($post_status != 'trash') {
+            } elseif ($post->post_type == 'cwginstocknotifier' && $post_status != 'trash') {
                 $newactions['trash'] = $actions['trash'];
                 $actions = $newactions;
             }

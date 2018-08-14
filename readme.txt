@@ -36,6 +36,7 @@ We designed this plugin to overcome this situation by sending a mail in a backgr
  	<li>Shows the <strong>Email Subscription Form</strong> when Product is Out of Stock.</li>
  	<li><strong>Automatically notify by email</strong> when product comes <strong>Back In Stock</strong>.</li>
  	<li>Works with <strong>Simple Product, Variable Product, Grouped Product, Simple Subscription and Variable Subscription (Product Level and Variant Level)</strong>.</li>
+ 	<li><strong>Google reCAPTCHA for Subscribe Field</strong></li>
  	<li><strong>Turn the interested visitors into customers</strong> using the Back In Stock Notifier.</li>
  	<li>Works for both <strong>Guests and Members</strong>.</li>
  	<li>For Members their <strong>Email Id is pre-filled in the Subscription Form</strong>.</li>
@@ -126,6 +127,15 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.6
+New: Google reCAPTCHA added to subscribe form and customize from settings page
+New: Send subscribe email copy to specific email ids (Ex: If admin/shop owner want to receive email)
+Fix: Enhanced code to avoid JS Conflict
+Fix: Break Theme Editor when plugin is active
+
+Version 1.5.5
+Fix: GDPR Include File Missed
+
 Version 1.5.4
 New: GDPR Support Export/Erase Personal Data
 

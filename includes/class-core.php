@@ -16,6 +16,7 @@ if (!class_exists('CWG_Instock_Core')) {
             add_action('woocommerce_product_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('woocommerce_variation_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('cwginstock_trigger_status', array($this, 'trigger_instock_status'), 999, 3);
+            add_action('cwg_instock_mail_send_as_copy', array($this, 'send_subscription_copy_to_recipients'), 10, 4);
         }
 
         public function initialize() {
@@ -57,6 +58,23 @@ if (!class_exists('CWG_Instock_Core')) {
                     $total = count($get_posts);
                     $logger = new CWG_Instock_Logger('info', "Instock Background Process started - Total: $total");
                     $logger->record_log();
+                }
+            }
+        }
+
+        public function send_subscription_copy_to_recipients($to, $subject, $message, $headers) {
+            $get_option = get_option('cwginstocksettings');
+            $check_copy_enabled = isset($get_option['enable_copy_subscription']) && $get_option['enable_copy_subscription'] == '1' ? true : false;
+            if ($check_copy_enabled) {
+                $get_recipients = isset($get_option['subscription_copy_recipients']) && !empty($get_option['subscription_copy_recipients']) ? $get_option['subscription_copy_recipients'] : false;
+                if ($get_recipients) {
+                    $explode_data = explode(',', $get_recipients);
+                    if (is_array($explode_data) && !empty($explode_data)) {
+                        foreach ($explode_data as $each_mail) {
+                            $mailer = WC()->mailer();
+                            $sendmail = $mailer->send($each_mail, $subject, $message, $headers);
+                        }
+                    }
                 }
             }
         }
