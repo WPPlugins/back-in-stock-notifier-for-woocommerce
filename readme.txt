@@ -127,6 +127,10 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.7
+Fix: Bootstrap CSS Conflict
+Fix: Undefined Index in Google reCAPTCHA site key field
+
 Version 1.5.6
 New: Google reCAPTCHA added to subscribe form and customize from settings page
 New: Send subscribe email copy to specific email ids (Ex: If admin/shop owner want to receive email)
