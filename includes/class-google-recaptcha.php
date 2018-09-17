@@ -9,6 +9,7 @@ if( !class_exists('CWG_Instock_Google_Recaptcha') ) {
 
 	public function __construct() {
 	    $options	 = get_option('cwginstocksettings');
+            $this->options = get_option('cwginstocksettings');
 	    $check_is_enable = isset($options['enable_recaptcha']) && $options['enable_recaptcha'] == '1' ? '1' : '2';
 	    if( $check_is_enable == '1' ) {
 		add_action('cwg_instock_after_email_field', array($this, 'add_recaptcha_to_subscribe_form'), 10, 2);
@@ -21,13 +22,15 @@ if( !class_exists('CWG_Instock_Google_Recaptcha') ) {
 
 	public function add_recaptcha_to_subscribe_form( $product_id, $variation_id ) {
 	    $variation_id = intval($variation_id);
+            $options = $this->options;
+            
 	    if( $variation_id > 0 ) {
 		?>
 		<div id="cwg-google-recaptcha"></div>
 		<?php
 	    } else {
 		?>
-		<div class="g-recaptcha" data-sitekey="6Lf3Yx8TAAAAANqFXjN05AphAKqzzkMc5M499i79" data-callback="cwginstock_recaptcha_callback"></div>
+		<div class="g-recaptcha" data-sitekey="<?php echo isset($options['recaptcha_site_key']) && $options['recaptcha_site_key'] != '' ? $options['recaptcha_site_key'] : ''; ?>" data-callback="cwginstock_recaptcha_callback"></div>
 		<?php
 	    }
 	    wp_enqueue_script("recaptcha");

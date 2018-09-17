@@ -127,6 +127,9 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.5.8
+Fix: Google reCAPTCHA site key value not properly linked
+
 Version 1.5.7
 Fix: Bootstrap CSS Conflict
 Fix: Undefined Index in Google reCAPTCHA site key field
