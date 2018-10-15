@@ -34,16 +34,18 @@ if (!class_exists('CWG_Instock_Core')) {
             if (!$obj) {
                 $obj = wc_get_product($id);
             }
-            if ($obj->is_type('variation')) {
+            if ($obj->is_type('variation') || $obj->is_type('variable')) {
                 $main_obj = new CWG_Instock_API(0, $id, '', 0);
                 $get_posts = apply_filters('cwginstock_trigger_status_variation', $main_obj->get_list_of_subscribers(), $id);
                 if (is_array($get_posts) && !empty($get_posts)) {
                     foreach ($get_posts as $each_id) {
                         $this->process_mail->push_to_queue($each_id);
+                        $logger = new CWG_Instock_Logger('info', "Subscribed Stock $each_id Found for Variation $id");
+                    	$logger->record_log();
                     }
                     $this->process_mail->save()->dispatch();
                     $total = count($get_posts);
-                    $logger = new CWG_Instock_Logger('info', "Variation Instock Background Process started - Total: $total");
+                    $logger = new CWG_Instock_Logger('info', "Variation $id Instock Background Process started - Total: $total");
                     $logger->record_log();
                 }
             } else {

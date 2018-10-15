@@ -127,6 +127,13 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+
+Version 1.6
+Fix: Instock Variation Conflict
+Fix: Undefined Index Warning in admin settings page
+Tweak: Troubleshoot Settings added for to tackle subscriber form breaks/input field overlap
+Tweak: Moved Inline CSS to External CSS
+
 Version 1.5.8
 Fix: Google reCAPTCHA site key value not properly linked
 

@@ -167,7 +167,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function subscription_copy_recipients() {
             $options = get_option('cwginstocksettings');
             ?>
-            <textarea rows='15' cols='50' name='cwginstocksettings[subscription_copy_recipients]'><?php echo $options['subscription_copy_recipients']; ?></textarea>
+            <textarea rows='15' cols='50' name='cwginstocksettings[subscription_copy_recipients]'><?php echo isset($options['subscription_copy_recipients']) ? $options['subscription_copy_recipients'] : ''; ?></textarea>
             <?php
         }
 

@@ -25,3 +25,10 @@
     opacity: 0.5;
     z-index: 10000;
 }
+
+.cwgstock_button {
+    width:100%;
+    padding-top:5px;
+    background:skyblue;
+    color:white;
+}
