@@ -66,6 +66,7 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/"><strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/"><strong>Export CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/"><strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/"><strong>Bundle Add-ons(All Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong></a></li>
     <li><a href="https://codewoogeek.online/product-category/back-in-stock-notifier/"><strong>and more coming soon</strong></a></li>
 </ol>
 &nbsp;
@@ -89,6 +90,10 @@ Export your subscriber lists to CSV data, where it can be used for your records/
 [<strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/)
 
 Everyone want to customize their subscriber form, by the way they want an easy method to design. Using this Addon we designed the settings to customize the subscriber form like Color/Size/ and with Custom CSS. This addon will very much helpful to others without customize css files.
+
+[<strong>Bundle Add-ons(All 5 Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
+
+Some people need few add-ons and some people need all add-ons for them we created bundle add-ons with discounted price(5 Add-ons x 5$ = 25$) but we give only $20 for all five add-ons, this will also has unlimited license with premium support.
 
 
 == Support ==
@@ -127,6 +132,9 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.6.1
+Fix: Fatal Error in Subscriber Lists when corresponding WooCommerce Product Deleted
+Tweak: Enhanced code to check whether WooCommerce is active or not
 
 Version 1.6
 Fix: Instock Variation Conflict

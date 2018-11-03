@@ -74,6 +74,7 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             $headers[] = "From: $from_name<$from_email>";
             $headers[] = "Content-Type: text/html; charset=UTF-8";
             $mailer = WC()->mailer();
+
             $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message(), $headers);
             do_action('cwg_instock_after_instock_mail', $to, $this->subscriber_id);
 

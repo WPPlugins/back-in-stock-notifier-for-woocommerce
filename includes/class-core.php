@@ -12,7 +12,6 @@ if (!class_exists('CWG_Instock_Core')) {
 
         public function __construct() {
             add_action('plugins_loaded', array($this, 'initialize'));
-
             add_action('woocommerce_product_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('woocommerce_variation_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('cwginstock_trigger_status', array($this, 'trigger_instock_status'), 999, 3);

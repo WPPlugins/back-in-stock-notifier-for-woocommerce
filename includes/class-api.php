@@ -130,8 +130,10 @@ if (!class_exists('CWG_Instock_API')) {
                 $val = intval($variation_id);
                 if ($val > 0) {
                     $variation = wc_get_product($variation_id);
-                    $formatted_name = $variation->get_formatted_name();
-                    return $formatted_name;
+                    if ($variation) {
+                        $formatted_name = $variation->get_formatted_name();
+                        return $formatted_name;
+                    }
                 } else {
                     $product = wc_get_product($product_id);
                     if ($product) {

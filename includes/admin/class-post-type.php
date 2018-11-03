@@ -311,18 +311,31 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 $get_email = get_post_meta($post_id, 'cwginstock_subscriber_email', true);
                 $option = get_option('cwginstocksettings');
                 $mailer = new CWG_Trigger_Instock_Mail($post_id);
-                $send_mail = $mailer->send();
-                if ($send_mail) {
-                    $message = __("Instock mail sent to {email_id} successfully", 'cwginstocknotifier');
-                    $replace = str_replace('{email_id}', $get_email, $message);
-                    $logger = new CWG_Instock_Logger('success', "Manual Instock Mail sent to #$get_email - #$post_id");
-                    $logger->record_log();
-                    add_persistent_notice(array(
-                        'type' => 'success',
-                        'message' => $replace,
-                    ));
+                $pid = get_post_meta($post_id, 'cwginstock_pid', true);
+                $product_exists = wc_get_product($pid);
+                if ($product_exists) {
+                    $send_mail = $mailer->send();
+                    if ($send_mail) {
+                        $message = __("Instock mail sent to {email_id} successfully", 'cwginstocknotifier');
+                        $replace = str_replace('{email_id}', $get_email, $message);
+                        $logger = new CWG_Instock_Logger('success', "Manual Instock Mail sent to #$get_email - #$post_id");
+                        $logger->record_log();
+                        add_persistent_notice(array(
+                            'type' => 'success',
+                            'message' => $replace,
+                        ));
+                    } else {
+                        $error_msg = __('Unable to send Instock mail to this {email_id}', 'cwginstocknotifier');
+                        $error_replace = str_replace('{email_id}', $get_email, $error_msg);
+                        $logger = new CWG_Instock_Logger('error', "$error_replace" . " #$post_id");
+                        $logger->record_log();
+                        add_persistent_notice(array(
+                            'type' => 'error',
+                            'message' => $error_replace,
+                        ));
+                    }
                 } else {
-                    $error_msg = __('Unable to send Instock mail to this {email_id}', 'cwginstocknotifier');
+                    $error_msg = __('Unable to send Instock mail to this {email_id} as stock product does not exists/deleted !!!', 'cwginstocknotifier');
                     $error_replace = str_replace('{email_id}', $get_email, $error_msg);
                     $logger = new CWG_Instock_Logger('error', "$error_replace" . " #$post_id");
                     $logger->record_log();
