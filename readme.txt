@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 4.9.6
+Tested up to: 5.0
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPL-3.0+
@@ -93,7 +93,7 @@ Everyone want to customize their subscriber form, by the way they want an easy m
 
 [<strong>Bundle Add-ons(All 5 Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
 
-Some people need few add-ons and some people need all add-ons for them we created bundle add-ons with discounted price(5 Add-ons x 5$ = 25$) but we give only $20 for all five add-ons, this will also has unlimited license with premium support.
+Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(5 Add-ons x 5$ = 25$) which is only $20 for all five add-ons, this will also has unlimited license with premium support.
 
 
 == Support ==
@@ -132,6 +132,9 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.6.2
+New: Filter by Products Option Added in Backend to filter more than one specific products.
+
 Version 1.6.1
 Fix: Fatal Error in Subscriber Lists when corresponding WooCommerce Product Deleted
 Tweak: Enhanced code to check whether WooCommerce is active or not

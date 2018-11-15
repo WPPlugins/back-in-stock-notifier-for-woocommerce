@@ -1,5 +1,4 @@
 <?php
-
 /*
  * Manage Post Type
  */
@@ -40,6 +39,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
 
             add_filter('plugin_action_links_' . CWGSTOCKPLUGINBASENAME, array($this, 'plugin_action_links'));
+
+            // add filter option in custom post type
+            add_action('restrict_manage_posts', array($this, 'filter_by_subscribed_products'));
+
+            add_filter('parse_query', array($this, 'parse_query'));
         }
 
         /**
@@ -363,7 +367,6 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 }
             </style>
             <?php
-
         }
 
         public function remove_from_bulk_actions($actions) {
@@ -378,6 +381,45 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 'support' => '<a href="https://codewoogeek.online" target="_blank">Custom Development and Support</a>',
             );
             return array_merge($action_links, $links);
+        }
+
+        /**
+         * Add Filter Option based on subscribed product ids
+         */
+        public function filter_by_subscribed_products() {
+            //$type = 'cwginstocknotifier';
+            if (isset($_GET['post_type'])) {
+                $type = $_GET['post_type'];
+                if ('cwginstocknotifier' == $type) {
+                    ?>
+                    <select style="width:320px;" data-placeholder="<?php _e("Filter by products", 'cwginstocknotifier'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwg_filter_by_products[]" multiple="multiple" class="wc-product-search">
+                        <?php
+                        $current_v = isset($_GET['cwg_filter_by_products']) ? $_GET['cwg_filter_by_products'] : '';
+                        foreach ($current_v as $each_id) {
+                            $product = wc_get_product($each_id);
+                            if ($product) {
+                                printf('<option value="%s"%s>%s</option>', $each_id, ' selected="selected"', wp_kses_post($product->get_formatted_name()));
+                            }
+                        }
+                        ?>
+                    </select>
+                    <?php
+                }
+            }
+        }
+
+        // for parse query based on filter by product selection
+
+        public function parse_query($query) {
+            global $pagenow;
+            if (isset($_GET['post_type'])) {
+                $type = $_GET['post_type'];
+                if ('cwginstocknotifier' == $type && is_admin() && $pagenow == 'edit.php' && isset($_GET['cwg_filter_by_products']) && !empty($_GET['cwg_filter_by_products']) && is_array($_GET['cwg_filter_by_products'])) {
+                    $query->query_vars['meta_key'] = 'cwginstock_pid';
+                    $query->query_vars['meta_value'] = $_GET['cwg_filter_by_products'];
+                    $query->query_vars['meta_compare'] = 'IN';
+                }
+            }
         }
 
     }
