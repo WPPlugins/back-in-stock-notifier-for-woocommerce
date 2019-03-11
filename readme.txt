@@ -132,6 +132,12 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.6.3
+New: View Subscribers Count with Hyperlink in Products
+New: Sorting Option for Product based on Product ID
+New: Enable Disabled Variations (in some theme(ex:shopkeeper theme, etc) out of stock variation was disabled by default)
+Tweak: Enhanced Filter by Products with Variable Product(If it is variable product then all variations belongs to variable product will be listed)
+
 Version 1.6.2
 New: Filter by Products Option Added in Backend to filter more than one specific products.
 

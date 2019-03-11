@@ -12,6 +12,8 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             add_action('woocommerce_after_variations_form', array($this, 'display_in_no_variation_product'));
             add_action('woocommerce_grouped_add_to_cart', array($this, 'display_in_simple_product'), 32);
             add_filter('woocommerce_available_variation', array($this, 'display_in_variation'), 10, 3);
+            //some theme variation disabled by default if it is out of stock so for that workaround solution
+            add_filter('woocommerce_variation_is_active', array($this, 'enable_disabled_variation_dropdown'), 100, 2);
         }
 
         public function display_in_simple_product() {
@@ -112,6 +114,10 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             $get_stock = $atts['availability_html'];
             $atts['availability_html'] = $get_stock . $this->display_subscribe_box($product, $variation);
             return $atts;
+        }
+
+        public function enable_disabled_variation_dropdown($active, $variation) {
+            return true;
         }
 
     }

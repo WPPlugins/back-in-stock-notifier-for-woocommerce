@@ -20,7 +20,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             // manage columns
             add_filter('manage_cwginstocknotifier_posts_columns', array($this, 'add_columns'));
             add_action('manage_cwginstocknotifier_posts_custom_column', array($this, 'manage_columns'), 10, 2);
-            // manage post row actions
+
             add_filter('list_table_primary_column', array($this, 'list_table_primary_column'), 10, 2);
 
             // manage sortable columns
@@ -39,6 +39,9 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
 
             add_filter('plugin_action_links_' . CWGSTOCKPLUGINBASENAME, array($this, 'plugin_action_links'));
+
+            //sortable columns
+            add_filter('manage_edit-cwginstocknotifier_sortable_columns', array($this, 'sortable_columns'));
 
             // add filter option in custom post type
             add_action('restrict_manage_posts', array($this, 'filter_by_subscribed_products'));
@@ -155,10 +158,10 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             $newcolumns['status'] = __('Status', 'cwginstocknotifier');
             $newcolumns['product'] = __('Product', 'cwginstocknotifier');
             $newcolumns['userisexists'] = __('Registered User', 'cwginstocknotifier');
-
             $newcolumns['date'] = __('Subscribed on', 'cwginstocknotifier');
             return apply_filters('cwginstocknotifier_columns', $newcolumns);
         }
+
 
         public function insert_post_test() {
             $my_post = array(
@@ -203,17 +206,20 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                     $product_name = $obj->display_product_name($post_id);
                     $product_id = get_post_meta($post_id, 'cwginstock_product_id', true);
                     $variation_id = get_post_meta($post_id, 'cwginstock_variation_id', true);
+                    $pid = get_post_meta($post_id, 'cwginstock_pid', true);
                     $intvariation = intval($variation_id);
+
                     $image = '';
                     if ($intvariation > 0) {
                         $var_obj = wc_get_product($intvariation);
                         // $image = $var_obj->get_image(array(40, 40));
+                        $pid = $product_id;
                     } else {
                         $product_obj = new WC_Product($product_id);
                     }
                     if ($product_id) {
                         $permalink = esc_url_raw(admin_url("post.php?post=$product_id&action=edit"));
-                        $permalink = " <a href='$permalink'>$product_name</a>";
+                        $permalink = " <a href='$permalink'>#{$pid } {$product_name}</a>";
                         echo $permalink;
                     }
                     break;
@@ -263,6 +269,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
         public function sortable_columns($columns) {
             $columns['email'] = 'title';
+            $columns['product'] = 'product';
             return $columns;
         }
 
@@ -270,10 +277,10 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             $post_status = get_post_status($post->ID);
             $newactions = array();
             $check_gdpr_eraser = get_post_meta($post->ID, 'cwginstock_subscriber_personal_data_deleted', true);
-
+            $post_id = intval($post->ID);
             if ($post->post_type == 'cwginstocknotifier' && $post_status != 'trash' && $check_gdpr_eraser != 'yes') {
 
-                $post_id = intval($post->ID);
+
                 $newactions['id'] = "<span class='id' style='color:#a0a0a0;'>" . __('ID:', 'cwginstocknotifier') . " $post_id" . "</span>";
                 /*
                  * ****************************************************
@@ -295,6 +302,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             } elseif ($post->post_type == 'cwginstocknotifier' && $post_status != 'trash') {
                 $newactions['trash'] = $actions['trash'];
                 $actions = $newactions;
+            } elseif ($post->post_type == 'product') {
+                $edit_list = admin_url('edit.php?post_type=cwginstocknotifier&cwg_filter_by_products[0]=' . $post_id . '&filter_action=Filter');
+                $query_arg = esc_url_raw($edit_list);
+                $subscribers_count = $this->get_subscribers_count($post_id);
+                $actions['cwg_subscribers_count'] = "<a href='$query_arg'>" . __('View Subscribers', 'cwginstocknotifier') . '(' . $subscribers_count . ')' . "</a>";
             }
 
             return $actions;
@@ -412,14 +424,57 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
         public function parse_query($query) {
             global $pagenow;
+            if (!is_admin())
+                return;
+
+            $orderby = $query->get('orderby');
             if (isset($_GET['post_type'])) {
                 $type = $_GET['post_type'];
                 if ('cwginstocknotifier' == $type && is_admin() && $pagenow == 'edit.php' && isset($_GET['cwg_filter_by_products']) && !empty($_GET['cwg_filter_by_products']) && is_array($_GET['cwg_filter_by_products'])) {
-                    $query->query_vars['meta_key'] = 'cwginstock_pid';
-                    $query->query_vars['meta_value'] = $_GET['cwg_filter_by_products'];
-                    $query->query_vars['meta_compare'] = 'IN';
+//                    $query->query_vars['meta_key'] = 'cwginstock_pid';
+//                    $query->query_vars['meta_value'] = $_GET['cwg_filter_by_products'];
+//                    $query->query_vars['meta_compare'] = 'IN';
+
+                    $meta_query = array(
+                        'relation' => 'OR',
+                        array(
+                            'key' => 'cwginstock_pid',
+                            'value' => $_GET['cwg_filter_by_products'],
+                            'compare' => 'IN',
+                        ),
+                        array(
+                            'key' => 'cwginstock_product_id',
+                            'value' => $_GET['cwg_filter_by_products'],
+                            'compare' => 'IN',
+                    ));
+                    $query->query_vars['meta_query'] = $meta_query;
+                    // $query->set('meta_query', $meta_query);
+                }
+
+                if ('cwginstocknotifier' == $type && is_admin() && $pagenow == 'edit.php' && 'product' == $orderby) {
+                    // for orderby just order based on product id
+                    $query->set('meta_key', 'cwginstock_pid');
+                    $query->set('orderby', 'meta_value_num');
                 }
             }
+        }
+
+        public function get_subscribers_count($product_id) {
+            $args = array(
+                'post_type' => 'cwginstocknotifier',
+                'post_status' => 'any',
+                'meta_query' => array(
+                    array(
+                        'key' => 'cwginstock_product_id',
+                        'value' => array($product_id),
+                        'compare' => 'IN',
+                    )),
+                'numberposts' => -1,
+            );
+
+            $query = get_posts($args);
+            return count($query);
+            //wp_reset_postdata();
         }
 
     }
