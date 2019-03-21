@@ -88,6 +88,7 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             }
         }
 
+
     }
 
 }

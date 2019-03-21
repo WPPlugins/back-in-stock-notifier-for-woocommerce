@@ -43,17 +43,18 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function html_subscribe_form($product, $variation = array()) {
             $get_option = get_option('cwginstocksettings');
-            $check_visibility = isset($get_option['hide_form_guests']) && $get_option['hide_form_guests'] != '' && !is_user_logged_in() ? false : true;
-            if ($check_visibility) {
-
+            $check_guest_visibility = isset($get_option['hide_form_guests']) && $get_option['hide_form_guests'] != '' && !is_user_logged_in() ? false : true;
+            $check_member_visibility = isset($get_option['hide_form_members']) && $get_option['hide_form_members'] != '' && is_user_logged_in() ? false : true;
+            $product_id = $product->get_id();
+            if ($variation) {
+                $variation_id = $variation->get_id();
+            } else {
+                $variation_id = 0;
+            }
+            if ($check_guest_visibility && $check_member_visibility && ($this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id))) {
                 //wp_enqueue_script('cwginstock_jquery_validation');
                 do_action('cwg_instock_before_subscribe_form');
-                $product_id = $product->get_id();
-                if ($variation) {
-                    $variation_id = $variation->get_id();
-                } else {
-                    $variation_id = 0;
-                }
+
                 $security = wp_create_nonce('codewoogeek-product_id-' . $product_id);
                 ob_start();
                 $placeholder = isset($get_option['form_placeholder']) && $get_option['form_placeholder'] != '' ? $get_option['form_placeholder'] : __('Your Email Address', 'cwginstocknotifier');
@@ -117,6 +118,50 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         }
 
         public function enable_disabled_variation_dropdown($active, $variation) {
+            return true;
+        }
+
+        public function is_viewable($product_id, $variation_id = 0) {
+            $option = get_option('cwginstocksettings');
+            $selected_products = isset($option['specific_products']) ? $option['specific_products'] : array();
+            $product_visibility_mode = isset($option['specific_products_visibility']) ? $option['specific_products_visibility'] : '';
+            if ((is_array($selected_products) && !empty($selected_products)) && $product_visibility_mode != '') {
+                if ($variation_id > 0) {
+                    //$product_visibility_mode 1 is for show and 2 is for hide
+                    if ($product_visibility_mode == '1' && !in_array($variation_id, $selected_products)) {
+                        return false;
+                    } elseif ($product_visibility_mode == '2' && in_array($variation_id, $selected_products)) {
+                        return false;
+                    }
+                } else {
+                    if ($product_visibility_mode == '1' && !in_array($product_id, $selected_products)) {
+                        return false;
+                    } elseif ($product_visibility_mode == '2' && in_array($product_id, $selected_products)) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        public function is_viewable_for_category($product_id) {
+            $option = get_option('cwginstocksettings');
+            $selected_categories = isset($option['specific_categories']) ? $option['specific_categories'] : array();
+            $categories_visibility_mode = isset($option['specific_categories_visibility']) ? $option['specific_categories_visibility'] : '';
+
+            if ((is_array($selected_categories) && !empty($selected_categories)) && $categories_visibility_mode != '') {
+                $terms = wp_get_post_terms($product_id, array('product_cat'), array('fields' => 'slugs'));
+                if ($terms) {
+                    //if any value matched with settings then it will return matched values if not it will return only empty value
+                    $intersect = array_intersect($terms, $selected_categories);
+                    //$categories_visibility_mode 1 is for show and 2 is for hide
+                    if ($categories_visibility_mode == '1' && empty($intersect)) {
+                        return false;
+                    } elseif ($categories_visibility_mode == '2' && !empty($intersect)) {
+                        return false;
+                    }
+                }
+            }
             return true;
         }
 

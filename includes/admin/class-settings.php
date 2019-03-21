@@ -21,8 +21,12 @@ if (!class_exists('CWG_Instock_Settings')) {
             echo "<div class='wrap'>";
             settings_errors();
             ?>
-            <form action='options.php' method='post'>
-                <h1><?php _e('WooCommerce Instock Mailer Settings', 'cwginstocknotifier'); ?></h1>
+            <form action='options.php' method='post' id="cwginstocknotifier_settings">
+
+                <h1><?php _e('Back In Stock Notifier for WooCommerce Settings', 'cwginstocknotifier'); ?></h1>
+                <div class="notice">
+                    <p>Browse our <a href="https://codewoogeek.online/product-category/back-in-stock-notifier/" target="_blank"><strong>Back In Stock Notifier Add-ons</strong></a> which cost you only <strong>$5.00(It help us to keep support this plugin) - Unlimited Site License and No Monthly Subscription</strong></p>
+                </div>
                 <?php
                 settings_fields('cwginstocknotifier_settings');
                 do_action('cwginstocksettings_before_section');
@@ -44,7 +48,13 @@ if (!class_exists('CWG_Instock_Settings')) {
 
             add_settings_section('cwginstock_section_visibility', __('Visibility Settings', 'cwginstocknotifier'), array($this, 'visibility_section_heading'), 'cwginstocknotifier_settings');
             add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'cwginstocknotifier'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+            // since version 1.7
+            add_settings_field('cwginstock_visibility_member', __('Hide Subscribe Form for Members', 'cwginstocknotifier'), array($this, 'hide_form_for_member'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+
             add_settings_field('cwginstock_visibility_backorder', __('Show Subscribe Form on Backorders', 'cwginstocknotifier'), array($this, 'show_form_for_backorders'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+
+            add_settings_field('cwginstock_visibility_products', __('Show/Hide Subscribe Form for specific products', 'cwginstocknotifier'), array($this, 'visibility_for_specific_products'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+            add_settings_field('cwginstock_visibility_categories', __('Show/Hide Subscribe Form for specific categories', 'cwginstocknotifier'), array($this, 'visibility_for_specific_categories'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
             add_settings_section('cwginstock_section_error', __('Message Settings', 'cwginstocknotifier'), array($this, 'error_section_heading'), 'cwginstocknotifier_settings');
             add_settings_field('cwg_instock_sub_success', __('Success Subscription Message', 'cwginstocknotifier'), array($this, 'success_subscription_message'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
@@ -103,6 +113,15 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <input type='checkbox' name='cwginstocksettings[hide_form_guests]' <?php isset($options['hide_form_guests']) ? checked($options['hide_form_guests'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Hide Subscribe Form for non logged-in Users", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+
+        public function hide_form_for_member() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[hide_form_members]' <?php isset($options['hide_form_members']) ? checked($options['hide_form_members'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Hide Subscribe Form for logged-in Users", 'cwginstocknotifier'); ?></i></p>
             <?php
         }
 
@@ -110,6 +129,51 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <input type="checkbox" name="cwginstocksettings[show_on_backorders]" <?php isset($options['show_on_backorders']) ? checked($options['show_on_backorders'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Display Subscribe Form for Back Order", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+
+        public function visibility_for_specific_products() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <select style="width:320px;" data-placeholder="<?php _e("Select Products", 'cwginstocknotifier'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwginstocksettings[specific_products][]" multiple="multiple" class="wc-product-search">
+                <?php
+                $current_v = isset($options['specific_products']) ? $options['specific_products'] : '';
+                if (is_array($current_v) && !empty($current_v)) {
+                    foreach ($current_v as $each_id) {
+                        $product = wc_get_product($each_id);
+                        if ($product) {
+                            printf('<option value="%s"%s>%s</option>', $each_id, ' selected="selected"', wp_kses_post($product->get_formatted_name()));
+                        }
+                    }
+                }
+                ?>
+            </select>
+            <label><input type="radio" name="cwginstocksettings[specific_products_visibility]" <?php isset($options['specific_products_visibility']) ? checked($options['specific_products_visibility'], 1) : ''; ?> value="1"/> <?php _e('Show', 'cwginstocknotifier'); ?></label>
+            <label><input type="radio" name="cwginstocksettings[specific_products_visibility]" <?php isset($options['specific_products_visibility']) ? checked($options['specific_products_visibility'], 2) : ''; ?> value="2"/> <?php _e('Hide', 'cwginstocknotifier'); ?></label>
+            <p><i><?php _e("By Default this field will empty means subscribe form will shown to all out of stock products by default", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+
+        public function visibility_for_specific_categories() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <select style="width:320px;" data-placeholder="<?php _e("Select Categories", 'cwginstocknotifier'); ?>" data-allow_clear="true" name="cwginstocksettings[specific_categories][]" multiple="multiple" class="wc-category-search">
+                <?php
+                $current_v = isset($options['specific_categories']) ? $options['specific_categories'] : '';
+                if (is_array($current_v) && !empty($current_v)) {
+                    foreach ($current_v as $each_slug) {
+                        $current_category = $each_slug ? get_term_by('slug', $each_slug, 'product_cat') : false;
+                        if ($current_category) {
+                            printf('<option value="%s"%s>%s</option>', $each_slug, ' selected="selected"', esc_html($current_category->name . "(" . $current_category->count . ")"));
+                        }
+                    }
+                }
+                ?>
+            </select>
+            <label><input type="radio" name="cwginstocksettings[specific_categories_visibility]" <?php isset($options['specific_categories_visibility']) ? checked($options['specific_categories_visibility'], 1) : ''; ?> value="1"/> <?php _e('Show', 'cwginstocknotifier'); ?></label>
+            <label><input type="radio" name="cwginstocksettings[specific_categories_visibility]" <?php isset($options['specific_categories_visibility']) ? checked($options['specific_categories_visibility'], 2) : ''; ?> value="2"/> <?php _e('Hide', 'cwginstocknotifier'); ?></label>
+            <p><i><?php _e("By Default this field will empty means subscribe form will shown to all out of stock products by default", 'cwginstocknotifier'); ?></i></p>
             <?php
         }
 
@@ -231,6 +295,14 @@ if (!class_exists('CWG_Instock_Settings')) {
             if (is_array($data) && !empty($data)) {
                 add_option('cwginstocksettings', $data);
             }
+            $get_data = get_option('cwginstocksettings');
+
+            if (!isset($get_data['specific_categories_visibility'])) {
+                $get_data['specific_categories_visibility'] = '1';
+                $get_data['specific_products_visibility'] = '1';
+                update_option('cwginstocksettings', $get_data);
+            }
+
             do_action('cwginstock_settings_default');
         }
 

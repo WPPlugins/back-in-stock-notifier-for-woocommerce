@@ -25,6 +25,7 @@ if (!class_exists('CWG_Instock_Troubleshoot')) {
             $options = get_option('cwginstocksettings');
             ?>
             <input type='checkbox' name='cwginstocksettings[enable_troubleshoot]' <?php isset($options['enable_troubleshoot']) ? checked($options['enable_troubleshoot'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Select this option only if the subscribe form layout breaks in frontend(experimental)", 'cwginstocknotifier'); ?></i></p>
             <?php
         }
 

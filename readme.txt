@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.0
+Tested up to: 5.1
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPL-3.0+
@@ -122,6 +122,15 @@ The manual installation method involves downloading our plugin and uploading it 
 == Frequently Asked Questions ==
 = Difference between this plugin and other similar plugins? =
 Actually we sync and send the email to your subscribers in a background process and hence server crash or timeout will be ignored using our plugin, and the sent rate will be 99.99%
+= How to disable mail for subscription and instock notification? = 
+We have the settings to disable each mail individually, see the latest screenshot or checkout our demo page [https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/](https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/)
+= How to troubleshoot if the mail was not sent? = 
+We use WooCommerce function to send mail hence if you face any problem then most likely the same will applicable for woocommerce order email, please check if your mail server has some problem, can be confirm by installing smtp related plugins. [https://wordpress.org/plugins/easy-wp-smtp/](https://wordpress.org/plugins/easy-wp-smtp/)
+= Do you accept feature requests for this plugin? = 
+We accept your valuable feedback to ensure our product to be updated with loads of features, hence please let us know if you have any
+= Do you accept any customization work with respect to this plugin? =
+Yes we accept customization work with respect to any WordPress/WooCommerce Plugins or Themes.
+
 
 == Screenshots ==
 1. Subscriber Lists Backend
@@ -132,6 +141,11 @@ Actually we sync and send the email to your subscribers in a background process 
 
 
 == Changelog ==
+Version 1.7
+New: Hide Subscribe form for Members
+New: Show/Hide Subscribe Form for Specific Products and Categories
+Fix: Fatal Error in subscriber list upon deletion(permanently) of simple products
+
 Version 1.6.3
 New: View Subscribers Count with Hyperlink in Products
 New: Sorting Option for Product based on Product ID

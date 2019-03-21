@@ -215,7 +215,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                         // $image = $var_obj->get_image(array(40, 40));
                         $pid = $product_id;
                     } else {
-                        $product_obj = new WC_Product($product_id);
+                        $product_obj = wc_get_product($product_id);
                     }
                     if ($product_id) {
                         $permalink = esc_url_raw(admin_url("post.php?post=$product_id&action=edit"));

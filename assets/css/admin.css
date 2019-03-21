@@ -44,3 +44,10 @@ mark.cwgmark_notexists {
     border-radius:5px;
 }
 
+#cwginstocknotifier_settings .form-table {
+    background:#fff;
+}
+#cwginstocknotifier_settings .form-table th, #cwginstocknotifier_settings .form-table td {
+    padding:10px;
+}
+
