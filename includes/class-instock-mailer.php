@@ -46,8 +46,10 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             $pid = get_post_meta($this->subscriber_id, 'cwginstock_pid', true);
             $cart_url = esc_url_raw(add_query_arg('add-to-cart', $pid, get_permalink(wc_get_page_id('cart'))));
             $blogname = get_bloginfo('name');
-            $find_array = array('{product_name}', '{product_id}', '{shopname}', '{email_id}', '{subscriber_email}', '{cart_link}');
-            $replace_array = array(strip_tags($product_name), $pid, $blogname, $this->email, $this->email, $cart_url);
+            $product_obj = wc_get_product($pid);
+            $product_link = $product_obj->get_permalink();
+            $find_array = array('{product_name}', '{product_id}', '{product_link}', '{shopname}', '{email_id}', '{subscriber_email}', '{cart_link}');
+            $replace_array = array(strip_tags($product_name), $pid, $product_link, $blogname, $this->email, $this->email, $cart_url);
             $formatted_content = str_replace($find_array, $replace_array, $content);
             return apply_filters('cwginstock_replace_shortcode', $formatted_content, $this->subscriber_id);
         }

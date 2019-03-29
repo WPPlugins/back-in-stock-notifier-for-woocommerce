@@ -87,21 +87,21 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function form_title() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[form_title]' value='<?php echo $options['form_title']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[form_title]' value="<?php echo $options['form_title']; ?>"/>
             <?php
         }
 
         public function form_email_placeholder() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[form_placeholder]' value='<?php echo $options['form_placeholder']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[form_placeholder]' value="<?php echo $options['form_placeholder']; ?>"/>
             <?php
         }
 
         public function button_label() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[button_label]' value='<?php echo $options['button_label']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[button_label]' value="<?php echo $options['button_label']; ?>"/>
             <?php
         }
 
@@ -184,19 +184,21 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function empty_email_address() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[empty_error_message]' value='<?php echo $options['empty_error_message']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[empty_error_message]' value="<?php echo $options['empty_error_message']; ?>"/>
             <?php
         }
 
         public function invalid_email_address() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[invalid_email_error]' value='<?php echo $options['invalid_email_error']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[invalid_email_error]' value="<?php echo $options['invalid_email_error']; ?>"/>
             <?php
         }
 
         public function mail_settings_heading() {
             _e('Customize Email Message and its corresponding settings', 'cwginstocknotifier');
+            echo "<br> Available Shortcodes to be used for subject and message <br>";
+            echo "{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}";
         }
 
         public function success_subscription_mail() {
@@ -217,7 +219,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function success_subscription_mail_subject() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[success_sub_subject]' value='<?php echo $options['success_sub_subject']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[success_sub_subject]' value="<?php echo $options['success_sub_subject']; ?>"/>
             <?php
         }
 
@@ -245,7 +247,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function instock_mail_subject() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[instock_mail_subject]' value='<?php echo $options['instock_mail_subject']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[instock_mail_subject]' value="<?php echo $options['instock_mail_subject']; ?>"/>
             <?php
         }
 
@@ -259,14 +261,14 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function success_subscription_message() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[success_subscription]' value='<?php echo $options['success_subscription']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[success_subscription]' value="<?php echo $options['success_subscription']; ?>"/>
             <?php
         }
 
         public function email_already_subscribed() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[already_subscribed]' value='<?php echo $options['already_subscribed']; ?>'/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[already_subscribed]' value="<?php echo $options['already_subscribed']; ?>"/>
             <?php
         }
 

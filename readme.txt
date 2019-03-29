@@ -3,8 +3,8 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.1
-Requires PHP: 5.3
+Tested up to: 5.1.1
+Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -141,6 +141,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.7.1
+New: {product_link} shortcode added
+Fix: Apostrophe Problem in Settings Field
+
 Version 1.7
 New: Hide Subscribe form for Members
 New: Show/Hide Subscribe Form for Specific Products and Categories
