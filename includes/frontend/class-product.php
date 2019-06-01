@@ -23,11 +23,14 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function display_in_no_variation_product() {
             global $product;
+            $product_type = $product->get_type();
             // Get Available variations?
-            $get_variations = count($product->get_children()) <= apply_filters('woocommerce_ajax_variation_threshold', 30, $product);
-            $get_variations = $get_variations ? $product->get_available_variations() : false;
-            if (!$get_variations) {
-                echo $this->display_subscribe_box($product);
+            if ($product_type == 'variable') {
+                $get_variations = count($product->get_children()) <= apply_filters('woocommerce_ajax_variation_threshold', 30, $product);
+                $get_variations = $get_variations ? $product->get_available_variations() : false;
+                if (!$get_variations) {
+                    echo $this->display_subscribe_box($product);
+                }
             }
         }
 

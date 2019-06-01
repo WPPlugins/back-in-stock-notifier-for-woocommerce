@@ -141,6 +141,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.7.2
+Fix: Conflict with Yith Gift Card Plugin (Free Version)
+
 Version 1.7.1
 New: {product_link} shortcode added
 Fix: Apostrophe Problem in Settings Field
