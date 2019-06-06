@@ -45,6 +45,7 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             $obj = new CWG_Instock_API();
             $pid = get_post_meta($this->subscriber_id, 'cwginstock_pid', true);
             $product_name = $obj->display_product_name($this->subscriber_id);
+            $product_sku = $obj->get_product_sku($this->subscriber_id);
             $cart_url = esc_url_raw(add_query_arg('add-to-cart', $pid, get_permalink(wc_get_page_id('cart'))));
             $blogname = get_bloginfo('name');
             $product_obj = wc_get_product($pid);
@@ -58,9 +59,11 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
         public function format_html_message() {
             ob_start();
             if (function_exists('wc_get_template')) {
-                wc_get_template('emails/email-header.php', array('email_heading' => $this->get_subject()));
+                //wc_get_template('emails/email-header.php', array('email_heading' => $this->get_subject()));
+                do_action('woocommerce_email_header', $this->get_subject());
                 echo $this->get_message();
-                wc_get_template('emails/email-footer.php');
+                do_action('woocommerce_email_footer', get_option('woocommerce_email_footer_text'));
+                //wc_get_template('emails/email-footer.php');
             } else {
                 woocommerce_get_template('emails/email-header.php', array('email_heading' => $this->get_subject()));
                 echo $this->get_message();

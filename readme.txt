@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.1.1
+Tested up to: 5.2.1
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -141,6 +141,15 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.7.4 on 2nd June 2019
+Fix: Variable Product Add to cart Disable Problem after update to 1.7.3
+
+Version 1.7.3 on 1st June 2019
+New: GDPR Compliance I Agree Checkbox for Subscriber Form
+Tweak: Altered code of email part to load header and footer template
+Tweak: Altered shortcode function to load SKU along with Product Name
+Fix: Altered code to load reCaptcha only when that settings option enabled
+
 Version 1.7.2
 Fix: Conflict with Yith Gift Card Plugin (Free Version)
 

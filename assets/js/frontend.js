@@ -7,6 +7,8 @@ var emptyemail = cwginstock.empty_email;
 var invalidemail = cwginstock.invalid_email;
 var recaptcha_enabled = cwginstock.enable_recaptcha;
 var recaptcha_site_key = cwginstock.recaptcha_site_key;
+var is_iagree = cwginstock.is_iagree_enable;
+var iagree_error = cwginstock.iagree_error;
 
 
 function cwginstock_isEmail(email) {
@@ -39,8 +41,8 @@ var onloadCallback = function () {
             }
         }
     }
-
 };
+
 
 var resetcallback = function () {
     if (recaptcha_enabled == '1') {
@@ -60,7 +62,9 @@ jQuery(function () {
     jQuery(".single_variation_wrap").on("show_variation", function (event, variation) {
         // Fired when the user selects all the required dropdowns / attributes
         // and a final variation is selected / shown
-        onloadCallback();
+        if (recaptcha_enabled == '1') {
+            onloadCallback();
+        }
     });
 
     jQuery(document).on('click', '.cwgstock_button', function () {
@@ -69,7 +73,6 @@ jQuery(function () {
         var product_id = jQuery('.cwg-product-id').val();
         var var_id = jQuery('.cwg-variation-id').val();
         var security = jQuery('.cwg-security').val();
-
         if (email_id == '') {
             jQuery('.cwgstock_output').fadeIn();
             jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyemail + "</div>");
@@ -81,7 +84,14 @@ jQuery(function () {
                 jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + invalidemail + "</div>");
                 return false;
             }
-            // jQuery(document).ajaxStart().ajaxStop(jQuery.unblockUI);
+
+            if (is_iagree == '1') {
+                if (!jQuery('.cwg_iagree_checkbox_input').is(':checked')) {
+                    jQuery('.cwgstock_output').fadeIn();
+                    jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + iagree_error + "</div>");
+                    return false;
+                }
+            }
             var data = {
                 action: 'cwginstock_product_subscribe',
                 product_id: product_id,
