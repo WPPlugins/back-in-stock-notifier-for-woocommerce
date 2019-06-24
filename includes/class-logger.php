@@ -86,7 +86,7 @@ if (!class_exists('CWG_Instock_Logger')) {
                     $logger->critical($this->message(), $this->context_name());
                     break;
                 case 'success':
-                    $logger->log($this->status, $this->message(), $this->context_name());
+                    $logger->log('info', $this->message(), $this->context_name());
                     break;
                 case 'alert':
                     $logger->alert($this->message(), $this->context_name());

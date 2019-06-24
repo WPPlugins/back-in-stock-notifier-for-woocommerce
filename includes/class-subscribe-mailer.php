@@ -74,13 +74,14 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
 
         public function send() {
             $to = $this->email;
-            $from_name = $this->from_name();
-            $from_email = $this->from_email();
-
-            $headers[] = "From: $from_name<$from_email>";
-            $headers[] = "Content-Type: text/html; charset=UTF-8";
+            //$from_name = $this->from_name();
+            //$from_email = $this->from_email();
+            //$headers[] = "From: $from_name<$from_email>";
+            //$headers[] = "Content-Type: text/html; charset=UTF-8";
+            // Above commented code is not needed as it is already in woocommerce core function
+            
             $mailer = WC()->mailer();
-            $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message(), $headers);
+            $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message());
 
             do_action('cwg_instock_after_subscribe_mail', $to, $this->subscriber_id);
             do_action('cwg_instock_mail_send_as_copy', $to, $this->get_subject(), $this->format_html_message(), $headers);

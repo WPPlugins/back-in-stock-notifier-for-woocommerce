@@ -141,6 +141,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.7.5 on 06th June 2019
+Tweak: Unwanted Email Headers part removed from core(as it is already exists in WooCommerce Mail Function)
+Fix: Debug Warning in Logger
+
 Version 1.7.4 on 2nd June 2019
 Fix: Variable Product Add to cart Disable Problem after update to 1.7.3
 

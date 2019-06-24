@@ -73,14 +73,15 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
 
         public function send() {
             $to = $this->email;
-            $from_name = $this->from_name();
-            $from_email = $this->from_email();
-
-            $headers[] = "From: $from_name<$from_email>";
-            $headers[] = "Content-Type: text/html; charset=UTF-8";
+            //$from_name = $this->from_name();
+            //$from_email = $this->from_email();
+            //$headers[] = "From: $from_name<$from_email>";
+            //$headers[] = "Content-Type: text/html; charset=UTF-8";
+            //commented code not needed anymore as those details already prefilled by woocommerce core function
+           
             $mailer = WC()->mailer();
 
-            $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message(), $headers);
+            $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message());
             do_action('cwg_instock_after_instock_mail', $to, $this->subscriber_id);
 
             if ($sendmail) {
