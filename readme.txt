@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.2.1
+Tested up to: 5.2.2
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -141,6 +141,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.7.5.1 on 24th June 2019
+Tweak: Compatible with Kadence Email Designer(https://wordpress.org/plugins/kadence-woocommerce-email-designer/)
+
 Version 1.7.5 on 06th June 2019
 Tweak: Unwanted Email Headers part removed from core(as it is already exists in WooCommerce Mail Function)
 Fix: Debug Warning in Logger

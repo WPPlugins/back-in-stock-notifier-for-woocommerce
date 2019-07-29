@@ -59,7 +59,7 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             ob_start();
             if (function_exists('wc_get_template')) {
                 // wc_get_template('emails/email-header.php', array('email_heading' => $this->get_subject()));
-                do_action('woocommerce_email_header', $this->get_subject());
+                do_action('woocommerce_email_header', $this->get_subject(), null);
                 echo $this->get_message();
                 do_action('woocommerce_email_footer', get_option('woocommerce_email_footer_text'));
                 //wc_get_template('emails/email-footer.php');
@@ -78,7 +78,7 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             //$headers[] = "From: $from_name<$from_email>";
             //$headers[] = "Content-Type: text/html; charset=UTF-8";
             //commented code not needed anymore as those details already prefilled by woocommerce core function
-           
+
             $mailer = WC()->mailer();
 
             $sendmail = $mailer->send($to, $this->get_subject(), $this->format_html_message());
