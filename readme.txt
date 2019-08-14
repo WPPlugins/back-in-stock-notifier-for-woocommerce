@@ -141,6 +141,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.8 on 29th July 2019
+New: Shortcode for Product Name {only_product_name} (to skip product id/sku from product name)
+New: Option to Hide subscribe form on sale price/regular price out of stock products
+Tweak: Removed unwanted codes from core file
+Fix: No Notification trigger when you manage stock from product level of variation
+ 
 Version 1.7.5.1 on 24th June 2019
 Tweak: Compatible with Kadence Email Designer(https://wordpress.org/plugins/kadence-woocommerce-email-designer/)
 

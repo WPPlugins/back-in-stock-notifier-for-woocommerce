@@ -56,6 +56,9 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwginstock_visibility_products', __('Show/Hide Subscribe Form for specific products', 'cwginstocknotifier'), array($this, 'visibility_for_specific_products'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_categories', __('Show/Hide Subscribe Form for specific categories', 'cwginstocknotifier'), array($this, 'visibility_for_specific_categories'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
+            add_settings_field('cwginstock_visibility_on_regular', __('Hide Subscribe Form on Regular Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_regular'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+            add_settings_field('cwginstock_visibility_on_sale', __('Hide Subscribe Form on Sale Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_sale'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+
             add_settings_section('cwginstock_section_error', __('Message Settings', 'cwginstocknotifier'), array($this, 'error_section_heading'), 'cwginstocknotifier_settings');
             add_settings_field('cwg_instock_sub_success', __('Success Subscription Message', 'cwginstocknotifier'), array($this, 'success_subscription_message'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
             add_settings_field('cwg_instock_already_exists', __('Email Already Subscribed Message', 'cwginstocknotifier'), array($this, 'email_already_subscribed'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
@@ -177,6 +180,22 @@ if (!class_exists('CWG_Instock_Settings')) {
             <?php
         }
 
+        public function visibility_settings_for_product_on_sale() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[hide_on_sale]' <?php isset($options['hide_on_sale']) ? checked($options['hide_on_sale'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Hide Subscribe Form on Sale Products out of stock", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+
+        public function visibility_settings_for_product_on_regular() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[hide_on_regular]' <?php isset($options['hide_on_regular']) ? checked($options['hide_on_regular'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Hide Subscribe Form on Regular Products out of stock", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+
         public function error_section_heading() {
             _e("Customize Error Message and its Visibility", 'cwginstocknotifier');
         }
@@ -198,7 +217,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function mail_settings_heading() {
             _e('Customize Email Message and its corresponding settings', 'cwginstocknotifier');
             echo "<br> Available Shortcodes to be used for subject and message <br>";
-            echo "{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}";
+            echo "{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}, {only_product_name}";
         }
 
         public function success_subscription_mail() {

@@ -42,7 +42,7 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
         }
 
         public function enqueue_script() {
-            wp_register_script("recaptcha", "https://www.google.com/recaptcha/api.js", array('cwginstock_js'), '1.5.6', true);
+            wp_register_script("recaptcha", "https://www.google.com/recaptcha/api.js", array('cwginstock_js'), '1.8', true);
             wp_enqueue_script("recaptcha");
         }
 

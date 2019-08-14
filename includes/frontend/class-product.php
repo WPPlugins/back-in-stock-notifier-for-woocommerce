@@ -54,7 +54,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             } else {
                 $variation_id = 0;
             }
-            if ($check_guest_visibility && $check_member_visibility && ($this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id))) {
+            if ($check_guest_visibility && $check_member_visibility && ($this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id)) && $this->visibility_on_regular_or_sale($product, $variation)) {
                 //wp_enqueue_script('cwginstock_jquery_validation');
                 do_action('cwg_instock_before_subscribe_form');
 
@@ -166,6 +166,15 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                 }
             }
             return true;
+        }
+
+        public function visibility_on_regular_or_sale($product, $variation) {
+            $option = get_option('cwginstocksettings');
+            $hide_on_regular = isset($option['hide_on_regular']) && $option['hide_on_regular'] == '1' ? true : false;
+            $hide_on_sale = isset($option['hide_on_sale']) && $option['hide_on_sale'] == '1' ? true : false;
+            $check_is_on_sale = $variation ? $variation->is_on_sale() : $product->is_on_sale();
+            $visibility = (($hide_on_regular && !$check_is_on_sale) || ($hide_on_sale && $check_is_on_sale)) ? false : true;
+            return $visibility;
         }
 
     }
