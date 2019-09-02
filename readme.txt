@@ -91,9 +91,9 @@ Export your subscriber lists to CSV data, where it can be used for your records/
 
 Everyone want to customize their subscriber form, by the way they want an easy method to design. Using this Addon we designed the settings to customize the subscriber form like Color/Size/ and with Custom CSS. This addon will very much helpful to others without customize css files.
 
-[<strong>Bundle Add-ons(All 5 Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
+[<strong>Bundle Add-ons(All 5 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
 
-Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(5 Add-ons x 5$ = 25$) which is only $20 for all five add-ons, this will also has unlimited license with premium support.
+Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(5 Add-ons x 5$ = 25$) which is only $20 for all five add-ons + any new add-ons(future), this will also has unlimited license with premium support.
 
 
 == Support ==
@@ -122,6 +122,9 @@ The manual installation method involves downloading our plugin and uploading it 
 == Frequently Asked Questions ==
 = Difference between this plugin and other similar plugins? =
 Actually we sync and send the email to your subscribers in a background process and hence server crash or timeout will be ignored using our plugin, and the sent rate will be 99.99%
+= My site is behind BasicAuth will your plugin works? =
+By default if your site behind BasicAuth then our plugin won't work is because we completely rely on HTTP API and WP Cron, but here there are some workaround solution which we listed here 
+[Click here to know more ](https://codewoogeek.freshdesk.com/solution/articles/36000179785-back-in-stock-notifier-for-woocommerce-basicauth)
 = How to disable mail for subscription and instock notification? = 
 We have the settings to disable each mail individually, see the latest screenshot or checkout our demo page [https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/](https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/)
 = How to troubleshoot if the mail was not sent? = 
@@ -141,6 +144,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.8.1 on 14th August 2019
+New: Compatibility with WooCommerce 3.7
+Minor Fix: Debug Warning upon filter products in subscriber list table
+Minor Tweak: Moved calling product permalink function as a api
+
 Version 1.8 on 29th July 2019
 New: Shortcode for Product Name {only_product_name} (to skip product id/sku from product name)
 New: Option to Hide subscribe form on sale price/regular price out of stock products

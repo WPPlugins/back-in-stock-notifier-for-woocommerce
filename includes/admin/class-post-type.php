@@ -162,7 +162,6 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             return apply_filters('cwginstocknotifier_columns', $newcolumns);
         }
 
-
         public function insert_post_test() {
             $my_post = array(
                 'post_title' => "title",
@@ -406,11 +405,13 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                     ?>
                     <select style="width:320px;" data-placeholder="<?php _e("Filter by products", 'cwginstocknotifier'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwg_filter_by_products[]" multiple="multiple" class="wc-product-search">
                         <?php
-                        $current_v = isset($_GET['cwg_filter_by_products']) ? $_GET['cwg_filter_by_products'] : '';
-                        foreach ($current_v as $each_id) {
-                            $product = wc_get_product($each_id);
-                            if ($product) {
-                                printf('<option value="%s"%s>%s</option>', $each_id, ' selected="selected"', wp_kses_post($product->get_formatted_name()));
+                        $current_v = isset($_GET['cwg_filter_by_products']) ? $_GET['cwg_filter_by_products'] : array();
+                        if (is_array($current_v) && !empty($current_v)) {
+                            foreach ($current_v as $each_id) {
+                                $product = wc_get_product($each_id);
+                                if ($product) {
+                                    printf('<option value="%s"%s>%s</option>', $each_id, ' selected="selected"', wp_kses_post($product->get_formatted_name()));
+                                }
                             }
                         }
                         ?>

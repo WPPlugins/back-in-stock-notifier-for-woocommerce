@@ -47,10 +47,9 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             $product_name = $obj->display_product_name($this->subscriber_id);
             $product_sku = $obj->get_product_sku($this->subscriber_id);
             $only_product_name = $obj->display_only_product_name($this->subscriber_id);
+            $product_link = $obj->display_product_link($this->subscriber_id);
             $cart_url = esc_url_raw(add_query_arg('add-to-cart', $pid, get_permalink(wc_get_page_id('cart'))));
             $blogname = get_bloginfo('name');
-            $product_obj = wc_get_product($pid);
-            $product_link = $product_obj->get_permalink();
             $find_array = array('{product_name}', '{product_id}', '{product_link}', '{shopname}', '{email_id}', '{subscriber_email}', '{cart_link}', '{only_product_name}');
             $replace_array = array(strip_tags($product_name), $pid, $product_link, $blogname, $this->email, $this->email, $cart_url, $only_product_name);
             $formatted_content = str_replace($find_array, $replace_array, $content);

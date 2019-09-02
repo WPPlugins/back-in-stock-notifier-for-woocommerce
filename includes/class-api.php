@@ -143,8 +143,28 @@ if (!class_exists('CWG_Instock_API')) {
                 return false;
             }
         }
-        
-        
+
+        public function display_product_link($id) {
+            $variation_id = get_post_meta($id, 'cwginstock_variation_id', true);
+            $product_id = get_post_meta($id, 'cwginstock_product_id', true);
+            if ($product_id) {
+                $val = intval($variation_id);
+                if ($val > 0) {
+                    $variation = wc_get_product($variation_id);
+                    if ($variation) {
+                        $link = $variation->get_permalink();
+                        return $link;
+                    }
+                } else {
+                    $product = wc_get_product($product_id);
+                    if ($product) {
+                        return $product->get_permalink();
+                    }
+                }
+            }
+            return '';
+        }
+
         public function display_only_product_name($id) {
             $variation_id = get_post_meta($id, 'cwginstock_variation_id', true);
             $product_id = get_post_meta($id, 'cwginstock_product_id', true);
