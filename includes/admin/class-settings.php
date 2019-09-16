@@ -14,7 +14,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         }
 
         public function add_settings_menu() {
-            add_submenu_page('edit.php?post_type=cwginstocknotifier', 'Settings', 'Settings', 'manage_options', 'cwg-instock-mailer', array($this, 'manage_settings'));
+            add_submenu_page('edit.php?post_type=cwginstocknotifier', 'Settings', 'Settings', 'manage_woocommerce', 'cwg-instock-mailer', array($this, 'manage_settings'));
         }
 
         public function manage_settings() {
@@ -217,7 +217,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function mail_settings_heading() {
             _e('Customize Email Message and its corresponding settings', 'cwginstocknotifier');
             echo "<br> Available Shortcodes to be used for subject and message <br>";
-            echo "{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}, {only_product_name}";
+            echo "{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}, {only_product_name}, {only_product_sku}";
         }
 
         public function success_subscription_mail() {

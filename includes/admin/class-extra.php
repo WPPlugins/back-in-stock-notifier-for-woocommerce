@@ -13,7 +13,7 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
         }
 
         public function add_settings_menu() {
-            add_submenu_page('edit.php?post_type=cwginstocknotifier', __('Extensions', 'cwginstocknotifier'), __('Extensions', 'cwginstocknotifier'), 'manage_options', 'cwg-instock-extensions', array($this, 'manage_settings'));
+            add_submenu_page('edit.php?post_type=cwginstocknotifier', __('Extensions', 'cwginstocknotifier'), __('Extensions', 'cwginstocknotifier'), 'manage_woocommerce', 'cwg-instock-extensions', array($this, 'manage_settings'));
         }
 
         public function manage_settings() {

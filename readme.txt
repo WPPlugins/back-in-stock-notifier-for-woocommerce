@@ -144,6 +144,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.8.2 on 2nd September 2019
+New: Bulk Update Option added for mark the status
+New: SKU Shortcode added in email
+Tweak: Changed the capabilities from manage_options to manage_woocommerce for admin menu
+
 Version 1.8.1 on 14th August 2019
 New: Compatibility with WooCommerce 3.7
 Minor Fix: Debug Warning upon filter products in subscriber list table

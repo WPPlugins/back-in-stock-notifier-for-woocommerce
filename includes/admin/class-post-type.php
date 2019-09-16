@@ -35,6 +35,15 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
             // Bulk action unset edit
             add_filter('bulk_actions-edit-cwginstocknotifier', array($this, 'remove_from_bulk_actions'));
+            // handle bulk actions
+            add_filter('handle_bulk_actions-edit-cwginstocknotifier', array($this, 'handle_bulk_actions'), 10, 3);
+
+            //mark status to mail sent
+            add_action('cwginstocknotifier_handle_action_mark_status_sent', array($this, 'bulk_mark_status_sent'));
+            //mark status to subscribed
+            add_action('cwginstocknotifier_handle_action_mark_status_subscribed', array($this, 'bulk_mark_status_subscribed'));
+            //mark status to unsubscribed
+            add_action('cwginstocknotifier_handle_action_mark_status_unsubscribed', array($this, 'bulk_mark_status_unsubscribed'));
 
             add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
 
@@ -382,7 +391,18 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
         public function remove_from_bulk_actions($actions) {
             unset($actions['edit']);
-            return $actions;
+            $newactions = array();
+            $list_of_actions = array('mark_status_sent' => __('Change status to Mail Sent', 'cwginstocknotifier'), 'mark_status_subscribed' => __('Change status to Subscribed', 'cwginstocknotifier'), 'mark_status_unsubscribed' => __('Change status to Unsubscribed', 'cwginstocknotifier'));
+            foreach ($list_of_actions as $key => $each_action) {
+                $newactions[$key] = $each_action;
+            }
+            $merge_actions = array_merge($newactions, $actions);
+            return apply_filters('cwginstocknotifier_bulk_actions', $merge_actions);
+        }
+
+        public function handle_bulk_actions($redirect_to, $action, $post_ids) {
+            do_action('cwginstocknotifier_handle_action_' . $action, $post_ids);
+            return $redirect_to;
         }
 
         public function plugin_action_links($links) {
@@ -476,6 +496,57 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             $query = get_posts($args);
             return count($query);
             //wp_reset_postdata();
+        }
+
+        public function bulk_mark_status_sent($post_ids) {
+            $count = count($post_ids);
+            $stock_api = new CWG_Instock_API();
+            if (is_array($post_ids) && !empty($post_ids)) {
+                foreach ($post_ids as $each_id) {
+                    $stock_api->mail_sent_status($each_id);
+                    $logger = new CWG_Instock_Logger('success', "Manual changed status to Mail Sent - $each_id");
+                    $logger->record_log();
+                }
+
+                add_persistent_notice(array(
+                    'type' => 'success',
+                    'message' => __("$count - Data(s) Manually marked status to Mail Sent", 'cwginstocknotifier'),
+                ));
+            }
+        }
+
+        public function bulk_mark_status_subscribed($post_ids) {
+            $count = count($post_ids);
+            $stock_api = new CWG_Instock_API();
+            if (is_array($post_ids) && !empty($post_ids)) {
+                foreach ($post_ids as $each_id) {
+                    $stock_api->subscriber_subscribed($each_id);
+                    $logger = new CWG_Instock_Logger('success', "Manual changed status to Subscribe - $each_id");
+                    $logger->record_log();
+                }
+
+                add_persistent_notice(array(
+                    'type' => 'success',
+                    'message' => __("$count - Data(s) Manually marked status to Subscribe", 'cwginstocknotifier'),
+                ));
+            }
+        }
+
+        public function bulk_mark_status_unsubscribed($post_ids) {
+            $count = count($post_ids);
+            $stock_api = new CWG_Instock_API();
+            if (is_array($post_ids) && !empty($post_ids)) {
+                foreach ($post_ids as $each_id) {
+                    $stock_api->subscriber_unsubscribed($each_id);
+                    $logger = new CWG_Instock_Logger('success', "Manual changed status to Unsubscribe - $each_id");
+                    $logger->record_log();
+                }
+
+                add_persistent_notice(array(
+                    'type' => 'success',
+                    'message' => __("$count - Data(s) Manually marked status to Unsubscribe", 'cwginstocknotifier'),
+                ));
+            }
         }
 
     }
