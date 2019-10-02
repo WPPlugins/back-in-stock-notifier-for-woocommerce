@@ -1,136 +1,185 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
-if ( ! class_exists( 'CWG_Instock_Premium_Extensions' ) ) {
+if (!class_exists('CWG_Instock_Premium_Extensions')) {
 
-	class CWG_Instock_Premium_Extensions {
+    class CWG_Instock_Premium_Extensions {
 
-		public function __construct() {
-			//add_action( 'admin_menu', array( $this, 'add_settings_menu' ), 999 );
-		}
+        public function __construct() {
+            add_action('admin_menu', array($this, 'add_settings_menu'), 999);
+            // add_filter('woocommerce_screen_ids', array($this, 'manage_screen_ids'));
+        }
 
-		public function add_settings_menu() {
-			add_submenu_page( 'edit.php?post_type=cwginstocknotifier', __( 'Add-ons', 'back-in-stock-notifier-for-woocommerce' ), __( 'Add-ons', 'back-in-stock-notifier-for-woocommerce' ), 'manage_woocommerce', 'cwg-instock-extensions', array( $this, 'manage_settings' ) );
-		}
+        public function add_settings_menu() {
+            add_submenu_page('edit.php?post_type=cwginstocknotifier', __('Extensions', 'cwginstocknotifier'), __('Extensions', 'cwginstocknotifier'), 'manage_woocommerce', 'cwg-instock-extensions', array($this, 'manage_settings'));
+        }
 
-		public function manage_settings() {
-			$this->display_as_html();
-		}
+        public function manage_settings() {
+            ?>
+            <style type="text/css">
+                div.cwg-addon-wrap {
+                    width: 100%;
+                }
 
-		public function display_as_html() {
-			/**
-			 * Filter for add-on list
-			 *
-			 * @since 1.0.0
-			 */
-			$array_of_extensions = apply_filters(
-				'cwginstock_addon_list_with_link',
-				array(
-					'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/bundle-add-ons/',
-					'WPML - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/wpml/',
-					'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/unsubscribe/',
-					'Double Opt-In - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/doubleoptin/',
-					'Ban Email Domains and Email Addresses - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/ban-emails/',
-					'Export CSV - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/export-csv/',
-					'Custom CSS - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/custom-css/',
-					'Mailchimp - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/mailchimp/',
-					'Track Sales - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/track-sales/',
-					'Import CSV - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/import-csv/',
-					'Edit Subscribers - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/edit-subscribers/',
-					'PolyLang - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/polylang/',
-					'Twilio SMS - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/twilio-sms/',
-					'Klaviyo - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/klaviyo/',
-					'ActiveCampaign - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/active-campaign/',
-					'More Addons coming soon' => '',
-				)
-			);
-			?>
-			<div class="wrap cwg-addon-wrap">
+                div.cwg-addon-wrap .cwg-section {
+                    width: 200px;
+                    height: 200px;
+                    float: left;
+                    margin:10px;
+                }
+
+                div.cwg-section {
+                    background:#ff5544;
+                    position: relative;
+                }
 
 
 
-				<h1>Add-ons for Back In Stock Notifier</h1>
-				<p>
-					We have created a few add-ons below that enhance the core product with extended functionality.
-				</p>
+                div.cwg-section .cwg-addon-title {
+                    padding:5px;
+                    text-align: center;
+                    position: absolute;
+                    top: 40%;
+                    transform: translateY(-50%);
+                    color:#fff;
+                    font-weight:bolder;
+                    font-size:15px;
+                    line-height: 30px;
+                }
+                .cwg-addon-bottom {
 
-				<?php
-				$i = 1;
-				foreach ( $array_of_extensions as $name => $url ) {
-					$final_url = '' != $url ? $url : 'https://propluginslab.io/product-category/back-in-stock-notifier/';
-					?>
+                    position: absolute;
+                    bottom:0;
+                    left:0;
+                }
+                .cwg-addon-bottom input {
+                    width:200px;
+                }
 
-					<div class="cwg-section">
-						<a href="<?php echo esc_url_raw( $final_url ); ?>" target="__blank">
-							<span style="width: 200px;height: 200px;position: absolute;">
-								<span class="cwg-addon-title">
-									<?php echo esc_attr( $name ); ?>
-								</span>
-								<?php if ( '' != $url ) { ?>
-									<?php
-									if ( 1 == $i ) {
-										$price_tag = '$49';
-									} else {
-										$price_tag = '$19';
-									}
-									?>
-									<span class="pricetag">
-										<?php echo do_shortcode( $price_tag ); ?>
-									</span>
-									<span class="cwg-addon-bottom" style="font-weight:bold;">
+                .pricetag{
+                    white-space:nowrap;
+                    position:relative;
+                    margin:0 5px 0 10px;
+                    displaY:inline-block;
+                    height:25px;
+                    border-radius: 0 5px 5px 0;
+                    padding: 0 25px 0 15px;
+                    background:green;
+                    border: 0 solid green;
+                    border-top-width:1px;
+                    border-bottom-width:1px;
+                    color:#fff;
+                    line-height:23px;
+                }
 
-										<?php
-										if ( 1 == $i ) {
-											$text = 'Single Site for $49';
-										} else {
-											$text = 'Single Site for $19';
-										}
-										echo do_shortcode( get_submit_button( $text ) );
-										?>
-									</span>
-								<?php } ?>
-							</span>
-						</a>
-					</div>
-					<?php
-					$i++;
-				}
-				?>
-				<div class="clear"></div>
-				<h3>Additional Advantages of our Add-ons:</h3>
+                .pricetag:before{
+                    position:absolute;
+                    content:"\25CF";
+                    color:white;
+                    text-shadow: 0 0 1px #333;
+                    font-size:11px;
+                    line-height:0px;
+                    text-indent:12px;
+                    left:-15px;
+                    width: 1px;
+                    height:0px;
+                    border-right:14px solid green;
+                    border-top:  13px solid transparent;
+                    border-bottom:  13px solid transparent;
+                }
 
-				<p>- <strong>Effortless Integration</strong>: Seamlessly integrate these add-ons into your existing system with
-					ease.</p>
+            </style>
+            <?php
+            $this->display_as_html();
+        }
 
-				<p>- <strong>Enhanced Features</strong>: Enjoy a range of additional features and functionalities that elevate the
-					performance of the core product.</p>
+        public function display_as_html() {
+            $array_of_extensions = array(
+                'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/',
+                'WPML - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/wpml/',
+                'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/',
+                'Ban Email Domains and Email Addresses - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/',
+                'Export CSV - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/',
+                'Custom CSS - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/',
+                'More Addons coming soon' => '',
+            );
+            ?>
+            <div class="wrap cwg-addon-wrap">
+                <h1>
+                    Add-ons for Back In Stock Notifier
+                </h1>
+                <p>
+                    We created few add-ons below which boosts the core products with extended functionality.
+                </p>
+                <h3>Advantage of buying this Add-ons</h3>
+                <ol>
+                    <li>
+                        You can use this add-ons for Unlimited Sites, hence single purchase is enough.
+                    </li>
+                    <li>
+                        Premium Support
+                    </li>
+                    <li>
+                        No Subscription
+                    </li>
+                    <li>
+                        Handy Price for each Add-on - Just $5.00 only
+                    </li>
+                </ol>
 
-				<p>- <strong>Dedicated Assistance</strong>: Access our dedicated support team for any queries or assistance you
-					might need.</p>
+                <?php
+                $i = 1;
+                foreach ($array_of_extensions as $name => $url) {
 
-				<p>- <strong>Regular Updates</strong>: Stay up-to-date with regular updates that keep your add-ons in sync with the
-					latest industry trends.</p>
+                    $final_url = $url != '' ? $url : 'http://codewoogeek.online/product-category/back-in-stock-notifier/';
+                    ?>
 
-				<p>- <strong>Cost-Effective</strong>: These add-ons are available for an exclusive limited-time price of just $9.99
-					each, providing incredible value.</p>
+                    <div class="cwg-section">
+                        <a href="<?php echo $final_url; ?>" target="__blank">
+                            <span style="width: 200px;height: 200px;position: absolute;">
+                                <span class="cwg-addon-title">
+                                    <?php echo $name; ?>
+                                </span>
+                                <?php if ($url != '') { ?>
+                                    <?php if ($i == 1) { ?>
+                                        <span class="pricetag">$20.00</span>
+                                    <?php } ?>
+                                    <span class="cwg-addon-bottom" style="font-weight:bold;">
 
-				<p>- <strong>Unmatched Convenience</strong>: Say goodbye to recurring payments with our one-time fee structure.</p>
+                                        <?php
+                                        if ($i == 1) {
+                                            $text = "Unlimited Sites for $20.00";
+                                        } else {
+                                            $text = "Unlimited Sites for $5.00";
+                                        }
+                                        echo get_submit_button($text);
+                                        ?>
+                                    </span>
+                                <?php } ?>
+                            </span>
+                        </a>
+                    </div>
+                    <?php
+                    $i++;
+                }
+                ?>
+                <div class="clear"></div>
+            </div>
+            <?php
+        }
 
-				<p>- <strong>Satisfaction Guaranteed</strong>: We are confident in the quality and performance of our add-ons, so
-					your satisfaction is guaranteed.</p>
+        public function manage_screen_ids($screen_ids) {
+            $get_current_screen = get_current_screen();
+            $screen = $get_current_screen->id;
+            if ($screen == 'cwginstocknotifier_page_cwg-instock-extensions') {
+                $screen_ids[] = $screen;
+            }
+            return $screen_ids;
+        }
 
-				<p>- <strong>Flexible Options</strong>: Choose individual add-ons or opt for our bundle to tailor your experience to
-					your exact needs.</p>
+    }
 
-
-				<div class="clear"></div>
-			</div>
-			<?php
-		}
-
-	}
-
-	new CWG_Instock_Premium_Extensions();
+    new CWG_Instock_Premium_Extensions();
 }
