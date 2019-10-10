@@ -16,6 +16,9 @@ if (!class_exists('CWG_Instock_Core')) {
             add_action('woocommerce_variation_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('cwginstock_trigger_status', array($this, 'trigger_instock_status'), 999, 3);
             add_action('cwg_instock_mail_send_as_copy', array($this, 'send_subscription_copy_to_recipients'), 10, 4);
+            add_action('cwg_instock_mail_sent_success', array($this, 'recount_subscribers_upon_instock'), 99);
+            add_action('cwg_instock_bulk_status_action', array($this, 'recount_subscribers_upon_bulk_action'), 99, 2);
+            add_filter('cwginstock_trigger_status_variation', array($this, 'alter_data_when_sync_variation_stock'), 99, 2);
         }
 
         public function initialize() {
@@ -66,6 +69,14 @@ if (!class_exists('CWG_Instock_Core')) {
             }
         }
 
+        public function alter_data_when_sync_variation_stock($get_data, $id) {
+            $object = wc_get_product($id);
+            if ($object->is_type('variable') && $object->child_is_in_stock()) {
+                $get_data = array();
+            }
+            return $get_data;
+        }
+
         public function send_subscription_copy_to_recipients($to, $subject, $message, $headers) {
             $get_option = get_option('cwginstocksettings');
             $check_copy_enabled = isset($get_option['enable_copy_subscription']) && $get_option['enable_copy_subscription'] == '1' ? true : false;
@@ -81,6 +92,19 @@ if (!class_exists('CWG_Instock_Core')) {
                     }
                 }
             }
+        }
+
+        public function recount_subscribers_upon_instock($subscriber_id) {
+            $obj = new CWG_Instock_API();
+            $get_product_id = get_post_meta($subscriber_id, 'cwginstock_product_id', true);
+            if ($get_product_id) {
+                $get_count = $obj->get_subscribers_count($get_product_id, 'cwg_subscribed');
+                update_post_meta($get_product_id, 'cwg_total_subscribers', $get_count);
+            }
+        }
+
+        public function recount_subscribers_upon_bulk_action($subscriber_id, $status) {
+            $this->recount_subscribers_upon_instock($subscriber_id);
         }
 
     }

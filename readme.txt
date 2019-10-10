@@ -144,9 +144,15 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.8.4 on 3rd October 2019
+New: Subscribers Count Column in Product List Table(Admin) including sorting - Feature helps to restock product on priority
+Fix: Mail sent to all Variations instead of corresponding variation
+Fix: Removed unwanted codes from core
+
 Version 1.8.3 on 16th September 2019
 New: Ignore WooCommerce Out of Stock Visibility settings for Variations as an option in our settings page
 New: [Compatible with WPC Product Bundle Plugin](https://wordpress.org/plugins/woo-product-bundle/)
+
 Version 1.8.2 on 2nd September 2019
 New: Bulk Update Option added for mark the status
 New: SKU Shortcode added in email

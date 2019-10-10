@@ -45,6 +45,8 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 $id = $obj->insert_subscriber();
                 if ($id) {
                     $obj->insert_data($id);
+                    $get_count = $obj->get_subscribers_count($product_id, 'cwg_subscribed');
+                    update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
                     do_action('cwginstock_after_insert_subscriber', $id, $post_data);
                     //logger
                     $logger = new CWG_Instock_Logger('success', "Subscriber #$get_email successfully subscribed - #$id");

@@ -92,9 +92,9 @@ if (!class_exists('CWG_Instock_API')) {
             $get_posts = get_posts($args);
             return $get_posts;
         }
-        
+
         public function subscriber_subscribed($subscribe_id) {
-             $args = array(
+            $args = array(
                 'ID' => $subscribe_id,
                 'post_type' => 'cwginstocknotifier',
                 'post_status' => 'cwg_subscribed',
@@ -294,6 +294,31 @@ if (!class_exists('CWG_Instock_API')) {
                 }
             }
             return '';
+        }
+
+        public function get_subscribers_count($product_id, $status = 'any') {
+            $args = array(
+                'post_type' => 'cwginstocknotifier',
+                'post_status' => $status,
+                'meta_query' => array(
+                    array(
+                        'key' => 'cwginstock_product_id',
+                        'value' => array($product_id),
+                        'compare' => 'IN',
+                    )),
+                'numberposts' => -1,
+            );
+            $query = get_posts($args);
+            return count($query);
+        }
+
+        public function get_meta_values($key = '', $type = 'post', $status = 'cwg_subscribed') {
+            global $wpdb;
+            if (empty($key)) {
+                return;
+            }
+            $meta_value = $wpdb->get_col($wpdb->prepare("SELECT DISTINCT pm.meta_value FROM {$wpdb->postmeta} pm LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND p.post_status = %s AND p.post_type = %s", $key, $status, $type));
+            return $meta_value;
         }
 
     }
