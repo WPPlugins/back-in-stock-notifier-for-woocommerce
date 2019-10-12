@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.8.4
+ * Version: 1.8.5
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 3.7
+ * WC tested up to: 3.7.1
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.8.4';
+        public $version = '1.8.5';
 
         /**
          *

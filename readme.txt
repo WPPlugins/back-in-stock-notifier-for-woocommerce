@@ -144,6 +144,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.8.5 on 10th October 2019
+Fix: Debug Error upon Subscribe from Frontend
+Fix: Allow Sync Variation to Variable Product for Instock Notification when variable product has only one variation
+
 Version 1.8.4 on 3rd October 2019
 New: Subscribers Count Column in Product List Table(Admin) including sorting - Feature helps to restock product on priority
 Fix: Mail sent to all Variations instead of corresponding variation

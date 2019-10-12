@@ -15,7 +15,7 @@ if (!class_exists('CWG_Instock_Core')) {
             add_action('woocommerce_product_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('woocommerce_variation_set_stock_status', array($this, 'action_based_on_stock_status'), 999, 3);
             add_action('cwginstock_trigger_status', array($this, 'trigger_instock_status'), 999, 3);
-            add_action('cwg_instock_mail_send_as_copy', array($this, 'send_subscription_copy_to_recipients'), 10, 4);
+            add_action('cwg_instock_mail_send_as_copy', array($this, 'send_subscription_copy_to_recipients'), 10, 3);
             add_action('cwg_instock_mail_sent_success', array($this, 'recount_subscribers_upon_instock'), 99);
             add_action('cwg_instock_bulk_status_action', array($this, 'recount_subscribers_upon_bulk_action'), 99, 2);
             add_filter('cwginstock_trigger_status_variation', array($this, 'alter_data_when_sync_variation_stock'), 99, 2);
@@ -72,12 +72,16 @@ if (!class_exists('CWG_Instock_Core')) {
         public function alter_data_when_sync_variation_stock($get_data, $id) {
             $object = wc_get_product($id);
             if ($object->is_type('variable') && $object->child_is_in_stock()) {
-                $get_data = array();
+                $count = $object->get_children(); //if variable product contain one variation some theme has consider as variable product id instead of variation
+                $count = count($count); //somecase it yields fatal error when call directly in if condition
+                if ($count > 1) {
+                    $get_data = array();
+                }
             }
             return $get_data;
         }
 
-        public function send_subscription_copy_to_recipients($to, $subject, $message, $headers) {
+        public function send_subscription_copy_to_recipients($to, $subject, $message) {
             $get_option = get_option('cwginstocksettings');
             $check_copy_enabled = isset($get_option['enable_copy_subscription']) && $get_option['enable_copy_subscription'] == '1' ? true : false;
             if ($check_copy_enabled) {
@@ -87,7 +91,7 @@ if (!class_exists('CWG_Instock_Core')) {
                     if (is_array($explode_data) && !empty($explode_data)) {
                         foreach ($explode_data as $each_mail) {
                             $mailer = WC()->mailer();
-                            $sendmail = $mailer->send($each_mail, $subject, $message, $headers);
+                            $sendmail = $mailer->send($each_mail, $subject, $message);
                         }
                     }
                 }
