@@ -379,7 +379,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 #cwgimage p {
                     display:none;
                 }
-                
+
                 .column-cwgimage p {
                     display:none;
                 }
@@ -546,7 +546,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 if ($get_data != $subscribers_count) {
                     update_post_meta($post_id, 'cwg_total_subscribers', $subscribers_count);
                 } else {
-                    add_post_meta($post_id, 'cwg_total_subscribers', $subscribers_count);
+                    add_post_meta($post_id, 'cwg_total_subscribers', $subscribers_count, true);
                 }
                 if ($subscribers_count > 0) {
                     echo "<a href='$query_arg'> $subscribers_count </a>";

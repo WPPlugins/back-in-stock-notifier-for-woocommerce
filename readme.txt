@@ -144,6 +144,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.8.5.1  on 13th October 2019
+Fix: Duplicate Meta "cwg_total_subscribers" generated for products
+ 
 Version 1.8.5 on 10th October 2019
 Fix: Debug Error upon Subscribe from Frontend
 Fix: Allow Sync Variation to Variable Product for Instock Notification when variable product has only one variation
