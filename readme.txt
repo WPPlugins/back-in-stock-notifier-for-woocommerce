@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.2.3
+Tested up to: 5.3
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -144,6 +144,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9 on 29th October 2019
+New: Google reCAPTCHA v2 Response verify it in Server Side(as an option - this will ignore WP Nonce Validation)
+Tweak: Dev API added to customize RAW Subject and Message for Email
+
 Version 1.8.5.1  on 13th October 2019
 Fix: Duplicate Meta "cwg_total_subscribers" generated for products
  

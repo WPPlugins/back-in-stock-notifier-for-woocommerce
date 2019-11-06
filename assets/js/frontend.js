@@ -7,6 +7,8 @@ var emptyemail = cwginstock.empty_email;
 var invalidemail = cwginstock.invalid_email;
 var recaptcha_enabled = cwginstock.enable_recaptcha;
 var recaptcha_site_key = cwginstock.recaptcha_site_key;
+var recaptcha_verify_enabled = cwginstock.enable_recaptcha_verify;
+var recaptcha_secret_present = cwginstock.recaptcha_secret_present;
 var is_iagree = cwginstock.is_iagree_enable;
 var iagree_error = cwginstock.iagree_error;
 
@@ -16,8 +18,11 @@ function cwginstock_isEmail(email) {
     return regex.test(email);
 }
 
-function cwginstock_recaptcha_callback() {
+function cwginstock_recaptcha_callback(response) {
     document.getElementsByClassName("cwgstock_button")[0].disabled = false;
+    if (recaptcha_verify_enabled == '1' && recaptcha_secret_present == 'yes') {
+        document.getElementsByClassName("cwg-security")[0].value = response;
+    }
 }
 
 var googlerecaptcha_widget_id = null;

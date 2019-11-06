@@ -13,8 +13,8 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
             $this->email = get_post_meta($subscriber_id, 'cwginstock_subscriber_email', true);
             do_action('cwg_instock_before_instock_mail', $this->email, $this->subscriber_id);
             $option = get_option('cwginstocksettings');
-            $this->get_subject = $option['instock_mail_subject'];
-            $this->get_message = nl2br($option['instock_mail_message']);
+            $this->get_subject = apply_filters('cwginstock_raw_subject', $option['instock_mail_subject'], $subscriber_id);
+            $this->get_message = apply_filters('cwginstock_raw_message', nl2br($option['instock_mail_message']), $subscriber_id);
         }
 
         public function from_email() {
@@ -43,7 +43,6 @@ if (!class_exists('CWG_Trigger_Instock_Mail')) {
         private function replace_shortcode($content) {
             $obj = new CWG_Instock_API();
             $product_name = $obj->display_product_name($this->subscriber_id);
-            $product_sku = $obj->get_product_sku($this->subscriber_id);
             $only_product_name = $obj->display_only_product_name($this->subscriber_id);
             $product_link = $obj->display_product_link($this->subscriber_id);
             $only_product_sku = $obj->get_product_sku($this->subscriber_id);

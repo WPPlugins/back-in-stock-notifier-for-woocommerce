@@ -9,13 +9,12 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
     class CWG_Trigger_Subscribe_Mail {
 
         public function __construct($subscriber_id) {
-
             $this->subscriber_id = $subscriber_id;
             $this->email = get_post_meta($subscriber_id, 'cwginstock_subscriber_email', true);
             do_action('cwg_instock_before_subscribe_mail', $this->email, $this->subscriber_id);
             $option = get_option('cwginstocksettings');
-            $this->get_subject = $option['success_sub_subject'];
-            $this->get_message = nl2br($option['success_sub_message']);
+            $this->get_subject = apply_filters('cwgsubscribe_raw_subject', $option['success_sub_subject'], $subscriber_id);
+            $this->get_message = apply_filters('cwgsubscribe_raw_message', nl2br($option['success_sub_message']), $subscriber_id);
         }
 
         public function from_email() {
@@ -45,7 +44,6 @@ if (!class_exists('CWG_Trigger_Subscribe_Mail')) {
             $obj = new CWG_Instock_API();
             $pid = get_post_meta($this->subscriber_id, 'cwginstock_pid', true);
             $product_name = $obj->display_product_name($this->subscriber_id);
-            $product_sku = $obj->get_product_sku($this->subscriber_id);
             $only_product_name = $obj->display_only_product_name($this->subscriber_id);
             $product_link = $obj->display_product_link($this->subscriber_id);
             $only_product_sku = $obj->get_product_sku($this->subscriber_id);
