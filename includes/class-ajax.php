@@ -13,6 +13,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
             add_action('wp_ajax_nopriv_cwginstock_product_subscribe', array($this, 'ajax_subscription'));
             add_action('cwginstock_ajax_data', array($this, 'perform_action_on_ajax_data'));
             add_action('cwginstock_after_insert_subscriber', array($this, 'perform_action_after_insertion'), 10, 2);
+            add_action('wp_ajax_woocommerce_json_search_tags', array($this, 'json_search_tags'));
         }
 
         public function ajax_subscription() {
@@ -106,6 +107,43 @@ if (!class_exists('CWG_Instock_Ajax')) {
             $args = array('body' => array('secret' => $site_key, 'response' => $gresponse));
             $response = wp_remote_post($verify_url, $args);
             return $response;
+        }
+
+        public static function json_search_tags() {
+            ob_start();
+
+            check_ajax_referer('search-tags', 'security');
+
+            if (!current_user_can('edit_products')) {
+                wp_die(-1);
+            }
+
+            $search_text = isset($_GET['term']) ? wc_clean(wp_unslash($_GET['term'])) : '';
+
+            if (!$search_text) {
+                wp_die();
+            }
+
+            $found_tags = array();
+            $args = array(
+                'taxonomy' => array('product_tag'),
+                'orderby' => 'id',
+                'order' => 'ASC',
+                'hide_empty' => true,
+                'fields' => 'all',
+                'name__like' => $search_text,
+            );
+
+            $terms = get_terms($args);
+
+            if ($terms) {
+                foreach ($terms as $term) {
+                    $term->formatted_name = '';
+                    $term->formatted_name .= $term->name . ' (' . $term->count . ')';
+                    $found_tags[$term->term_id] = $term;
+                }
+            }
+            wp_send_json(apply_filters('woocommerce_json_search_found_tags', $found_tags));
         }
 
     }

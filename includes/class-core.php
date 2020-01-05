@@ -19,6 +19,7 @@ if (!class_exists('CWG_Instock_Core')) {
             add_action('cwg_instock_mail_sent_success', array($this, 'recount_subscribers_upon_instock'), 99);
             add_action('cwg_instock_bulk_status_action', array($this, 'recount_subscribers_upon_bulk_action'), 99, 2);
             add_filter('cwginstock_trigger_status_variation', array($this, 'alter_data_when_sync_variation_stock'), 99, 2);
+            add_filter('cwginstock_replace_shortcode', array($this, 'replace_shortcode_with_parameters'), 10, 2);
         }
 
         public function initialize() {
@@ -109,6 +110,26 @@ if (!class_exists('CWG_Instock_Core')) {
 
         public function recount_subscribers_upon_bulk_action($subscriber_id, $status) {
             $this->recount_subscribers_upon_instock($subscriber_id);
+        }
+
+        public function replace_shortcode_with_parameters($content, $subscriber_id) {
+            //return $content;
+            $obj = new CWG_Instock_API();
+            $prefix = '{product_image=';
+            $suffix = '}';
+            $get_the_shortcode_content = $obj->get_match_based_on_prefix_suffix($content, $prefix, $suffix);
+            if (is_array($get_the_shortcode_content) && !empty($get_the_shortcode_content)) {
+                //exits
+                foreach ($get_the_shortcode_content as $each_parameters) {
+                    $explode_data = explode('x', $each_parameters); //if param value contain something like widthxheight(ex 300x200)
+                    $count = count($explode_data);
+                    $shortcode = $prefix . $each_parameters . $suffix;
+                    $each_parameters = $count > 1 ? array((int) $explode_data[0], (int) $explode_data[1]) : $each_parameters;
+                    $replace_shortcode = $obj->get_product_image($subscriber_id, $each_parameters);
+                    $content = str_replace($shortcode, $replace_shortcode, $content);
+                }
+            }
+            return $content;
         }
 
     }

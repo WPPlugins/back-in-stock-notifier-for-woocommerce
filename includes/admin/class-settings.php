@@ -55,6 +55,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 
             add_settings_field('cwginstock_visibility_products', __('Show/Hide Subscribe Form for specific products', 'cwginstocknotifier'), array($this, 'visibility_for_specific_products'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_categories', __('Show/Hide Subscribe Form for specific categories', 'cwginstocknotifier'), array($this, 'visibility_for_specific_categories'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+            add_settings_field('cwginstock_visibility_tags', __('Show/Hide Subscribe Form for specific tags', 'cwginstocknotifier'), array($this, 'visibility_for_specific_tags'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
             add_settings_field('cwginstock_visibility_on_regular', __('Hide Subscribe Form on Regular Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_regular'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_on_sale', __('Hide Subscribe Form on Sale Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_sale'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
@@ -182,6 +183,28 @@ if (!class_exists('CWG_Instock_Settings')) {
             <?php
         }
 
+        public function visibility_for_specific_tags() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <select style="width:320px;" data-placeholder="<?php _e("Select Product Tags", 'cwginstocknotifier'); ?>" data-allow_clear="true" name="cwginstocksettings[specific_tags][]" multiple="multiple" class="wc-tag-search">
+                <?php
+                $current_v = isset($options['specific_tags']) ? $options['specific_tags'] : '';
+                if (is_array($current_v) && !empty($current_v)) {
+                    foreach ($current_v as $each_slug) {
+                        $current_category = $each_slug ? get_term_by('slug', $each_slug, 'product_tag') : false;
+                        if ($current_category) {
+                            printf('<option value="%s"%s>%s</option>', $each_slug, ' selected="selected"', esc_html($current_category->name . "(" . $current_category->count . ")"));
+                        }
+                    }
+                }
+                ?>
+            </select>
+            <label><input type="radio" name="cwginstocksettings[specific_tags_visibility]" <?php isset($options['specific_tags_visibility']) ? checked($options['specific_tags_visibility'], 1) : ''; ?> value="1"/> <?php _e('Show', 'cwginstocknotifier'); ?></label>
+            <label><input type="radio" name="cwginstocksettings[specific_tags_visibility]" <?php isset($options['specific_tags_visibility']) ? checked($options['specific_tags_visibility'], 2) : ''; ?> value="2"/> <?php _e('Hide', 'cwginstocknotifier'); ?></label>
+            <p><i><?php _e("By Default this field will empty means subscribe form will shown to all out of stock products by default", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+
         public function visibility_settings_for_product_on_sale() {
             $options = get_option('cwginstocksettings');
             ?>
@@ -228,7 +251,9 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function mail_settings_heading() {
             _e('Customize Email Message and its corresponding settings', 'cwginstocknotifier');
             echo "<br> Available Shortcodes to be used for subject and message <br>";
-            echo "{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}, {only_product_name}, {only_product_sku}";
+            echo "<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}, {only_product_name}, {only_product_sku}, {product_image}</strong>";
+            echo "<br> If you want to show the image with specified size then you can try something like this one <strong>{product_image=thumbnail}</strong>, (you can pass parameter like <strong>thumbnail/medium/large</strong>) it also accept any custom width and height by pass something like this one <strong>{product_image=100x100}</strong> (widthxheight)";
+            echo "<br> <strong> When you use {product_link} or {cart_link} make sure you add anchor tag(some email client shows as plain text instead of hyperlink) <pre>&lt;a href='{product_link}'&gt;{product_name}&lt;/a&gt; </pre><pre>&lt;a href='{cart_link}'&gt;{cart_link}&lt;/a&gt;</pre> </strong>";
         }
 
         public function success_subscription_mail() {
@@ -307,7 +332,7 @@ if (!class_exists('CWG_Instock_Settings')) {
             $success_subscribe_message = "Dear {subscriber_email}, <br/>"
                     . "Thank you for subscribing/opting-in to #{product_name}. You will receive this communication occasionally.";
             $instock_message = "Hello {email_id}, <br/>"
-                    . "Thank you for registering for {product_name} sale. {product_name} available for purchase for a limited time until stocks last. <br/> Hurry to add this product {product_name} directly to cart {cart_link}";
+                    . "Thank you for registering for {product_name} sale. {product_name} available for purchase for a limited time until stocks last. <br/> Hurry to add this product {product_name} directly to cart <a href='{cart_link}'>{cart_link}</a>";
             $data = apply_filters('cwginstock_default_values', array(
                 'form_title' => 'Email when stock available',
                 'form_placeholder' => 'Your Email Address',
@@ -332,6 +357,12 @@ if (!class_exists('CWG_Instock_Settings')) {
             if (!isset($get_data['specific_categories_visibility'])) {
                 $get_data['specific_categories_visibility'] = '1';
                 $get_data['specific_products_visibility'] = '1';
+                update_option('cwginstocksettings', $get_data);
+            }
+
+            $get_data = get_option('cwginstocksettings');
+            if (!isset($get_data['specific_tags_visibility'])) {
+                $get_data['specific_tags_visibility'] = '1';
                 update_option('cwginstocksettings', $get_data);
             }
 

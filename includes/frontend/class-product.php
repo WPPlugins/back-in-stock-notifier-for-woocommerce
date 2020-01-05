@@ -16,7 +16,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             //some theme variation disabled by default if it is out of stock so for that workaround solution
             add_filter('woocommerce_variation_is_active', array($this, 'enable_disabled_variation_dropdown'), 100, 2);
             //hide out of stock products from catalog is checked bypass to display variation dropdown instead of hide
-            add_filter('option_woocommerce_hide_out_of_stock_items', array($this, 'display_out_of_stock_products_in_variable'));
+            add_filter('option_woocommerce_hide_out_of_stock_items', array($this, 'display_out_of_stock_products_in_variable'), 999);
         }
 
         public function display_in_simple_product() {
@@ -57,7 +57,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             } else {
                 $variation_id = 0;
             }
-            if ($check_guest_visibility && $check_member_visibility && ($this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id)) && $this->visibility_on_regular_or_sale($product, $variation)) {
+            if ($check_guest_visibility && $check_member_visibility && ($this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id)) && $this->visibility_on_regular_or_sale($product, $variation) && $this->is_viewable_for_product_tag($product_id)) {
                 //wp_enqueue_script('cwginstock_jquery_validation');
                 do_action('cwg_instock_before_subscribe_form');
 
@@ -171,6 +171,30 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             return true;
         }
 
+        public function is_viewable_for_product_tag($product_id) {
+            $option = get_option('cwginstocksettings');
+            $selected_tags = isset($option['specific_tags']) ? $option['specific_tags'] : array();
+            $tags_visibility_mode = isset($option['specific_tags_visibility']) ? $option['specific_tags_visibility'] : '';
+
+            if ((is_array($selected_tags) && !empty($selected_tags)) && $tags_visibility_mode != '') {
+                $terms = wp_get_post_terms($product_id, array('product_tag'), array('fields' => 'slugs'));
+                if ($terms) {
+                    //if any value matched with settings then it will return matched values if not it will return only empty value
+                    $intersect = array_intersect($terms, $selected_tags);
+                    //$categories_visibility_mode 1 is for show and 2 is for hide
+                    if ($tags_visibility_mode == '1' && empty($intersect)) {
+                        return false;
+                    } elseif ($tags_visibility_mode == '2' && !empty($intersect)) {
+                        return false;
+                    }
+                } elseif (empty($terms) && $tags_visibility_mode == '1') {
+                    //somewhere settings configured and set the visibility to show then hide it in current product
+                    return false;
+                }
+            }
+            return true;
+        }
+
         public function visibility_on_regular_or_sale($product, $variation) {
             $option = get_option('cwginstocksettings');
             $hide_on_regular = isset($option['hide_on_regular']) && $option['hide_on_regular'] == '1' ? true : false;
@@ -183,6 +207,10 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         public function display_out_of_stock_products_in_variable($value) {
             $option = get_option('cwginstocksettings');
             $ignore_wc_visibility = isset($option['ignore_wc_visibility']) && $option['ignore_wc_visibility'] == '1' ? true : false;
+            if (!class_exists('WooCommerce')) {
+                //to avoid fatal error is_product conflict with other plugins like boost sales etc
+                return $value;
+            }
             if (is_product() && $ignore_wc_visibility) {
                 //remove restriction only on single product page and followed by our settings page
                 return 'no';

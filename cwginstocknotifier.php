@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.9
+ * Version: 1.9.1
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 3.7.1
+ * WC tested up to: 3.8
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.9';
+        public $version = '1.9.1';
 
         /**
          *
@@ -172,6 +172,9 @@ if (!class_exists('CWG_Instock_Notifier')) {
 
         public function admin_enqueue_scripts() {
             wp_enqueue_style('cwginstock_admin_css', CWGINSTOCK_PLUGINURL . '/assets/css/admin.css', array(), $this->version);
+            wp_register_script('cwginstock_admin_js', CWGINSTOCK_PLUGINURL . '/assets/js/admin.js', array('jquery', 'wc-enhanced-select'), $this->version);
+            wp_localize_script('cwginstock_admin_js', 'cwg_enhanced_selected_params', array('search_tags_nonce' => wp_create_nonce('search-tags')));
+            wp_enqueue_script('cwginstock_admin_js');
         }
 
         public function load_plugin_textdomain() {
@@ -195,7 +198,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 
         public function remove_help_tab_context() {
             $screen = get_current_screen();
-            if ($screen->id == 'edit-cwginstocknotifier' || $screen->id=='cwginstocknotifier_page_cwg-instock-mailer') {
+            if ($screen->id == 'edit-cwginstocknotifier' || $screen->id == 'cwginstocknotifier_page_cwg-instock-mailer') {
                 $screen->remove_help_tabs();
             }
         }

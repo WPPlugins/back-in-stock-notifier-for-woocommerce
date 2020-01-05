@@ -144,6 +144,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.1 on 06th November 2019
+New: Visibility Subscribe Form based on Product Tag
+New: {product_image} shortcode added to show corresponding product image, you can also define the size in shortcode like {product_image=thumbnail}, accepted values are thumbnail/medium/large/ 300x200(any width and height value)
+New: Tested with WooCommerce Version 3.8
+Fix: Fatal error Undefined function is_product() when conflict with third party plugins(WooCommerce Boost sales)
+
 Version 1.9 on 29th October 2019
 New: Google reCAPTCHA v2 Response verify it in Server Side(as an option - this will ignore WP Nonce Validation)
 Tweak: Dev API added to customize RAW Subject and Message for Email
