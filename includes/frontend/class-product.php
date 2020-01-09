@@ -124,7 +124,13 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         }
 
         public function enable_disabled_variation_dropdown($active, $variation) {
-            return true;
+            $option = get_option('cwginstocksettings');
+            $ignore_disabled_variation = isset($option['ignore_disabled_variation']) && $option['ignore_disabled_variation'] == '1' ? true : false;
+            if (!$ignore_disabled_variation) {
+                //if it is false then enable disabled out of stock variation from theme
+                $active = true;
+            }
+            return $active;
         }
 
         public function is_viewable($product_id, $variation_id = 0) {

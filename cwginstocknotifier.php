@@ -5,7 +5,7 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.9.1
+ * Version: 1.9.2
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.9.1';
+        public $version = '1.9.2';
 
         /**
          *
@@ -143,9 +143,9 @@ if (!class_exists('CWG_Instock_Notifier')) {
             if (!$check_already_enqueued) {
                 wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
-            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery', 'jquery-blockui'), $this->version, true);
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
 
-            wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.css', array(), $this->version, false);
+            wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.min.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
 
             $get_option = get_option('cwginstocksettings');

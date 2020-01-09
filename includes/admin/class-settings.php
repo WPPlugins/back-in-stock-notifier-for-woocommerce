@@ -59,7 +59,8 @@ if (!class_exists('CWG_Instock_Settings')) {
 
             add_settings_field('cwginstock_visibility_on_regular', __('Hide Subscribe Form on Regular Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_regular'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_on_sale', __('Hide Subscribe Form on Sale Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_sale'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
-
+            
+            add_settings_field('cwginstock_bypass_disabled_variation', __("Don't overwrite disabled out of stock variations from theme configuration", 'cwginstocknotifier'), array($this, 'disabled_variation_settings_option'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_bypass_wc_visibility', __('Ignore WooCommerce Out of Stock Visibility Settings for Variation', 'cwginstocknotifier'), array($this, 'ignore_settings_for_wc_out_of_stock_visibility'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
             add_settings_section('cwginstock_section_error', __('Message Settings', 'cwginstocknotifier'), array($this, 'error_section_heading'), 'cwginstocknotifier_settings');
@@ -210,6 +211,15 @@ if (!class_exists('CWG_Instock_Settings')) {
             ?>
             <input type='checkbox' name='cwginstocksettings[hide_on_sale]' <?php isset($options['hide_on_sale']) ? checked($options['hide_on_sale'], 1) : ''; ?> value="1"/>
             <p><i><?php _e("Hide Subscribe Form on Sale Products out of stock", 'cwginstocknotifier'); ?></i></p>
+            <?php
+        }
+        
+        public function disabled_variation_settings_option() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <p>Some themes disable variation out of stock by default and some by an option, when activate our plugin it overwrite theme configuration(disabled variation become selectable), so by enable this option our plugin settings will not overwrite theme configuration</p>
+            <input type='checkbox' name='cwginstocksettings[ignore_disabled_variation]' <?php isset($options['ignore_disabled_variation']) ? checked($options['ignore_disabled_variation'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Enable this option to not overwrite disabled out of stock variation settings from themes(some themes)", 'cwginstocknotifier'); ?></i></p>
             <?php
         }
 

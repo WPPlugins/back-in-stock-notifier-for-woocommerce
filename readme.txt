@@ -106,7 +106,7 @@ You can contact us via support Forum of WordPress or by creating a support ticke
 
 * PHP version 5.2.4 or greater (PHP 5.6 or greater is recommended)
 * MySQL version 5.0 or greater (MySQL 5.6 or greater is recommended)
-* WooCommerce 2.6
+* WooCommerce 3.0
 * WordPress 4.7+
 
 = Automatic installation =
@@ -144,6 +144,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.2 on 06th January 2020
+New: Option added to not overwrite theme configuration for disabled variations
+New: Minified JS and CSS
+
 Version 1.9.1 on 06th November 2019
 New: Visibility Subscribe Form based on Product Tag
 New: {product_image} shortcode added to show corresponding product image, you can also define the size in shortcode like {product_image=thumbnail}, accepted values are thumbnail/medium/large/ 300x200(any width and height value)
