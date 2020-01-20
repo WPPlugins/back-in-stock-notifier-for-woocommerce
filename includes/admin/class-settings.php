@@ -11,6 +11,7 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_action('admin_menu', array($this, 'add_settings_menu'));
             add_action('admin_init', array($this, 'register_manage_settings'));
             add_action('admin_init', array($this, 'default_value'));
+            $this->api = new CWG_Instock_API();
         }
 
         public function add_settings_menu() {
@@ -39,8 +40,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         }
 
         public function register_manage_settings() {
-//delete_option('csb_settings');
-            register_setting('cwginstocknotifier_settings', 'cwginstocksettings');
+            register_setting('cwginstocknotifier_settings', 'cwginstocksettings', array($this, 'sanitize_data'));
             add_settings_section('cwginstock_section', __('Frontend Form', 'cwginstocknotifier'), array($this, 'section_heading'), 'cwginstocknotifier_settings');
             add_settings_field('cwg_instock_form_title', __('Title for Subscribe Form', 'cwginstocknotifier'), array($this, 'form_title'), 'cwginstocknotifier_settings', 'cwginstock_section');
             add_settings_field('cwg_instock_form_placeholder', __('Placeholder for Email Field', 'cwginstocknotifier'), array($this, 'form_email_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section');
@@ -59,7 +59,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 
             add_settings_field('cwginstock_visibility_on_regular', __('Hide Subscribe Form on Regular Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_regular'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_on_sale', __('Hide Subscribe Form on Sale Products out of stock', 'cwginstocknotifier'), array($this, 'visibility_settings_for_product_on_sale'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
-            
+
             add_settings_field('cwginstock_bypass_disabled_variation', __("Don't overwrite disabled out of stock variations from theme configuration", 'cwginstocknotifier'), array($this, 'disabled_variation_settings_option'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_bypass_wc_visibility', __('Ignore WooCommerce Out of Stock Visibility Settings for Variation', 'cwginstocknotifier'), array($this, 'ignore_settings_for_wc_out_of_stock_visibility'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
@@ -94,21 +94,21 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function form_title() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[form_title]' value="<?php echo $options['form_title']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[form_title]' value="<?php echo $this->api->sanitize_text_field($options['form_title']); ?>"/>
             <?php
         }
 
         public function form_email_placeholder() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[form_placeholder]' value="<?php echo $options['form_placeholder']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[form_placeholder]' value="<?php echo $this->api->sanitize_text_field($options['form_placeholder']); ?>"/>
             <?php
         }
 
         public function button_label() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[button_label]' value="<?php echo $options['button_label']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[button_label]' value="<?php echo $this->api->sanitize_text_field($options['button_label']); ?>"/>
             <?php
         }
 
@@ -213,7 +213,7 @@ if (!class_exists('CWG_Instock_Settings')) {
             <p><i><?php _e("Hide Subscribe Form on Sale Products out of stock", 'cwginstocknotifier'); ?></i></p>
             <?php
         }
-        
+
         public function disabled_variation_settings_option() {
             $options = get_option('cwginstocksettings');
             ?>
@@ -247,14 +247,14 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function empty_email_address() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[empty_error_message]' value="<?php echo $options['empty_error_message']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[empty_error_message]' value="<?php echo $this->api->sanitize_text_field($options['empty_error_message']); ?>"/>
             <?php
         }
 
         public function invalid_email_address() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[invalid_email_error]' value="<?php echo $options['invalid_email_error']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[invalid_email_error]' value="<?php echo $this->api->sanitize_text_field($options['invalid_email_error']); ?>"/>
             <?php
         }
 
@@ -284,14 +284,14 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function success_subscription_mail_subject() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[success_sub_subject]' value="<?php echo $options['success_sub_subject']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[success_sub_subject]' value="<?php echo $this->api->sanitize_text_field($options['success_sub_subject']); ?>"/>
             <?php
         }
 
         public function success_subscription_mail_message() {
             $options = get_option('cwginstocksettings');
             ?>
-            <textarea rows="15" cols="50" name="cwginstocksettings[success_sub_message]"><?php echo $options['success_sub_message']; ?></textarea>
+            <textarea rows="15" cols="50" name="cwginstocksettings[success_sub_message]"><?php echo $this->api->sanitize_textarea_field($options['success_sub_message']); ?></textarea>
             <?php
         }
 
@@ -312,28 +312,28 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function instock_mail_subject() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[instock_mail_subject]' value="<?php echo $options['instock_mail_subject']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[instock_mail_subject]' value="<?php echo $this->api->sanitize_text_field($options['instock_mail_subject']); ?>"/>
             <?php
         }
 
         public function instock_mail_message() {
             $options = get_option('cwginstocksettings');
             ?>
-            <textarea rows="15" cols="50" name="cwginstocksettings[instock_mail_message]"><?php echo $options['instock_mail_message']; ?></textarea>
+            <textarea rows="15" cols="50" name="cwginstocksettings[instock_mail_message]"><?php echo $this->api->sanitize_textarea_field($options['instock_mail_message']); ?></textarea>
             <?php
         }
 
         public function success_subscription_message() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[success_subscription]' value="<?php echo $options['success_subscription']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[success_subscription]' value="<?php echo $this->api->sanitize_text_field($options['success_subscription']); ?>"/>
             <?php
         }
 
         public function email_already_subscribed() {
             $options = get_option('cwginstocksettings');
             ?>
-            <input type='text' style='width: 400px;' name='cwginstocksettings[already_subscribed]' value="<?php echo $options['already_subscribed']; ?>"/>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[already_subscribed]' value="<?php echo $this->api->sanitize_text_field($options['already_subscribed']); ?>"/>
             <?php
         }
 
@@ -377,6 +377,23 @@ if (!class_exists('CWG_Instock_Settings')) {
             }
 
             do_action('cwginstock_settings_default');
+        }
+
+        public function sanitize_data($input) {
+            $textarea_field = array('instock_mail_message', 'success_sub_message');
+            if (is_array($input) && !empty($input)) {
+                foreach ($input as $key => $value) {
+                    if (!is_array($value)) {
+                        if (in_array($key, $textarea_field)) {
+                            $input[$key] = $this->api->sanitize_textarea_field($value);
+                        } else {
+                            $input[$key] = $this->api->sanitize_text_field($value);
+                        }
+                    }
+                }
+            }
+
+            return $input;
         }
 
     }

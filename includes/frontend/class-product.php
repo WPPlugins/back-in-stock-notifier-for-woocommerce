@@ -75,7 +75,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                             <h4 style="text-align: center;">
                                 <?php
                                 $form_title = esc_html__('Email when stock available', 'cwginstocksettings');
-                                echo isset($get_option['form_title']) && $get_option['form_title'] != '' ? $get_option['form_title'] : $form_title;
+                                echo isset($get_option['form_title']) && $get_option['form_title'] != '' ? $instock_api->sanitize_text_field($get_option['form_title']) : $form_title;
                                 ?>
                             </h4>
                         </div>
@@ -88,14 +88,14 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                         <div class="col-md-12">
                                         <?php } ?>
                                         <div class="form-group center-block">
-                                            <input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php echo $placeholder; ?>" value="<?php echo $email; ?>" />
+                                            <input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php echo $instock_api->sanitize_text_field($placeholder); ?>" value="<?php echo $email; ?>" />
                                         </div>
                                         <?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
                                         <input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo $product_id; ?>"/>
                                         <input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo $variation_id; ?>"/>
                                         <input type="hidden" class="cwg-security" name="cwg-security" value="<?php echo $security; ?>"/>
                                         <div class="form-group center-block" style="text-align:center;">
-                                            <input type="submit" name="cwgstock_submit" class="cwgstock_button" <?php echo apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id); ?> value="<?php echo $button_label; ?>"/>
+                                            <input type="submit" name="cwgstock_submit" class="cwgstock_button" <?php echo apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id); ?> value="<?php echo $instock_api->sanitize_text_field($button_label); ?>"/>
                                         </div>
 
                                         <div class="cwgstock_output"></div>

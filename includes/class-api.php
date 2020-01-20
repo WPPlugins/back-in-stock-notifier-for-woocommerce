@@ -350,6 +350,157 @@ if (!class_exists('CWG_Instock_API')) {
             return $meta_value;
         }
 
+        public function sanitize_text_field($value) {
+            return sanitize_text_field($value);
+        }
+
+        public function sanitize_textarea_field($value) {
+            $value = wp_kses($value, array(
+                'a' => array(
+                    'href' => array(),
+                    'title' => array(),
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'br' => array(),
+                'em' => array(),
+                'strong' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'h1' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'h2' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'h3' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'h4' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'h5' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'h6' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                ),
+                'img' => array(
+                    'class' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                    'src' => array(),
+                    'alt' => array(),
+                    'height' => array(),
+                    'width' => array(),
+                ),
+                'label' => array(
+                    'for' => array(),
+                ),
+                'ul' => array(
+                    'id' => array(),
+                    'class' => array(),
+                    'style' => array(),
+                ),
+                'li' => array(
+                    'id' => array(),
+                    'class' => array(),
+                    'style' => array(),
+                ),
+                'ol' => array(
+                    'id' => array(),
+                    'class' => array(),
+                    'style' => array(),
+                ),
+                'p' => array(
+                    'id' => array(),
+                    'class' => array(),
+                    'style' => array(),
+                ),
+                'b' => array(
+                    'id' => array(),
+                    'class' => array(),
+                    'style' => array(),
+                ),
+                'table' => array(
+                    'align' => array(),
+                    'bgcolor' => array(),
+                    'border' => array(),
+                    'cellpadding' => array(),
+                    'cellspacing' => array(),
+                    'class' => array(),
+                    'dir' => array(),
+                    'frame' => array(),
+                    'id' => array(),
+                    'rules' => array(),
+                    'style' => array(),
+                    'width' => array(),
+                ),
+                'td' => array(
+                    'abbr' => array(),
+                    'align' => array(),
+                    'bgcolor' => array(),
+                    'class' => array(),
+                    'colspan' => array(),
+                    'dir' => array(),
+                    'height' => array(),
+                    'id' => array(),
+                    'lang' => array(),
+                    'rowspan' => array(),
+                    'scope' => array(),
+                    'style' => array(),
+                    'valign' => array(),
+                    'width' => array(),
+                ),
+                'th' => array(
+                    'abbr' => array(),
+                    'align' => array(),
+                    'background' => array(),
+                    'bgcolor' => array(),
+                    'class' => array(),
+                    'colspan' => array(),
+                    'dir' => array(),
+                    'height' => array(),
+                    'id' => array(),
+                    'lang' => array(),
+                    'scope' => array(),
+                    'style' => array(),
+                    'valign' => array(),
+                    'width' => array(),
+                ),
+                'tr' => array(
+                    'align' => array(),
+                    'bgcolor' => array(),
+                    'class' => array(),
+                    'dir' => array(),
+                    'id' => array(),
+                    'style' => array(),
+                    'valign' => array(),
+                ),
+                'div' => array(
+                    'id' => array(),
+                    'class' => array(),
+                    'style' => array(),
+                ),
+            ));
+            return $value;
+        }
+
     }
 
 }

@@ -144,6 +144,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.3 on 10th January 2020
+Tweak: Enhanced Security for settings options by sanitization
+
 Version 1.9.2 on 06th January 2020
 New: Option added to not overwrite theme configuration for disabled variations
 New: Minified JS and CSS

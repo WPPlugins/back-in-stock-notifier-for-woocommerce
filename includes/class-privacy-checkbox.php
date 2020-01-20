@@ -17,10 +17,11 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
                 add_action('cwg_instock_after_email_field', array($this, 'show_iagree_frontend'), 20, 2);
                 add_filter('cwginstock_localization_array', array($this, 'add_localize_data'), 20);
             }
+            $this->api = new CWG_Instock_API();
         }
 
         public function register_settings() {
-            register_setting('cwginstocknotifier_settings', 'cwginstock_iagree_settings');
+            register_setting('cwginstocknotifier_settings', 'cwginstock_iagree_settings', array($this, 'sanitize_data'));
             add_settings_section('cwginstock_section_iagree', __('I Agree Checkbox in Subscribe Form', 'cwginstocknotifier'), array($this, 'iagree_settings_heading'), 'cwginstocknotifier_settings');
             add_settings_field('cwg_instock_enable_iagree', __('Enable I Agree in Subscribe Form', 'cwginstocknotifier'), array($this, 'enable_iagree'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
             add_settings_field('cwg_instock_iagree_message', __('Text for I Agree - this will appear next to the checkbox frontend', 'cwginstocknotifier'), array($this, 'iagree_text'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
@@ -42,14 +43,14 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
         public function iagree_text() {
             $options = get_option('cwginstock_iagree_settings');
             ?>
-            <textarea rows="5" cols="50" name="cwginstock_iagree_settings[iagree_text]"><?php echo $options['iagree_text']; ?></textarea>
+            <textarea rows="5" cols="50" name="cwginstock_iagree_settings[iagree_text]"><?php echo $this->api->sanitize_textarea_field($options['iagree_text']); ?></textarea>
             <?php
         }
 
         public function iagree_error() {
             $options = get_option('cwginstock_iagree_settings');
             ?>
-            <textarea rows="5" cols="50" name="cwginstock_iagree_settings[iagree_error]"><?php echo $options['iagree_error']; ?></textarea>
+            <textarea rows="5" cols="50" name="cwginstock_iagree_settings[iagree_error]"><?php echo $this->api->sanitize_textarea_field($options['iagree_error']); ?></textarea>
             <?php
         }
 
@@ -65,6 +66,7 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
         }
 
         public function default_values() {
+            //delete_option('cwginstock_iagree_settings');
             $get_option = get_option('cwginstock_iagree_settings', array());
             $privacy_url = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '#';
             $default_text = "I Agree to the <a href='#'>terms</a> and <a href='$privacy_url'>privacy policy</a>";
@@ -78,6 +80,22 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
             $already_loaded['is_iagree_enable'] = isset($get_option['enable_iagree']) ? '1' : '2';
             $already_loaded['iagree_error'] = $get_option['iagree_error'];
             return $already_loaded;
+        }
+
+        public function sanitize_data($input) {
+            $textarea_field = array('iagree_error', 'iagree_text');
+            if (is_array($input) && !empty($input)) {
+                foreach ($input as $key => $value) {
+                    if (!is_array($value)) {
+                        if (in_array($key, $textarea_field)) {
+                            $input[$key] = $this->api->sanitize_textarea_field($value);
+                        } else {
+                            $input[$key] = $this->api->sanitize_text_field($value);
+                        }
+                    }
+                }
+            }
+            return $input;
         }
 
     }
