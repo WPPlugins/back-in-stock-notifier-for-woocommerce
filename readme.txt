@@ -144,6 +144,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.4 on 20th January 2020
+New: Background Process Engine Option(one is default Background Process and Another is WooCommerce Background Process) in Settings Page
+New: Bulk Option added for to send email
+Tweak: Manual In stock Notification now will update subscriber status based on email response.
+
 Version 1.9.3 on 10th January 2020
 Tweak: Enhanced Security for settings options by sanitization
 

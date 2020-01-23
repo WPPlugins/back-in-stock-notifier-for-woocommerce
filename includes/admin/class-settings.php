@@ -83,6 +83,8 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'cwginstocknotifier'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
             add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'cwginstocknotifier'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 
+            add_settings_section('cwginstock_section_bgprocess', __('Background Process Engine - Advanced Settings', 'cwginstocknotifier'), array($this, 'background_process_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwginstock_bgp_selection', __('Background Process Engine', 'cwginstocknotifier'), array($this, 'bgp_engine'), 'cwginstocknotifier_settings', 'cwginstock_section_bgprocess');
 
             do_action('cwginstock_register_settings');
         }
@@ -320,6 +322,20 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <textarea rows="15" cols="50" name="cwginstocksettings[instock_mail_message]"><?php echo $this->api->sanitize_textarea_field($options['instock_mail_message']); ?></textarea>
+            <?php
+        }
+
+        public function background_process_heading() {
+            _e("Please select background process engine, this is important to send a mail in background by default it is WP Background Process and you can also choose WooCommerce Background Process", 'cwginstocknotifier');
+        }
+
+        public function bgp_engine() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <select name="cwginstocksettings[bgp_engine]" style="width:400px;">
+                <option value="wpbgp" <?php echo isset($options['bgp_engine']) && $options['bgp_engine'] == 'wpbgp' ? "selected=selected" : "selected=selected"; ?>><?php _e('Default Background Process', 'cwginstocknotifier'); ?></option>
+                <option value="wcbgp" <?php echo isset($options['bgp_engine']) && $options['bgp_engine'] == 'wcbgp' ? "selected=selected" : ""; ?>><?php _e('WooCommerce Background Process', 'cwginstocknotifier'); ?></option>
+            </select>
             <?php
         }
 

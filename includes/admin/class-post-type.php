@@ -43,6 +43,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
             add_action('cwginstocknotifier_handle_action_mark_status_subscribed', array($this, 'bulk_mark_status_subscribed'));
             //mark status to unsubscribed
             add_action('cwginstocknotifier_handle_action_mark_status_unsubscribed', array($this, 'bulk_mark_status_unsubscribed'));
+            //send mail in bulk
+            add_action('cwginstocknotifier_handle_action_send_mail', array($this, 'bulk_send_manual_email'));
 
             add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
 
@@ -322,12 +324,14 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 $option = get_option('cwginstocksettings');
                 $mailer = new CWG_Trigger_Instock_Mail($post_id);
                 $pid = get_post_meta($post_id, 'cwginstock_pid', true);
+                $api = new CWG_Instock_API();
                 $product_exists = wc_get_product($pid);
                 if ($product_exists) {
                     $send_mail = $mailer->send();
                     if ($send_mail) {
                         $message = __("Instock mail sent to {email_id} successfully", 'cwginstocknotifier');
                         $replace = str_replace('{email_id}', $get_email, $message);
+                        $mail_status = $api->mail_sent_status($post_id);
                         $logger = new CWG_Instock_Logger('success', "Manual Instock Mail sent to #$get_email - #$post_id");
                         $logger->record_log();
                         add_persistent_notice(array(
@@ -337,6 +341,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                     } else {
                         $error_msg = __('Unable to send Instock mail to this {email_id}', 'cwginstocknotifier');
                         $error_replace = str_replace('{email_id}', $get_email, $error_msg);
+                        $mail_status = $api->mail_not_sent_status($post_id);
                         $logger = new CWG_Instock_Logger('error', "$error_replace" . " #$post_id");
                         $logger->record_log();
                         add_persistent_notice(array(
@@ -390,7 +395,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
         public function remove_from_bulk_actions($actions) {
             unset($actions['edit']);
             $newactions = array();
-            $list_of_actions = array('mark_status_sent' => __('Change status to Mail Sent', 'cwginstocknotifier'), 'mark_status_subscribed' => __('Change status to Subscribed', 'cwginstocknotifier'), 'mark_status_unsubscribed' => __('Change status to Unsubscribed', 'cwginstocknotifier'));
+            $list_of_actions = array('mark_status_sent' => __('Change status to Mail Sent', 'cwginstocknotifier'), 'mark_status_subscribed' => __('Change status to Subscribed', 'cwginstocknotifier'), 'mark_status_unsubscribed' => __('Change status to Unsubscribed', 'cwginstocknotifier'), 'send_mail' => __('Send Email', 'cwginstocknotifier'));
             foreach ($list_of_actions as $key => $each_action) {
                 $newactions[$key] = $each_action;
             }
@@ -524,6 +529,64 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 add_persistent_notice(array(
                     'type' => 'success',
                     'message' => __("$count - Data(s) Manually marked status to Unsubscribe", 'cwginstocknotifier'),
+                ));
+            }
+        }
+
+        public function bulk_send_manual_email($post_ids) {
+            $sent = 0;
+            $failed = 0;
+            $not_exists = 0;
+            $count = count($post_ids);
+            $stock_api = new CWG_Instock_API();
+            if (is_array($post_ids) && !empty($post_ids)) {
+                $logger = new CWG_Instock_Logger('success', "Bulk Email process started for data #$count");
+                $logger->record_log();
+                foreach ($post_ids as $post_id) {
+                    $get_email = get_post_meta($post_id, 'cwginstock_subscriber_email', true);
+                    $option = get_option('cwginstocksettings');
+                    $mailer = new CWG_Trigger_Instock_Mail($post_id);
+                    $pid = get_post_meta($post_id, 'cwginstock_pid', true);
+                    $api = new CWG_Instock_API();
+                    $product_exists = wc_get_product($pid);
+                    if ($product_exists) {
+                        $send_mail = $mailer->send();
+                        if ($send_mail) {
+                            $message = __("Instock mail sent to {email_id} successfully", 'cwginstocknotifier');
+                            $replace = str_replace('{email_id}', $get_email, $message);
+                            $mail_status = $api->mail_sent_status($post_id);
+                            $logger = new CWG_Instock_Logger('success', "Bulk mail sent to #$get_email - #$post_id");
+                            $logger->record_log();
+                            $sent++;
+                        } else {
+                            $error_msg = __('Unable to send Instock mail to this {email_id}', 'cwginstocknotifier');
+                            $error_replace = str_replace('{email_id}', $get_email, $error_msg);
+                            $mail_status = $api->mail_not_sent_status($post_id);
+                            $logger = new CWG_Instock_Logger('error', "$error_replace" . " #$post_id");
+                            $logger->record_log();
+                            $failed++;
+                        }
+                    } else {
+                        $error_msg = __('Unable to send Instock mail to this {email_id} as stock product does not exists/deleted !!!', 'cwginstocknotifier');
+                        $error_replace = str_replace('{email_id}', $get_email, $error_msg);
+                        $logger = new CWG_Instock_Logger('error', "$error_replace" . " #$post_id");
+                        $logger->record_log();
+                        $not_exists++;
+                    }
+                }
+
+                $final_notice = __("Bulk Email: ", 'cwginstocknotifier');
+                $final_notice .= $count > 0 ? "Total = $count" : '';
+                $final_notice .= $sent > 0 ? " Sent = $sent" : '';
+                $final_notice .= $failed > 0 ? " Failed = $failed" : '';
+                $final_notice .= $not_exists > 0 ? " Product not Exists = $not_exists" : '';
+
+                $logger = new CWG_Instock_Logger('info', $final_notice);
+                $logger->record_log();
+
+                add_persistent_notice(array(
+                    'type' => 'success',
+                    'message' => $final_notice,
                 ));
             }
         }

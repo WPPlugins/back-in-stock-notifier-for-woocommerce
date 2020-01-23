@@ -20,6 +20,7 @@ if (!class_exists('CWG_Instock_Core')) {
             add_action('cwg_instock_bulk_status_action', array($this, 'recount_subscribers_upon_bulk_action'), 99, 2);
             add_filter('cwginstock_trigger_status_variation', array($this, 'alter_data_when_sync_variation_stock'), 99, 2);
             add_filter('cwginstock_replace_shortcode', array($this, 'replace_shortcode_with_parameters'), 10, 2);
+            add_action('cwginstock_notify_process', array($this, 'perform_woocommerce_background_process'), 100, 1);
         }
 
         public function initialize() {
@@ -42,31 +43,12 @@ if (!class_exists('CWG_Instock_Core')) {
             if ($obj->is_type('variation') || $obj->is_type('variable')) {
                 $main_obj = $obj->is_type('variable') ? new CWG_Instock_API($id, 0) : new CWG_Instock_API(0, $id, '', 0);
                 $get_posts = apply_filters('cwginstock_trigger_status_variation', $main_obj->get_list_of_subscribers(), $id);
-
-                if (is_array($get_posts) && !empty($get_posts)) {
-                    foreach ($get_posts as $each_id) {
-                        $this->process_mail->push_to_queue($each_id);
-                        $logger = new CWG_Instock_Logger('info', "Subscribed Stock $each_id Found for Variation $id");
-                        $logger->record_log();
-                    }
-                    $this->process_mail->save()->dispatch();
-                    $total = count($get_posts);
-                    $logger = new CWG_Instock_Logger('info', "Variation $id Instock Background Process started - Total: $total");
-                    $logger->record_log();
-                }
+                $this->background_process_core($get_posts, true, $id);
             } else {
                 //for simple
                 $main_obj = new CWG_Instock_API($id, 0);
                 $get_posts = apply_filters('cwginstock_trigger_status_product', $main_obj->get_list_of_subscribers(), $id);
-                if (is_array($get_posts) && !empty($get_posts)) {
-                    foreach ($get_posts as $each_id) {
-                        $this->process_mail->push_to_queue($each_id);
-                    }
-                    $this->process_mail->save()->dispatch();
-                    $total = count($get_posts);
-                    $logger = new CWG_Instock_Logger('info', "Instock Background Process started - Total: $total");
-                    $logger->record_log();
-                }
+                $this->background_process_core($get_posts, false, $id);
             }
         }
 
@@ -130,6 +112,85 @@ if (!class_exists('CWG_Instock_Core')) {
                 }
             }
             return $content;
+        }
+
+        public function background_process_core($get_posts, $is_variation, $id) {
+            $get_bg_engine = get_option('cwginstocksettings');
+            $get_bg_engine = isset($get_bg_engine['bgp_engine']) ? $get_bg_engine['bgp_engine'] : 'wpbgp';
+
+            $variation_log = "Stock found for Variation id #{id} and  Background Process queued for {subscriber_ids}";
+            $variation_bg_log = "Variation id #{id} Instock Background Process started - Total: {total}";
+            $product_log = "Stock found for Product id {id} and Background Process queued for {subscriber_ids}";
+            $product_bg_log = "Product id #{id} Instock Background Process started - Total: {total}";
+
+            if ($is_variation) {
+                //variation_log
+                $queue_log = $variation_log;
+                $started_log = $variation_bg_log;
+            } else {
+                //product_log
+                $queue_log = $product_log;
+                $started_log = $product_bg_log;
+            }
+
+            $queue_log = $this->placeholder_log_replacement($queue_log, $get_posts, $id);
+            $started_log = $this->placeholder_log_replacement($started_log, $get_posts, $id);
+
+            if (is_array($get_posts) && !empty($get_posts)) {
+
+                if ($get_bg_engine == 'wpbgp') {
+                    foreach ($get_posts as $each_id) {
+                        $this->process_mail->push_to_queue($each_id);
+                    }
+                    $this->process_mail->save()->dispatch();
+                } else {
+                    //for woocommerce background process
+                    $chunk_data = array_chunk($get_posts, 5);
+                    foreach ($chunk_data as $each_array) {
+                        as_schedule_single_action(time(), 'cwginstock_notify_process', array('pid' => $each_array));
+                    }
+                }
+                $logger = new CWG_Instock_Logger('info', $queue_log);
+                $logger->record_log();
+                $total = count($get_posts);
+                $logger = new CWG_Instock_Logger('info', $started_log);
+                $logger->record_log();
+            }
+        }
+
+        public function placeholder_log_replacement($msg, $get_posts, $id) {
+            $find_shortcode = array('{id}', '{subscriber_ids}', '{total}');
+            $replace_shortcode = array($id, implode(',', $get_posts), count($get_posts));
+            $str_replace = str_replace($find_shortcode, $replace_shortcode, $msg);
+            return $str_replace;
+        }
+
+        public function perform_woocommerce_background_process($ids) {
+            if (is_array($ids) && !empty($ids)) {
+                foreach ($ids as $each_id) {
+                    $get_post_status = get_post_status($each_id);
+                    if ($get_post_status == 'cwg_subscribed') {
+                        $get_email = get_post_meta($each_id, 'cwginstock_subscriber_email', true);
+                        $option = get_option('cwginstocksettings');
+                        $is_enabled = $option['enable_instock_mail'];
+                        if ($is_enabled == '1' || $is_enabled == 1) {
+                            $mailer = new CWG_Trigger_Instock_Mail($each_id);
+                            $send_mail = $mailer->send(); // mail sent
+                            if ($send_mail) {
+                                $api = new CWG_Instock_API();
+                                $mail_status = $api->mail_sent_status($each_id); // update mail sent status
+                                $logger = new CWG_Instock_Logger('info', "Automatic Instock Mail Triggered for ID #$each_id with #$get_email");
+                                $logger->record_log();
+                            } else {
+                                $api = new CWG_Instock_API();
+                                $mail_status = $api->mail_not_sent_status($each_id);
+                                $logger = new CWG_Instock_Logger('error', "Failed to send Automatic Instock Mail for ID #$each_id with #$get_email");
+                                $logger->record_log();
+                            }
+                        }
+                    }
+                }
+            }
         }
 
     }
