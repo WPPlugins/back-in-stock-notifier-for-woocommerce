@@ -362,6 +362,7 @@ if (!class_exists('CWG_Instock_API')) {
                     'class' => array(),
                     'id' => array(),
                     'style' => array(),
+                    'target' => array(),
                 ),
                 'br' => array(),
                 'em' => array(),

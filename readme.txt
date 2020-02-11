@@ -144,6 +144,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.5 on 23rd January 2020
+New: Tested with WooCommerce Version 3.9
+Tweak: Allow target attribute in anchor tag <a>, previously it was removed because of sanitization
+
 Version 1.9.4 on 20th January 2020
 New: Background Process Engine Option(one is default Background Process and Another is WooCommerce Background Process) in Settings Page
 New: Bulk Option added for to send email
