@@ -144,6 +144,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.6 on 11th February 2020
+Fix: Conflict with third party admin side plugins because of our admin scripts and styles.
+Tweak: Added current screen id in admin side to load our scripts and styles only on required places.
+
 Version 1.9.5 on 23rd January 2020
 New: Tested with WooCommerce Version 3.9
 Tweak: Allow target attribute in anchor tag <a>, previously it was removed because of sanitization
