@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.3
+Tested up to: 5.4
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -144,6 +144,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.7 on 21th April 2020
+Fix: contextual_help deprecated warning after upgrade wordpress
+Fix: undefined index warning enable_success_sub_mail and enable_instock_mail when that mailing option was unchecked
+Tweak: Improved default email message
+New: Tested with WooCommerce 4.0 and WordPress 5.4
+
 Version 1.9.6 on 11th February 2020
 Fix: Conflict with third party admin side plugins because of our admin scripts and styles.
 Tweak: Added current screen id in admin side to load our scripts and styles only on required places.

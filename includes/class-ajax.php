@@ -90,7 +90,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
             // send mail
             // settings data
             $option = get_option('cwginstocksettings');
-            $is_enabled = $option['enable_success_sub_mail'];
+            $is_enabled = isset($option['enable_success_sub_mail']) ? $option['enable_success_sub_mail'] : 0;
             $get_email = $post_data['user_email'];
             if ($is_enabled == '1' || $is_enabled == 1) {
                 $mailer = new CWG_Trigger_Subscribe_Mail($id);

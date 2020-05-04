@@ -356,9 +356,9 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function default_value() {
             //delete_option('cwginstocksettings');
             $success_subscribe_message = "Dear {subscriber_email}, <br/>"
-                    . "Thank you for subscribing/opting-in to #{product_name}. You will receive this communication occasionally.";
+                    . "Thank you for subscribing to the #{product_name}. We will email you once product back in stock";
             $instock_message = "Hello {email_id}, <br/>"
-                    . "Thank you for registering for {product_name} sale. {product_name} available for purchase for a limited time until stocks last. <br/> Hurry to add this product {product_name} directly to cart <a href='{cart_link}'>{cart_link}</a>";
+                    . "Thanks for your patience and finally the wait is over! <br/> Your Subscribed Product {product_name} is now back in stock! We only have a limited amount of stock, and this email is not a guarantee you'll get one, so hurry to be one of the lucky shoppers who do <br/> Add this product {product_name} directly to your cart <a href='{cart_link}'>{cart_link}</a>";
             $data = apply_filters('cwginstock_default_values', array(
                 'form_title' => 'Email when stock available',
                 'form_placeholder' => 'Your Email Address',

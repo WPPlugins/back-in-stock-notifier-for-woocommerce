@@ -172,7 +172,7 @@ if (!class_exists('CWG_Instock_Core')) {
                     if ($get_post_status == 'cwg_subscribed') {
                         $get_email = get_post_meta($each_id, 'cwginstock_subscriber_email', true);
                         $option = get_option('cwginstocksettings');
-                        $is_enabled = $option['enable_instock_mail'];
+                        $is_enabled = isset($option['enable_instock_mail']) ? $option['enable_instock_mail'] : 0;
                         if ($is_enabled == '1' || $is_enabled == 1) {
                             $mailer = new CWG_Trigger_Instock_Mail($each_id);
                             $send_mail = $mailer->send(); // mail sent
