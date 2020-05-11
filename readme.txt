@@ -144,6 +144,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.8 on 04th May 2020
+Fix: Email Address not empty error even input field has email address(More than one subscribe form in page cause this kind of error)
+Fix: Subscribe Form duplication upon variation selection(this happen on some theme)
+
 Version 1.9.7 on 21th April 2020
 Fix: contextual_help deprecated warning after upgrade wordpress
 Fix: undefined index warning enable_success_sub_mail and enable_instock_mail when that mailing option was unchecked

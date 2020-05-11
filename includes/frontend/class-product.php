@@ -52,8 +52,10 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             $check_guest_visibility = isset($get_option['hide_form_guests']) && $get_option['hide_form_guests'] != '' && !is_user_logged_in() ? false : true;
             $check_member_visibility = isset($get_option['hide_form_members']) && $get_option['hide_form_members'] != '' && is_user_logged_in() ? false : true;
             $product_id = $product->get_id();
+            $variation_class = '';
             if ($variation) {
                 $variation_id = $variation->get_id();
+                $variation_class = "cwginstock-subscribe-form-$variation_id";
             } else {
                 $variation_id = 0;
             }
@@ -69,7 +71,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
                 $email = is_user_logged_in() ? $instock_api->get_user_email(get_current_user_id()) : '';
                 ?>
-                <section class="cwginstock-subscribe-form">
+                <section class="cwginstock-subscribe-form <?php echo $variation_class; ?>">
                     <div class="panel panel-primary cwginstock-panel-primary">
                         <div class="panel-heading cwginstock-panel-heading">
                             <h4 style="text-align: center;">

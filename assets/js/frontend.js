@@ -67,33 +67,36 @@ jQuery(function () {
     jQuery(".single_variation_wrap").on("show_variation", function (event, variation) {
         // Fired when the user selects all the required dropdowns / attributes
         // and a final variation is selected / shown
+        var vid = variation.variation_id;
+        jQuery('.cwginstock-subscribe-form').hide(); //remove existing form
+        jQuery('.cwginstock-subscribe-form-' + vid).show(); //add subscribe form to show
         if (recaptcha_enabled == '1') {
             onloadCallback();
         }
     });
 
     jQuery(document).on('click', '.cwgstock_button', function () {
-
-        var email_id = jQuery('.cwgstock_email').val();
-        var product_id = jQuery('.cwg-product-id').val();
-        var var_id = jQuery('.cwg-variation-id').val();
-        var security = jQuery('.cwg-security').val();
+        var submit_button_obj = jQuery(this);
+        var email_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_email').val();
+        var product_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-product-id').val();
+        var var_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-variation-id').val();
+        var security = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-security').val();
         if (email_id == '') {
-            jQuery('.cwgstock_output').fadeIn();
-            jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyemail + "</div>");
+            jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+            jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyemail + "</div>");
             return false;
         } else {
             //check is valid email
             if (!cwginstock_isEmail(email_id)) {
-                jQuery('.cwgstock_output').fadeIn();
-                jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + invalidemail + "</div>");
+                jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+                jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + invalidemail + "</div>");
                 return false;
             }
 
             if (is_iagree == '1') {
-                if (!jQuery('.cwg_iagree_checkbox_input').is(':checked')) {
-                    jQuery('.cwgstock_output').fadeIn();
-                    jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + iagree_error + "</div>");
+                if (!jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg_iagree_checkbox_input').is(':checked')) {
+                    jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+                    jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + iagree_error + "</div>");
                     return false;
                 }
             }
@@ -109,40 +112,39 @@ jQuery(function () {
 
             //jQuery.blockUI({message: null});
             if (jQuery.fn.block) {
-                jQuery('.cwginstock-subscribe-form').block({message: null});
+                submit_button_obj.closest('.cwginstock-subscribe-form').block({message: null});
             } else {
                 var overlay = jQuery('<div id="cwg-bis-overlay"> </div>');
-                overlay.appendTo(jQuery('.cwginstock-subscribe-form'));
-
+                overlay.appendTo(submit_button_obj.closest('.cwginstock-subscribe-form'));
             }
             jQuery.ajax({
                 type: "post",
                 url: ajaxurl,
                 data: data,
                 success: function (msg) {
-                    jQuery('.cwgstock_output').fadeIn(2000);
-                    jQuery('.cwgstock_output').html(msg);
+                    submit_button_obj.closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn(2000);
+                    submit_button_obj.closest('.cwginstock-subscribe-form').find('.cwgstock_output').html(msg);
                     //jQuery.unblockUI();
                     if (jQuery.fn.block) {
-                        jQuery('.cwginstock-subscribe-form').unblock();
+                        submit_button_obj.closest('.cwginstock-subscribe-form').unblock();
                     } else {
-                        jQuery('#cwg-bis-overlay').fadeOut(400, function () {
-                            jQuery('#cwg-bis-overlay').remove();
+                        submit_button_obj.closest('.cwginstock-subscribe-form').find('#cwg-bis-overlay').fadeOut(400, function () {
+                            submit_button_obj.closest('.cwginstock-subscribe-form').find('#cwg-bis-overlay').remove();
                         });
                     }
                     resetcallback();
                 },
                 error: function (request, status, error) {
                     if (request.responseText === '-1' || request.responseText === -1) {
-                        jQuery('.cwgstock_output').fadeIn(2000);
-                        jQuery('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + security_error + "</div>");
+                        submit_button_obj.closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn(2000);
+                        submit_button_obj.closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + security_error + "</div>");
                     }
                     //jQuery.unblockUI();
                     if (jQuery.fn.block) {
-                        jQuery('.cwginstock-subscribe-form').unblock();
+                        submit_button_obj.closest('.cwginstock-subscribe-form').unblock();
                     } else {
-                        jQuery('#cwg-bis-overlay').fadeOut(400, function () {
-                            jQuery('#cwg-bis-overlay').remove();
+                        submit_button_obj.closest('.cwginstock-subscribe-form').find('#cwg-bis-overlay').fadeOut(400, function () {
+                            submit_button_obj.closest('.cwginstock-subscribe-form').find('#cwg-bis-overlay').remove();
                         });
                     }
                     resetcallback();
