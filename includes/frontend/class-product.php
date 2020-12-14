@@ -9,6 +9,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function __construct() {
             add_action('woocommerce_simple_add_to_cart', array($this, 'display_in_simple_product'), 31);
+            add_action('woocommerce_bundle_add_to_cart', array($this, 'display_in_simple_product'), 31);
             add_action('woocommerce_woosb_add_to_cart', array($this, 'display_in_simple_product'), 31);
             add_action('woocommerce_after_variations_form', array($this, 'display_in_no_variation_product'));
             add_action('woocommerce_grouped_add_to_cart', array($this, 'display_in_simple_product'), 32);

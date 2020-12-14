@@ -24,6 +24,7 @@ Automatically send mails to your subscribers when Product Back In Stock - Suppor
 <li>Grouped</li>
 <li>Simple Subscription</li>
 <li>Variable Subscription</li>
+<li>Product Bundle(From WooCommerce)</li>
 </ul>
 
 We designed this product to manage subscribers in one place and what happen if we send instock mail for 10000+ subscribers, definitely server will crash or timeout issue/sometime duplicate mail to be sent to the subscribers.
@@ -129,6 +130,10 @@ By default if your site behind BasicAuth then our plugin won't work is because w
 We have the settings to disable each mail individually, see the latest screenshot or checkout our demo page [https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/](https://demo.codewoogeek.online/back-in-stock-notifier-for-woocommerce/)
 = How to troubleshoot if the mail was not sent? = 
 We use WooCommerce function to send mail hence if you face any problem then most likely the same will applicable for woocommerce order email, please check if your mail server has some problem, can be confirm by installing smtp related plugins. [https://wordpress.org/plugins/easy-wp-smtp/](https://wordpress.org/plugins/easy-wp-smtp/)
+= What is meant by Background Process Engine in settings page? =
+We send mail in a background process(queue process) and both option is doing the same process, if you choose WooCommerce Background Process you can see the detailed status about the background process in WooCommerce-> Status -> Scheduled Actions Tab, so in default you cannot track the background process activities but result are same.
+= Fully Compatible with Product Bundle of WooCommerce? Can you please explain the flow? =
+When Bundle Product(s)/any of Bundle Items was out of stock our Subscribe Form shows automatically in frontend, when any of the bundled items back in stock we automatically detect the list of bundle products where the item linked and fetch the subscribers belongs to the bundled products(we even check the bundle product and items is in stock ) and send a mail in background process.
 = Do you accept feature requests for this plugin? = 
 We accept your valuable feedback to ensure our product to be updated with loads of features, hence please let us know if you have any
 = Do you accept any customization work with respect to this plugin? =
@@ -144,6 +149,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.9.9 on 12th May 2020
+New: Fully Compatible with WooCommerce Product Bundle[https://woocommerce.com/products/product-bundles/](https://woocommerce.com/products/product-bundles/)
+
 Version 1.9.8 on 04th May 2020
 Fix: Email Address not empty error even input field has email address(More than one subscribe form in page cause this kind of error)
 Fix: Subscribe Form duplication upon variation selection(this happen on some theme)

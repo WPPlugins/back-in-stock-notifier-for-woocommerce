@@ -21,6 +21,8 @@ if (!class_exists('CWG_Instock_Core')) {
             add_filter('cwginstock_trigger_status_variation', array($this, 'alter_data_when_sync_variation_stock'), 99, 2);
             add_filter('cwginstock_replace_shortcode', array($this, 'replace_shortcode_with_parameters'), 10, 2);
             add_action('cwginstock_notify_process', array($this, 'perform_woocommerce_background_process'), 100, 1);
+            add_filter('cwginstock_trigger_status_product', array($this, 'get_product_bundle_subscribers'), 10, 2);
+            add_filter('cwginstock_trigger_status_variation', array($this, 'get_product_bundle_subscribers'), 10, 2);
         }
 
         public function initialize() {
@@ -191,6 +193,39 @@ if (!class_exists('CWG_Instock_Core')) {
                     }
                 }
             }
+        }
+
+        //compatible to woocommerce product bundle plugin
+        public function get_product_bundle_subscribers($subscribers, $product_id) {
+            $product = wc_get_product($product_id); //if this
+
+            if (!$product->is_type('bundle')) { // this product type to be excluded because the below code applicable on other product types
+                //now check this product exists in bundle product or not
+                if (function_exists('wc_pb_is_bundled_cart_item')) {
+                    $product_ids = array($product_id);
+                    $results = WC_PB_DB::query_bundled_items(array(
+                                'return' => 'id=>bundle_id',
+                                'product_id' => $product_ids,
+                    ));
+                    if (is_array($results) && !empty($results)) {
+                        //now we matched with bundle data
+                        foreach ($results as $each_item_key => $bundle_id) {
+                            //bundle id is parent id upon send instock email check the bundle product is instock
+                            $bundle = wc_get_product($bundle_id);
+                            if ($bundle->is_in_stock()) { //if it is true it check stock for bundled items as well
+                                //fetch subscribers only when the bundle product items back in stock
+                                $main_obj = new CWG_Instock_API($bundle_id, 0);
+                                $get_list_of_subscribers = $main_obj->get_list_of_subscribers();
+                                if (is_array($get_list_of_subscribers) && !empty($get_list_of_subscribers)) {
+                                    $subscribers = array_merge($subscribers, $get_list_of_subscribers);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return $subscribers;
         }
 
     }
