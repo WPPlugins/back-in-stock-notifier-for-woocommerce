@@ -96,7 +96,6 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                         <?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
                                         <input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo $product_id; ?>"/>
                                         <input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo $variation_id; ?>"/>
-                                        <input type="hidden" class="cwg-security" name="cwg-security" value="<?php echo $security; ?>"/>
                                         <div class="form-group center-block" style="text-align:center;">
                                             <input type="submit" name="cwgstock_submit" class="cwgstock_button" <?php echo apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id); ?> value="<?php echo $instock_api->sanitize_text_field($button_label); ?>"/>
                                         </div>

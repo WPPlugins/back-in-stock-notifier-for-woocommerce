@@ -32,7 +32,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 $check_secret_key = isset($get_option['recaptcha_secret_key']) && $get_option['recaptcha_secret_key'] != '' ? $get_option['recaptcha_secret_key'] : '2';
                 //if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
                 if ($check_is_recaptcha_enabled == '2' || ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '2')) {
-                    check_ajax_referer('codewoogeek-product_id-' . $product_id, 'security');
+                    check_ajax_referer('cwg_subscribe_product', 'security');
                 } elseif ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '1' && $check_secret_key != '2') {
                     $verify_gresponse = $this->verify_recaptcha_client_response($post_data, $get_option);
                     if (is_wp_error($verify_gresponse)) {

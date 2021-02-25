@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.4
+Tested up to: 5.6
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -149,6 +149,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.0 on 15th December 2020
+Tweak: Nonce Validation Improvement to avoid Something went wrong error
+New: Compatible with WooCommerce v4.8.0
+New: POT File added instead of po file, now admin can create po files from POT template file
+
+
 Version 1.9.9 on 12th May 2020
 New: Fully Compatible with WooCommerce Product Bundle[https://woocommerce.com/products/product-bundles/](https://woocommerce.com/products/product-bundles/)
 

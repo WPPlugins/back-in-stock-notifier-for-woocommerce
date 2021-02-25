@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.9.9
+ * Version: 1.10.0
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 4.1
+ * WC tested up to: 4.8.0
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.9.9';
+        public $version = '1.10.0';
 
         /**
          *
@@ -155,11 +155,11 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 wp_enqueue_script('jquery-blockui');
                 wp_enqueue_style('cwginstock_frontend_css');
                 wp_enqueue_style('cwginstock_bootstrap');
-
                 $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'cwginstocknotifier');
                 $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'cwginstocknotifier');
                 $translation_array = apply_filters('cwginstock_localization_array', array(
                     'ajax_url' => admin_url('admin-ajax.php'),
+                    'security' => wp_create_nonce('cwg_subscribe_product'),
                     'user_id' => get_current_user_id(),
                     'security_error' => __("Something went wrong, please try after sometime", 'cwginstocknotifier'),
                     'empty_email' => $get_empty_msg,

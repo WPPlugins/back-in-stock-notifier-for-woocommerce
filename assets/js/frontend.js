@@ -1,6 +1,7 @@
 "use strict";
 
 var ajaxurl = cwginstock.ajax_url;
+var security = cwginstock.security;
 var security_error = cwginstock.security_error;
 var userid = cwginstock.user_id;
 var emptyemail = cwginstock.empty_email;
@@ -80,7 +81,6 @@ jQuery(function () {
         var email_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_email').val();
         var product_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-product-id').val();
         var var_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-variation-id').val();
-        var security = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-security').val();
         if (email_id == '') {
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyemail + "</div>");
