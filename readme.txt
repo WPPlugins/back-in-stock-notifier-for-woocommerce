@@ -107,7 +107,7 @@ You can contact us via support Forum of WordPress or by creating a support ticke
 
 * PHP version 5.2.4 or greater (PHP 5.6 or greater is recommended)
 * MySQL version 5.0 or greater (MySQL 5.6 or greater is recommended)
-* WooCommerce 3.0
+* WooCommerce 3.0+
 * WordPress 4.7+
 
 = Automatic installation =
@@ -123,6 +123,10 @@ The manual installation method involves downloading our plugin and uploading it 
 == Frequently Asked Questions ==
 = Difference between this plugin and other similar plugins? =
 Actually we sync and send the email to your subscribers in a background process and hence server crash or timeout will be ignored using our plugin, and the sent rate will be 99.99%
+= How to import subscribers data to my new site? =
+You can do this by native way of wordpress, go to Admin Dashboard -> Tools -> Export -> Subscribers -> Download Export File(xml), then later you can import that into your new site by visiting Admin Dashboard -> Tools -> Import -> Upload Downloaded XML file and Finish Import, now you've successfully migrated subscribers data.
+= Something went wrong error upon subscription? =
+Actually the main cause may be from your cache, where nonce also cached by your cache plugin, we suggest you to set the timeout for cache in your cache plugin settings to avoid this kind of issue, also we have alternate verification by Google reCAPTCHA v2 Checkbox with server side validation, this will validate response of google reCAPTCHA instead of WP Nonce(many people mentioned this option sort out the issue). 
 = My site is behind BasicAuth will your plugin works? =
 By default if your site behind BasicAuth then our plugin won't work is because we completely rely on HTTP API and WP Cron, but here there are some workaround solution which we listed here 
 [Click here to know more ](https://codewoogeek.freshdesk.com/solution/articles/36000179785-back-in-stock-notifier-for-woocommerce-basicauth)
@@ -149,6 +153,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.1 on 26th February 2021
+Fix: Call to undefined member function is_type() on bool upon using WP All Import Plugin
+Tweak: Improvement made two tier verification of nonce
+Tweak: Changed default Background Process engine to WooCommerce Background Process(for new installation)
+New: Compatible with WooCommerce v5.0
+
 Version 1.10.0 on 15th December 2020
 Tweak: Nonce Validation Improvement to avoid Something went wrong error
 New: Compatible with WooCommerce v4.8.0

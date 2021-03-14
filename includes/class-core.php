@@ -118,7 +118,7 @@ if (!class_exists('CWG_Instock_Core')) {
 
         public function background_process_core($get_posts, $is_variation, $id) {
             $get_bg_engine = get_option('cwginstocksettings');
-            $get_bg_engine = isset($get_bg_engine['bgp_engine']) ? $get_bg_engine['bgp_engine'] : 'wpbgp';
+            $get_bg_engine = isset($get_bg_engine['bgp_engine']) ? $get_bg_engine['bgp_engine'] : 'wcbgp';
 
             $variation_log = "Stock found for Variation id #{id} and  Background Process queued for {subscriber_ids}";
             $variation_bg_log = "Variation id #{id} Instock Background Process started - Total: {total}";
@@ -199,7 +199,7 @@ if (!class_exists('CWG_Instock_Core')) {
         public function get_product_bundle_subscribers($subscribers, $product_id) {
             $product = wc_get_product($product_id); //if this
 
-            if (!$product->is_type('bundle')) { // this product type to be excluded because the below code applicable on other product types
+            if ($product && !$product->is_type('bundle')) { // this product type to be excluded because the below code applicable on other product types
                 //now check this product exists in bundle product or not
                 if (function_exists('wc_pb_is_bundled_cart_item')) {
                     $product_ids = array($product_id);

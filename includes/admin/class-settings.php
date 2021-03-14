@@ -333,8 +333,8 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <select name="cwginstocksettings[bgp_engine]" style="width:400px;">
-                <option value="wpbgp" <?php echo isset($options['bgp_engine']) && $options['bgp_engine'] == 'wpbgp' ? "selected=selected" : "selected=selected"; ?>><?php _e('Default Background Process', 'cwginstocknotifier'); ?></option>
-                <option value="wcbgp" <?php echo isset($options['bgp_engine']) && $options['bgp_engine'] == 'wcbgp' ? "selected=selected" : ""; ?>><?php _e('WooCommerce Background Process', 'cwginstocknotifier'); ?></option>
+                <option value="wpbgp" <?php echo isset($options['bgp_engine']) && $options['bgp_engine'] == 'wpbgp' ? "selected=selected" : ""; ?>><?php _e('Default Background Process', 'cwginstocknotifier'); ?></option>
+                <option value="wcbgp" <?php echo isset($options['bgp_engine']) && $options['bgp_engine'] == 'wcbgp' ? "selected=selected" : "selected=selected"; ?>><?php _e('WooCommerce Background Process', 'cwginstocknotifier'); ?></option>
             </select>
             <?php
         }
