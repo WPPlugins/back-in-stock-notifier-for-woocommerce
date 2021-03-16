@@ -66,11 +66,14 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
                 $security = wp_create_nonce('codewoogeek-product_id-' . $product_id);
                 ob_start();
+                $name_placeholder =isset($get_option['name_placeholder']) && $get_option['name_placeholder'] != '' ? $get_option['name_placeholder'] : __('Your Name', 'cwginstocknotifier');
                 $placeholder = isset($get_option['form_placeholder']) && $get_option['form_placeholder'] != '' ? $get_option['form_placeholder'] : __('Your Email Address', 'cwginstocknotifier');
                 $button_label = isset($get_option['button_label']) && $get_option['button_label'] != '' ? $get_option['button_label'] : __('Subscribe Now', 'cwginstocknotifier');
                 $instock_api = new CWG_Instock_API();
 
                 $email = is_user_logged_in() ? $instock_api->get_user_email(get_current_user_id()) : '';
+                $subscriber_name = is_user_logged_in()?$instock_api->get_name(get_current_user_id()) :'';
+                $subscriber_name = trim($subscriber_name) !=''?$subscriber_name:'';
                 ?>
                 <section class="cwginstock-subscribe-form <?php echo $variation_class; ?>">
                     <div class="panel panel-primary cwginstock-panel-primary">
@@ -91,6 +94,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                         <div class="col-md-12">
                                         <?php } ?>
                                         <div class="form-group center-block">
+                                            <input type="text" style="width:100%; text-align:center;" class="cwgstock_name" name="cwgstock_name" placeholder="<?php echo $instock_api->sanitize_text_field($name_placeholder); ?>" value="<?php echo $subscriber_name; ?>" /><br><br>
                                             <input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php echo $instock_api->sanitize_text_field($placeholder); ?>" value="<?php echo $email; ?>" />
                                         </div>
                                         <?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>

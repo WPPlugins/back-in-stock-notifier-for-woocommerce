@@ -4,6 +4,7 @@ var ajaxurl = cwginstock.ajax_url;
 var security = cwginstock.security;
 var security_error = cwginstock.security_error;
 var userid = cwginstock.user_id;
+var emptyname = cwginstock.empty_name;
 var emptyemail = cwginstock.empty_email;
 var invalidemail = cwginstock.invalid_email;
 var recaptcha_enabled = cwginstock.enable_recaptcha;
@@ -78,10 +79,16 @@ jQuery(function () {
 
     jQuery(document).on('click', '.cwgstock_button', function () {
         var submit_button_obj = jQuery(this);
+        var subscriber_name = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_name').val(); 
         var email_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_email').val();
         var product_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-product-id').val();
         var var_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-variation-id').val();
-        if (email_id == '') {
+        if(subscriber_name == '') {
+         jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+            jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyname + "</div>");
+            return false;   
+            
+        }else if (email_id == '') {
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyemail + "</div>");
             return false;
@@ -104,6 +111,7 @@ jQuery(function () {
                 action: 'cwginstock_product_subscribe',
                 product_id: product_id,
                 variation_id: var_id,
+                subscriber_name: subscriber_name,
                 user_email: email_id,
                 user_id: userid,
                 security: security,

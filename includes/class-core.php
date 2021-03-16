@@ -42,7 +42,7 @@ if (!class_exists('CWG_Instock_Core')) {
                 $obj = wc_get_product($id);
             }
 
-            if ($obj->is_type('variation') || $obj->is_type('variable')) {
+            if ($obj && ($obj->is_type('variation') || $obj->is_type('variable'))) {
                 $main_obj = $obj->is_type('variable') ? new CWG_Instock_API($id, 0) : new CWG_Instock_API(0, $id, '', 0);
                 $get_posts = apply_filters('cwginstock_trigger_status_variation', $main_obj->get_list_of_subscribers(), $id);
                 $this->background_process_core($get_posts, true, $id);
@@ -56,7 +56,7 @@ if (!class_exists('CWG_Instock_Core')) {
 
         public function alter_data_when_sync_variation_stock($get_data, $id) {
             $object = wc_get_product($id);
-            if ($object->is_type('variable') && $object->child_is_in_stock()) {
+            if ($object && ($object->is_type('variable') && $object->child_is_in_stock())) {
                 $count = $object->get_children(); //if variable product contain one variation some theme has consider as variable product id instead of variation
                 $count = count($count); //somecase it yields fatal error when call directly in if condition
                 if ($count > 1) {

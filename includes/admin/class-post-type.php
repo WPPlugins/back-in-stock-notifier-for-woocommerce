@@ -188,7 +188,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
             switch ($columns) {
                 case 'email':
-                    echo $email;
+                    echo $obj->get_subscriber_name($post_id). " ".$email;
                     break;
                 case 'cwgimage':
                     echo get_avatar($email, '32');
@@ -254,6 +254,10 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 case 'cwg_mailnotsent':
                     $notsent = __('Failed', 'cwginstocknotifier');
                     echo "<mark class='cwgmark cwgfailed'>$notsent</mark>";
+                    break;
+                case 'cwg_doubleoptin':
+                    $doubleoptin = __('Waiting for Confirmation','cwginstocknotifier');
+                    echo "<mark class='cwgmark' style='background:red;'>$doubleoptin</mark>";
                     break;
                 default:
                     $otherstatus = $get_post_status;

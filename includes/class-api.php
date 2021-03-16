@@ -41,11 +41,11 @@ if (!class_exists('CWG_Instock_API')) {
             return $get_posts;
         }
 
-        public function insert_subscriber() {
+        public function insert_subscriber($status = 'cwg_subscribed') {
             $args = array(
                 'post_title' => $this->subscriber_email,
                 'post_type' => 'cwginstocknotifier',
-                'post_status' => 'cwg_subscribed',
+                'post_status' => $status,
             );
 
             $id = wp_insert_post($args);
@@ -70,12 +70,45 @@ if (!class_exists('CWG_Instock_API')) {
             }
         }
 
+        public function insert_custom_data($id, $post_data, $custom_datas) {
+            if (is_array($custom_datas) && !empty($custom_datas)) {
+                foreach ($custom_datas as $each_data_key) {
+                    if (isset($post_data[$each_data_key]) && !empty($post_data[$each_data_key])) {
+                        update_post_meta($id, 'cwginstock_' . $each_data_key, $post_data[$each_data_key]);
+                    }
+                }
+            }
+        }
+
         public function is_already_subscribed() {
             $args = array(
                 'post_type' => 'cwginstocknotifier',
                 'fields' => 'ids',
                 'posts_per_page' => -1,
                 'post_status' => 'cwg_subscribed',
+            );
+            $meta_query = array(
+                'relation' => 'AND',
+                array(
+                    'key' => 'cwginstock_pid',
+                    'value' => $this->variation_id > '0' || $this->variation_id > 0 ? $this->variation_id : $this->product_id,
+                ),
+                array(
+                    'key' => 'cwginstock_subscriber_email',
+                    'value' => $this->subscriber_email,
+                ),
+            );
+            $args['meta_query'] = $meta_query;
+            $get_posts = get_posts($args);
+            return $get_posts;
+        }
+
+        public function is_already_doubleoptin() {
+            $args = array(
+                'post_type' => 'cwginstocknotifier',
+                'fields' => 'ids',
+                'posts_per_page' => -1,
+                'post_status' => 'cwg_doubleoptin',
             );
             $meta_query = array(
                 'relation' => 'AND',
@@ -237,6 +270,17 @@ if (!class_exists('CWG_Instock_API')) {
             }
         }
 
+        public function get_subscriber_name($subscriber_id) {
+            $subscriber_name = get_post_meta($subscriber_id, 'cwginstock_subscriber_name', true);
+            if ($subscriber_name == '') {
+                $get_user_id = get_post_meta($subscriber_id, 'cwginstock_user_id', true);
+                if ($get_user_id > 0) {
+                    $subscriber_name = $this->get_name($get_user_id);
+                }
+            }
+            return $subscriber_name;
+        }
+
         public function get_match_based_on_prefix_suffix($string, $prefix = '{', $suffix = '}') {
             $prefix = preg_quote($prefix);
             $suffix = preg_quote($suffix);
@@ -320,6 +364,17 @@ if (!class_exists('CWG_Instock_API')) {
                 $get_user = get_user_by('id', $user_id);
                 if ($get_user) {
                     return $get_user->user_email;
+                }
+            }
+            return '';
+        }
+
+        public function get_name($user_id) {
+            //get name of user
+            if ($user_id > 0 || $user_id > '0') {
+                $get_user = get_user_by('id', $user_id);
+                if ($get_user) {
+                    return $get_user->first_name . " " . $get_user->last_name;
                 }
             }
             return '';

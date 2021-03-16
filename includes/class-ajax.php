@@ -32,8 +32,8 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 $check_secret_key = isset($get_option['recaptcha_secret_key']) && $get_option['recaptcha_secret_key'] != '' ? $get_option['recaptcha_secret_key'] : '2';
                 //if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
                 if ($check_is_recaptcha_enabled == '2' || ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '2')) {
-                    if(!(check_ajax_referer('cwg_subscribe_product', 'security',false)) && !wp_verify_nonce($post_data['security'],'cwg_subscribe_product')) {
-                        wp_die(-1,403);
+                    if (!(check_ajax_referer('cwg_subscribe_product', 'security', false)) && !wp_verify_nonce($post_data['security'], 'cwg_subscribe_product')) {
+                        wp_die(-1, 403);
                     }
                 } elseif ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '1' && $check_secret_key != '2') {
                     $verify_gresponse = $this->verify_recaptcha_client_response($post_data, $get_option);
@@ -51,7 +51,8 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 do_action('cwginstock_ajax_data', $post_data);
                 $success_msg = __('You have successfully subscribed, we will inform you when this product back in stock', 'cwginstocknotifier');
                 $success = isset($get_option['success_subscription']) && $get_option['success_subscription'] ? $get_option['success_subscription'] : $success_msg;
-                echo "<div class='cwginstocksuccess' style='color:green;'>$success</div>";
+                $success_message = "<div class='cwginstocksuccess' style='color:green;'>$success</div>";
+                echo apply_filters('cwginstock_success_subscription_html', $success_message, $success);
             }
             die();
         }
@@ -67,15 +68,22 @@ if (!class_exists('CWG_Instock_Ajax')) {
             $check_is_already_subscribed = $obj->is_already_subscribed();
 
             if (!$check_is_already_subscribed) {
-                $id = $obj->insert_subscriber();
-                if ($id) {
-                    $obj->insert_data($id);
-                    $get_count = $obj->get_subscribers_count($product_id, 'cwg_subscribed');
-                    update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
-                    do_action('cwginstock_after_insert_subscriber', $id, $post_data);
-                    //logger
-                    $logger = new CWG_Instock_Logger('success', "Subscriber #$get_email successfully subscribed - #$id");
-                    $logger->record_log();
+                if (apply_filters('cwginstocknotifier_insert_subscriber', true, $post_data)) {
+                    $id = $obj->insert_subscriber();
+                    if ($id) {
+                        $obj->insert_data($id);
+                        $get_count = $obj->get_subscribers_count($product_id, 'cwg_subscribed');
+                        update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
+                        do_action('cwginstock_after_insert_subscriber', $id, $post_data);
+                        $custom_datas = apply_filters('cwginstocknotifier_insert_custom_meta_data', array('subscriber_name'));
+                        $obj->insert_custom_data($id, $post_data, $custom_datas); 
+                        //logger
+                        $logger = new CWG_Instock_Logger('success', "Subscriber #$get_email successfully subscribed - #$id");
+                        $logger->record_log();
+                    }
+                } else {
+                    //double optin
+                    do_action('cwginstocknotifier_double_optin', $post_data);
                 }
             } else {
                 $get_option = get_option('cwginstocksettings');

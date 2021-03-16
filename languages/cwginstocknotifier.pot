@@ -468,7 +468,7 @@ msgid "Subscribe Now"
 msgstr ""
 
 #: includes/class-ajax.php:50
-msgid "You have successfully subscribed, we will inform you when this product back in stock"
+msgid "Please Confirm your email for subscription"
 msgstr ""
 
 #: includes/class-ajax.php:80

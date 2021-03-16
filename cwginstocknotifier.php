@@ -5,7 +5,7 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.10.1
+ * Version: 1.10.2
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.10.1';
+        public $version = '1.10.2';
 
         /**
          *
@@ -61,8 +61,8 @@ if (!class_exists('CWG_Instock_Notifier')) {
         /**
          * @return error when this function called as it is private method
          */
-        private function __wakeup() {
-            
+        public function __wakeup() {
+            return false;
         }
 
         /**
@@ -143,7 +143,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             if (!$check_already_enqueued) {
                 wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
-            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery', 'jquery-blockui'), $this->version, true);
 
             wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.min.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
@@ -155,6 +155,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 wp_enqueue_script('jquery-blockui');
                 wp_enqueue_style('cwginstock_frontend_css');
                 wp_enqueue_style('cwginstock_bootstrap');
+                $get_empty_name = isset($get_option['empty_name_message']) && $get_option['empty_name_message'] != '' ? $get_option['empty_name_message'] : __('Name cannot be empty', 'cwginstocknotifier');
                 $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'cwginstocknotifier');
                 $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'cwginstocknotifier');
                 $translation_array = apply_filters('cwginstock_localization_array', array(
@@ -162,6 +163,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
                     'security' => wp_create_nonce('cwg_subscribe_product'),
                     'user_id' => get_current_user_id(),
                     'security_error' => __("Something went wrong, please try after sometime", 'cwginstocknotifier'),
+                    'empty_name'=>$get_empty_name,
                     'empty_email' => $get_empty_msg,
                     'invalid_email' => $invalid_msg,
                 ));

@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -48,6 +48,7 @@ We designed this plugin to overcome this situation by sending a mail in a backgr
  	<li><strong>Translation Ready</strong>.</li>
  	<li><strong>ADD-ON $5.00: WPML Compatible</strong>.</li>
  	<li><strong>ADD-ON $5.00: Subscription Mail with Unsubscribe Option.</li>
+        <li><strong>ADD-ON $5.00: Double Opt-In Support (Main Plugin v1.10.2 required)</li>
  	<li><strong>Subscribed Email Ids</strong> can be <strong>deleted from the backend</strong>.</li>
  	<li><strong>ADD-ON $5.00: Ban Email Ids and Domains</strong>.</li>
  	<li><strong>ADD-ON $5.00: Custom CSS to customize frontend Subscriber Form</strong>.</li>
@@ -64,6 +65,7 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
 <ol>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/wpml/"><strong>WPML - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/"><strong>Unsubscribe - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/doubleoptin/"><strong>Double Opt-In - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/"><strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/"><strong>Export CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/"><strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
@@ -79,6 +81,10 @@ This Addon is based on WPML, for sending a mail to your subscribed user based on
 [<strong>Unsubscribe - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/)
 
 If you subscribed wrongly to the product/someone wrongly subscribed to the product without your notice, using this addon anytime that user can unsubscribe from the list. For All Members(guests as well) Success Subscriber mail will have unsubscribe link (using our shortcode). For members they can anytime unsubscribe from their my account which has subscribed lists.
+
+[<strong>Double Opt-In - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/doubleoptin/)
+
+If you subscribed wrongly to the product/someone wrongly subscribed to the product without your notice, using this addon that user will receive email to confirm subscription, if they confirm further will considered as confirmed subscription, if they ignore, pending list will be deleted automatically after X days. For All Members(guests as well).
 
 [<strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/)
 
@@ -105,8 +111,8 @@ You can contact us via support Forum of WordPress or by creating a support ticke
 
 = Minimum Requirements =
 
-* PHP version 5.2.4 or greater (PHP 5.6 or greater is recommended)
-* MySQL version 5.0 or greater (MySQL 5.6 or greater is recommended)
+* PHP version 5.6 or greater
+* MySQL 5.6 or greater
 * WooCommerce 3.0+
 * WordPress 4.7+
 
@@ -153,6 +159,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.2 on 15th March 2021
+New: Name Field added in Subscribe Form
+Tweak: Code enhanced to support Double Opt-In Add-on
+Fix: Error upon using WP All Import Plugin
+
 Version 1.10.1 on 26th February 2021
 Fix: Call to undefined member function is_type() on bool upon using WP All Import Plugin
 Tweak: Improvement made two tier verification of nonce

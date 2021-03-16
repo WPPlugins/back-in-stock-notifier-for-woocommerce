@@ -43,6 +43,8 @@ if (!class_exists('CWG_Instock_Settings')) {
             register_setting('cwginstocknotifier_settings', 'cwginstocksettings', array($this, 'sanitize_data'));
             add_settings_section('cwginstock_section', __('Frontend Form', 'cwginstocknotifier'), array($this, 'section_heading'), 'cwginstocknotifier_settings');
             add_settings_field('cwg_instock_form_title', __('Title for Subscribe Form', 'cwginstocknotifier'), array($this, 'form_title'), 'cwginstocknotifier_settings', 'cwginstock_section');
+            add_settings_field('cwg_instock_name_placeholder', __('Placeholder for Name Field', 'cwginstocknotifier'), array($this, 'form_name_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section');
+
             add_settings_field('cwg_instock_form_placeholder', __('Placeholder for Email Field', 'cwginstocknotifier'), array($this, 'form_email_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section');
             add_settings_field('cwg_instock_form_button', __('Button Label', 'cwginstocknotifier'), array($this, 'button_label'), 'cwginstocknotifier_settings', 'cwginstock_section');
 
@@ -68,6 +70,7 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwg_instock_already_exists', __('Email Already Subscribed Message', 'cwginstocknotifier'), array($this, 'email_already_subscribed'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 
 
+            add_settings_field('cwg_instock_error_name_empty', __('Name Field Empty Error', 'cwginstocknotifier'), array($this, 'empty_name_fields'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
             add_settings_field('cwg_instock_error_email_empty', __('Email Field Empty Error', 'cwginstocknotifier'), array($this, 'empty_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
             add_settings_field('cwg_instock_error_email_invalid', __('Invalid Email Error', 'cwginstocknotifier'), array($this, 'invalid_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 
@@ -97,6 +100,14 @@ if (!class_exists('CWG_Instock_Settings')) {
             $options = get_option('cwginstocksettings');
             ?>
             <input type='text' style='width: 400px;' name='cwginstocksettings[form_title]' value="<?php echo $this->api->sanitize_text_field($options['form_title']); ?>"/>
+            <?php
+        }
+
+        public function form_name_placeholder() {
+            $options = get_option('cwginstocksettings');
+            $option_value = isset($options['name_placeholder']) ? $options['name_placeholder'] : __('Your Name', 'cwginstocknotifier');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[name_placeholder]' value="<?php echo $this->api->sanitize_text_field($option_value); ?>"/>
             <?php
         }
 
@@ -246,6 +257,14 @@ if (!class_exists('CWG_Instock_Settings')) {
             _e("Customize Error Message and its Visibility", 'cwginstocknotifier');
         }
 
+        public function empty_name_fields() {
+            $options = get_option('cwginstocksettings');
+            $option_value = isset($options['empty_name_message']) ? $options['empty_name_message'] : __('Name cannot be empty', 'cwginstocknotifier');
+            ?>
+            <input type='text' style='width: 400px;' name='cwginstocksettings[empty_name_message]' value="<?php echo $this->api->sanitize_text_field($option_value); ?>"/>
+            <?php
+        }
+
         public function empty_email_address() {
             $options = get_option('cwginstocksettings');
             ?>
@@ -263,7 +282,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function mail_settings_heading() {
             _e('Customize Email Message and its corresponding settings', 'cwginstocknotifier');
             echo "<br> Available Shortcodes to be used for subject and message <br>";
-            echo "<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {cart_link}, {only_product_name}, {only_product_sku}, {product_image}</strong>";
+            echo "<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {subscriber_name}, {cart_link}, {only_product_name}, {only_product_sku}, {product_image}</strong>";
             echo "<br> If you want to show the image with specified size then you can try something like this one <strong>{product_image=thumbnail}</strong>, (you can pass parameter like <strong>thumbnail/medium/large</strong>) it also accept any custom width and height by pass something like this one <strong>{product_image=100x100}</strong> (widthxheight)";
             echo "<br> <strong> When you use {product_link} or {cart_link} make sure you add anchor tag(some email client shows as plain text instead of hyperlink) <pre>&lt;a href='{product_link}'&gt;{product_name}&lt;/a&gt; </pre><pre>&lt;a href='{cart_link}'&gt;{cart_link}&lt;/a&gt;</pre> </strong>";
         }
@@ -355,12 +374,13 @@ if (!class_exists('CWG_Instock_Settings')) {
 
         public function default_value() {
             //delete_option('cwginstocksettings');
-            $success_subscribe_message = "Dear {subscriber_email}, <br/>"
+            $success_subscribe_message = "Dear {subscriber_name}, <br/>"
                     . "Thank you for subscribing to the #{product_name}. We will email you once product back in stock";
-            $instock_message = "Hello {email_id}, <br/>"
+            $instock_message = "Hello {subscriber_name}, <br/>"
                     . "Thanks for your patience and finally the wait is over! <br/> Your Subscribed Product {product_name} is now back in stock! We only have a limited amount of stock, and this email is not a guarantee you'll get one, so hurry to be one of the lucky shoppers who do <br/> Add this product {product_name} directly to your cart <a href='{cart_link}'>{cart_link}</a>";
             $data = apply_filters('cwginstock_default_values', array(
                 'form_title' => 'Email when stock available',
+                'name_placeholder' => 'Your Name',
                 'form_placeholder' => 'Your Email Address',
                 'button_label' => 'Subscribe Now',
                 'empty_error_message' => 'Email Address cannot be empty',
@@ -373,6 +393,7 @@ if (!class_exists('CWG_Instock_Settings')) {
                 'instock_mail_message' => $instock_message,
                 'success_subscription' => 'You have successfully subscribed, we will inform you when this product back in stock',
                 'already_subscribed' => 'Seems like you have already subscribed to this product',
+                'empty_name_message' => 'Name cannot be empty'
             ));
 
             if (is_array($data) && !empty($data)) {
@@ -396,7 +417,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         }
 
         public function sanitize_data($input) {
-            $textarea_field = array('instock_mail_message', 'success_sub_message');
+            $textarea_field = apply_filters('cwg_instock_textarea_fields', array('instock_mail_message', 'success_sub_message'));
             if (is_array($input) && !empty($input)) {
                 foreach ($input as $key => $value) {
                     if (!is_array($value)) {
