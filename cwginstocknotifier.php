@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.10.2
+ * Version: 1.10.3
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 5.0
+ * WC tested up to: 5.1
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.10.2';
+        public $version = '1.10.3';
 
         /**
          *
@@ -143,7 +143,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             if (!$check_already_enqueued) {
                 wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
-            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.js', array('jquery', 'jquery-blockui'), $this->version, true);
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
 
             wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.min.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
@@ -163,7 +163,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
                     'security' => wp_create_nonce('cwg_subscribe_product'),
                     'user_id' => get_current_user_id(),
                     'security_error' => __("Something went wrong, please try after sometime", 'cwginstocknotifier'),
-                    'empty_name'=>$get_empty_name,
+                    'empty_name' => $get_empty_name,
                     'empty_email' => $get_empty_msg,
                     'invalid_email' => $invalid_msg,
                 ));

@@ -49,6 +49,7 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwg_instock_form_button', __('Button Label', 'cwginstocknotifier'), array($this, 'button_label'), 'cwginstocknotifier_settings', 'cwginstock_section');
 
             add_settings_section('cwginstock_section_visibility', __('Visibility Settings', 'cwginstocknotifier'), array($this, 'visibility_section_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwginstock_hide_name', __('Hide Name', 'cwginstocknotifier'), array($this, 'hide_name_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'cwginstocknotifier'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             // since version 1.7
             add_settings_field('cwginstock_visibility_member', __('Hide Subscribe Form for Members', 'cwginstocknotifier'), array($this, 'hide_form_for_member'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
@@ -127,6 +128,14 @@ if (!class_exists('CWG_Instock_Settings')) {
 
         public function visibility_section_heading() {
             _e("Visibility Settings for Subscriber Form Frontend", 'cwginstocknotifier');
+        }
+
+        public function hide_name_field() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type='checkbox' name='cwginstocksettings[hide_name_field]' <?php isset($options['hide_name_field']) ? checked($options['hide_name_field'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Hide name field in front-end", 'cwginstocknotifier'); ?></i></p>
+            <?php
         }
 
         public function hide_form_for_guest() {

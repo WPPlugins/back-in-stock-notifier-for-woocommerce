@@ -98,9 +98,9 @@ Export your subscriber lists to CSV data, where it can be used for your records/
 
 Everyone want to customize their subscriber form, by the way they want an easy method to design. Using this Addon we designed the settings to customize the subscriber form like Color/Size/ and with Custom CSS. This addon will very much helpful to others without customize css files.
 
-[<strong>Bundle Add-ons(All 5 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
+[<strong>Bundle Add-ons(All 6 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
 
-Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(5 Add-ons x 5$ = 25$) which is only $20 for all five add-ons + any new add-ons(future), this will also has unlimited license with premium support.
+Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(6 Add-ons x 5$ = 30$) which is only $20 for all six add-ons + any new add-ons(future), this will also has unlimited license with premium support.
 
 
 == Support ==
@@ -159,6 +159,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.3 on 16th March 2021
+New: Hide Name Field Option Added under Visibility Settings
+
 Version 1.10.2 on 15th March 2021
 New: Name Field added in Subscribe Form
 Tweak: Code enhanced to support Double Opt-In Add-on

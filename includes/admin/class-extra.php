@@ -13,7 +13,7 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
         }
 
         public function add_settings_menu() {
-            add_submenu_page('edit.php?post_type=cwginstocknotifier', __('Extensions', 'cwginstocknotifier'), __('Extensions', 'cwginstocknotifier'), 'manage_woocommerce', 'cwg-instock-extensions', array($this, 'manage_settings'));
+            add_submenu_page('edit.php?post_type=cwginstocknotifier', __('Add-ons', 'cwginstocknotifier'), __('Add-ons', 'cwginstocknotifier'), 'manage_woocommerce', 'cwg-instock-extensions', array($this, 'manage_settings'));
         }
 
         public function manage_settings() {
@@ -100,6 +100,7 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
                 'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/',
                 'WPML - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/wpml/',
                 'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/',
+                'Double Opt-In - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/doubleoptin/',
                 'Ban Email Domains and Email Addresses - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/',
                 'Export CSV - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/',
                 'Custom CSS - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/',
