@@ -53,6 +53,7 @@ We designed this plugin to overcome this situation by sending a mail in a backgr
  	<li><strong>ADD-ON $5.00: Ban Email Ids and Domains</strong>.</li>
  	<li><strong>ADD-ON $5.00: Custom CSS to customize frontend Subscriber Form</strong>.</li>
  	<li><strong>ADD-ON $5.00: Export Waitlist as CSV file</strong>.</li>
+	<li><strong>ADD-ON $5.00: Mailchimp Sync</strong>.</li>
  	<li>Notification Mails are <strong>highly customizable</strong>.</li>
  	<li><strong>Works out of the box</strong>.</li>
  	<li><strong>Simple and Easy to use</strong>.</li>
@@ -69,6 +70,7 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/"><strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/"><strong>Export CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/"><strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/mailchimp/"><strong>Mailchimp - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/"><strong>Bundle Add-ons(All Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong></a></li>
     <li><a href="https://codewoogeek.online/product-category/back-in-stock-notifier/"><strong>and more coming soon</strong></a></li>
 </ol>
@@ -98,9 +100,13 @@ Export your subscriber lists to CSV data, where it can be used for your records/
 
 Everyone want to customize their subscriber form, by the way they want an easy method to design. Using this Addon we designed the settings to customize the subscriber form like Color/Size/ and with Custom CSS. This addon will very much helpful to others without customize css files.
 
+[<strong>Mailchimp - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/mailchimp/)
+
+What if you want to sync your subscriber lists to mailchimp, using this add-on you can just configure and take rest, we automatically fetch the subscribers(new/old) and sync it to mailchimp in a background process.
+
 [<strong>Bundle Add-ons(All 6 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
 
-Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(6 Add-ons x 5$ = 30$) which is only $20 for all six add-ons + any new add-ons(future), this will also has unlimited license with premium support.
+Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(7 Add-ons x 5$ = 35$) which is only $20 for all seven add-ons + any new add-ons(future), this will also has unlimited license with premium support.
 
 
 == Support ==
@@ -159,6 +165,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.4 on 24th March 2021
+Fix: Subscriber Name not appear in Success Subcription Email
+Tweak: Code Improvement to support custom Column via Hook
+
 Version 1.10.3 on 16th March 2021
 New: Hide Name Field Option Added under Visibility Settings
 

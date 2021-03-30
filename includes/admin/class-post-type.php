@@ -229,6 +229,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
                 case 'date':
                     echo date('y-m-d h:i:s');
                     break;
+                default:
+                    do_action('cwginstock_custom_columns', $columns, $post_id);
             }
         }
 
