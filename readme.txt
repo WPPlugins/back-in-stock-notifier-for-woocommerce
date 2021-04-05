@@ -165,6 +165,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.5 on 30th March 2021
+Fix: Google reCAPTCHA v2 Verification
+Fix: Grouped Product Subscribe Form
+New: Shortcode for Subscribe Form [cwginstock_subscribe_form product_id='304' variation_id='314'] //product_id and variation_id are parameters, for simple product type use it as
+[cwginstock_subscribe_form product_id='304'] //enter id of simple product type, and if it is variation you need to pass parent id and variation id [cwginstock_subscribe_form product_id='304' variation_id='314']
+
 Version 1.10.4 on 24th March 2021
 Fix: Subscriber Name not appear in Success Subcription Email
 Tweak: Code Improvement to support custom Column via Hook

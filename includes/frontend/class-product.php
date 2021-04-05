@@ -12,17 +12,32 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             add_action('woocommerce_bundle_add_to_cart', array($this, 'display_in_simple_product'), 31);
             add_action('woocommerce_woosb_add_to_cart', array($this, 'display_in_simple_product'), 31);
             add_action('woocommerce_after_variations_form', array($this, 'display_in_no_variation_product'));
-            add_action('woocommerce_grouped_add_to_cart', array($this, 'display_in_simple_product'), 32);
+            //add_action('woocommerce_grouped_add_to_cart', array($this, 'display_in_simple_product'), 32);
             add_filter('woocommerce_available_variation', array($this, 'display_in_variation'), 10, 3);
             //some theme variation disabled by default if it is out of stock so for that workaround solution
             add_filter('woocommerce_variation_is_active', array($this, 'enable_disabled_variation_dropdown'), 100, 2);
             //hide out of stock products from catalog is checked bypass to display variation dropdown instead of hide
             add_filter('option_woocommerce_hide_out_of_stock_items', array($this, 'display_out_of_stock_products_in_variable'), 999);
+            //support for grouped products
+            add_filter('woocommerce_grouped_product_columns', array($this, 'add_product_column_grouped'), 10, 2);
+            add_filter('woocommerce_grouped_product_list_column_price', array($this, 'display_in_grouped_product'), 10, 2);
+            //shortcode support
+            add_shortcode('cwginstock_subscribe_form', array($this, 'subscribe_form_shortcode'));
         }
 
         public function display_in_simple_product() {
             global $product;
             echo $this->display_subscribe_box($product);
+        }
+
+        public function add_product_column_grouped($columns, $product) {
+            $columns[] = 'cwg_subscribe_form';
+            return $columns;
+        }
+
+        public function display_in_grouped_product($value, $child) {
+            $value = $value . $this->display_subscribe_box($child);
+            return $value;
         }
 
         public function display_in_no_variation_product() {
@@ -103,6 +118,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                                         <?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
                                         <input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo $product_id; ?>"/>
                                         <input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo $variation_id; ?>"/>
+                                        <input type="hidden" class="cwg-security" name="cwg-security" value="<?php echo $security; ?>"/>
                                         <div class="form-group center-block" style="text-align:center;">
                                             <input type="submit" name="cwgstock_submit" class="cwgstock_button" <?php echo apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id); ?> value="<?php echo $instock_api->sanitize_text_field($button_label); ?>"/>
                                         </div>
@@ -231,6 +247,35 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                 return 'no';
             }
             return $value;
+        }
+
+        public function subscribe_form_shortcode($atts) {
+            ob_start();
+            $att = shortcode_atts(array(
+                'product_id' => '',
+                'variation_id' => ''
+                    ), $atts);
+            $product_id = isset($att['product_id']) ? (int) $att['product_id'] : false;
+            $variation_id = isset($att['variation_id']) ? (int) $att['variation_id'] : false;
+
+            if ($variation_id && ($variation_id > 0)) {
+                $product = wc_get_product($product_id);
+                $variation = wc_get_product($variation_id);
+                if ($product && $variation) {
+                    add_filter('cwginstock_bypass_recaptcha', array($this, 'bypass_recaptcha_for_variation'), 10, 3);
+                    echo $this->display_subscribe_box($product, $variation);
+                }
+            } elseif ($product_id && ($product_id > 0)) {
+                $product = wc_get_product($product_id);
+                if ($product) {
+                    echo $this->display_subscribe_box($product);
+                }
+            }
+            return ob_get_clean();
+        }
+
+        public function bypass_recaptcha_for_variation($bool, $product_id, $variation_id) {
+            return false;
         }
 
     }

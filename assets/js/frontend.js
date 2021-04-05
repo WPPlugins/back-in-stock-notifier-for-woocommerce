@@ -1,7 +1,6 @@
 "use strict";
 
 var ajaxurl = cwginstock.ajax_url;
-var security = cwginstock.security;
 var security_error = cwginstock.security_error;
 var userid = cwginstock.user_id;
 var emptyname = cwginstock.empty_name;
@@ -79,16 +78,17 @@ jQuery(function () {
 
     jQuery(document).on('click', '.cwgstock_button', function () {
         var submit_button_obj = jQuery(this);
-        var subscriber_name = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_name').val(); 
+        var subscriber_name = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_name').val();
         var email_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_email').val();
         var product_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-product-id').val();
         var var_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-variation-id').val();
-        if(subscriber_name == '') {
-         jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+        var security = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-security').val();
+        if (subscriber_name == '') {
+            jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyname + "</div>");
-            return false;   
-            
-        }else if (email_id == '') {
+            return false;
+
+        } else if (email_id == '') {
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyemail + "</div>");
             return false;

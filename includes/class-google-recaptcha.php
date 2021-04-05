@@ -23,7 +23,8 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
         public function add_recaptcha_to_subscribe_form($product_id, $variation_id) {
             $variation_id = intval($variation_id);
             $options = $this->options;
-            if ($variation_id > 0) {
+            $bool = true;
+            if ($variation_id > 0 && apply_filters('cwginstock_bypass_recaptcha', $bool, $product_id, $variation_id)) {
                 ?>
                 <div id="cwg-google-recaptcha"></div>
                 <?php
