@@ -42,6 +42,7 @@ if (!class_exists('CWG_Instock_Settings')) {
         public function register_manage_settings() {
             register_setting('cwginstocknotifier_settings', 'cwginstocksettings', array($this, 'sanitize_data'));
             add_settings_section('cwginstock_section', __('Frontend Form', 'cwginstocknotifier'), array($this, 'section_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwg_frontend_displayform_type', __('Frontend Subscribe Form Display Type', 'cwginstocknotifier'), array($this, 'cwg_frontend_displayform'), 'cwginstocknotifier_settings', 'cwginstock_section');
             add_settings_field('cwg_instock_form_title', __('Title for Subscribe Form', 'cwginstocknotifier'), array($this, 'form_title'), 'cwginstocknotifier_settings', 'cwginstock_section');
             add_settings_field('cwg_instock_name_placeholder', __('Placeholder for Name Field', 'cwginstocknotifier'), array($this, 'form_name_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section');
 
@@ -95,6 +96,26 @@ if (!class_exists('CWG_Instock_Settings')) {
 
         public function section_heading() {
             _e("Customize the Frontend Subscribe Form when Product become out of stock", 'cwginstocknotifier');
+        }
+
+        public function cwg_frontend_displayform() {
+            $options = get_option('cwginstocksettings');
+
+            $array_of_modes = array('1' => __('Inline Subscribe Form', 'cwginstocknotifier'), '2' => __('Pop-Up Subscribe Form', 'cwginstocknotifier'));
+            ?>
+            <select name = "cwginstocksettings[mode]">  
+                <?php
+                if (is_array($array_of_modes) && !empty($array_of_modes)) {
+                    foreach ($array_of_modes as $each_key => $each_value) {
+                        $chosen_mode = isset($options['mode']) && $options['mode'] == $each_key ? "selected=selected" : '';
+                        ?>
+                        <option value = "<?php echo $each_key; ?>" <?php echo $chosen_mode; ?>><?php echo $each_value; ?></option>
+                        <?php
+                    }
+                }
+                ?>
+            </select>
+            <?php
         }
 
         public function form_title() {

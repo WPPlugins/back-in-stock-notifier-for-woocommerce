@@ -30,9 +30,7 @@ var googlerecaptcha_widget_id = null;
 var onloadCallback = function () {
     if (recaptcha_enabled == '1') {
         if (jQuery('#cwg-google-recaptcha').length) {
-            //console.log("True");
             if (googlerecaptcha_widget_id === null) {
-                //console.log('Recaptcha True');
                 googlerecaptcha_widget_id = grecaptcha.render('cwg-google-recaptcha', {
                     'sitekey': recaptcha_site_key,
                     'callback': cwginstock_recaptcha_callback,

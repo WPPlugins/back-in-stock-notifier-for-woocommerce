@@ -165,6 +165,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.6 on 05th April 2021
+New: Frontend Subscribe Form Display Type(1. Inline Subscribe Form 2. Pop-Up Subscribe Form)
+
 Version 1.10.5 on 30th March 2021
 Fix: Google reCAPTCHA v2 Verification
 Fix: Grouped Product Subscribe Form

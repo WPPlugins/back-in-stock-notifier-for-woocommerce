@@ -5,7 +5,7 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.10.5
+ * Version: 1.10.6
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: cwginstocknotifier
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.10.5';
+        public $version = '1.10.6';
 
         /**
          *
@@ -114,6 +114,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             include('includes/class-troubleshoot.php');
             include('includes/class-privacy-checkbox.php');
             include('includes/class-upgrade.php');
+            include('includes/class-popup.php');
         }
 
         public function initialize() {
@@ -144,6 +145,8 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
             wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
+            wp_register_script('sweetalert2', CWGINSTOCK_PLUGINURL . 'assets/js/sweetalert2.min.js', array('jquery','jquery-blockui'), $this->version,true);
+            wp_register_script('cwginstock_popup',CWGINSTOCK_PLUGINURL . 'assets/js/cwg-popup.js',array('jquery','jquery-blockui','sweetalert2'),$this->version, true);
 
             wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.min.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
@@ -169,6 +172,8 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 ));
                 wp_localize_script('cwginstock_js', 'cwginstock', $translation_array);
                 wp_enqueue_script('cwginstock_js');
+                wp_enqueue_script('sweetalert2');
+                wp_enqueue_script('cwginstock_popup');
             }
         }
 

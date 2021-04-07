@@ -27,7 +27,8 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function display_in_simple_product() {
             global $product;
-            echo $this->display_subscribe_box($product);
+            $display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, array());
+            echo $this->display_subscribe_box($product, array(), $display_filter);
         }
 
         public function add_product_column_grouped($columns, $product) {
@@ -36,7 +37,8 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         }
 
         public function display_in_grouped_product($value, $child) {
-            $value = $value . $this->display_subscribe_box($child);
+            $display_filter = apply_filters('cwginstock_display_subscribe_form', true, $child, array());
+            $value = $value . $this->display_subscribe_box($child, array(), $display_filter);
             return $value;
         }
 
@@ -48,18 +50,30 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                 $get_variations = count($product->get_children()) <= apply_filters('woocommerce_ajax_variation_threshold', 30, $product);
                 $get_variations = $get_variations ? $product->get_available_variations() : false;
                 if (!$get_variations) {
-                    echo $this->display_subscribe_box($product);
+
+                    $display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, array());
+                    echo $this->display_subscribe_box($product, array(), $display_filter);
                 }
             }
         }
 
-        public function display_subscribe_box($product, $variation = array()) {
-            $get_option = get_option('cwginstocksettings');
-            $visibility_backorder = isset($get_option['show_on_backorders']) && $get_option['show_on_backorders'] == '1' ? true : false;
-            if (!$variation && !$product->is_in_stock() || ((!$variation && (($product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1)) || $product->is_on_backorder(1)) && $visibility_backorder))) {
-                return $this->html_subscribe_form($product);
-            } elseif ($variation && !$variation->is_in_stock() || (($variation && (($variation->managing_stock() && $variation->backorders_allowed() && $variation->is_on_backorder(1)) || $variation->is_on_backorder(1)) && $visibility_backorder))) {
-                return $this->html_subscribe_form($product, $variation);
+        public function display_subscribe_box($product, $variation = array(), $display = true) {
+            if ($display) {
+                $get_option = get_option('cwginstocksettings');
+                $visibility_backorder = isset($get_option['show_on_backorders']) && $get_option['show_on_backorders'] == '1' ? true : false;
+                if (!$variation && !$product->is_in_stock() || ((!$variation && (($product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1)) || $product->is_on_backorder(1)) && $visibility_backorder))) {
+                    return $this->html_subscribe_form($product);
+                } elseif ($variation && !$variation->is_in_stock() || (($variation && (($variation->managing_stock() && $variation->backorders_allowed() && $variation->is_on_backorder(1)) || $variation->is_on_backorder(1)) && $visibility_backorder))) {
+                    return $this->html_subscribe_form($product, $variation);
+                }
+            } else {
+                ob_start();
+                if (!$variation && !$product->is_in_stock() || ((!$variation && (($product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1)) || $product->is_on_backorder(1)) && $visibility_backorder))) {
+                    do_action('cwginstock_custom_form', $product, $variation);
+                } elseif ($variation && !$variation->is_in_stock() || (($variation && (($variation->managing_stock() && $variation->backorders_allowed() && $variation->is_on_backorder(1)) || $variation->is_on_backorder(1)) && $visibility_backorder))) {
+                    do_action('cwginstock_custom_form', $product, $variation);
+                }
+                return ob_get_clean();
             }
         }
 
@@ -144,7 +158,8 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function display_in_variation($atts, $product, $variation) {
             $get_stock = $atts['availability_html'];
-            $atts['availability_html'] = $get_stock . $this->display_subscribe_box($product, $variation);
+            $display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, $variation);
+            $atts['availability_html'] = $get_stock . $this->display_subscribe_box($product, $variation, $display_filter);
             return $atts;
         }
 
