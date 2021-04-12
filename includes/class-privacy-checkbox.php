@@ -22,21 +22,21 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
 
         public function register_settings() {
             register_setting('cwginstocknotifier_settings', 'cwginstock_iagree_settings', array($this, 'sanitize_data'));
-            add_settings_section('cwginstock_section_iagree', __('I Agree Checkbox in Subscribe Form', 'cwginstocknotifier'), array($this, 'iagree_settings_heading'), 'cwginstocknotifier_settings');
-            add_settings_field('cwg_instock_enable_iagree', __('Enable I Agree in Subscribe Form', 'cwginstocknotifier'), array($this, 'enable_iagree'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
-            add_settings_field('cwg_instock_iagree_message', __('Text for I Agree - this will appear next to the checkbox frontend', 'cwginstocknotifier'), array($this, 'iagree_text'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
-            add_settings_field('cwg_instock_iagree_error', __('I Agree Error Message', 'cwginstocknotifier'), array($this, 'iagree_error'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
+            add_settings_section('cwginstock_section_iagree', __('I Agree Checkbox in Subscribe Form', 'back-in-stock-notifier-for-woocommerce'), array($this, 'iagree_settings_heading'), 'cwginstocknotifier_settings');
+            add_settings_field('cwg_instock_enable_iagree', __('Enable I Agree in Subscribe Form', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_iagree'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
+            add_settings_field('cwg_instock_iagree_message', __('Text for I Agree - this will appear next to the checkbox frontend', 'back-in-stock-notifier-for-woocommerce'), array($this, 'iagree_text'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
+            add_settings_field('cwg_instock_iagree_error', __('I Agree Error Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'iagree_error'), 'cwginstocknotifier_settings', 'cwginstock_section_iagree');
         }
 
         public function iagree_settings_heading() {
-            _e("I Agree Checkbox(GDPR Compliance) in Subscribe Form Frontend", "cwginstocknotifier");
+            _e("I Agree Checkbox(GDPR Compliance) in Subscribe Form Frontend", "back-in-stock-notifier-for-woocommerce");
         }
 
         public function enable_iagree() {
             $options = get_option('cwginstock_iagree_settings');
             ?>
             <input type='checkbox' name='cwginstock_iagree_settings[enable_iagree]' <?php isset($options['enable_iagree']) ? checked($options['enable_iagree'], 1) : ''; ?> value="1"/>
-            <p><i><?php _e("Select this option to enable I Agree Checkbox in Subscribe Form(Ex: I Agree to the terms and privacy policy)", 'cwginstocknotifier'); ?></i></p>
+            <p><i><?php _e("Select this option to enable I Agree Checkbox in Subscribe Form(Ex: I Agree to the terms and privacy policy)", 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
             <?php
         }
 
@@ -100,5 +100,5 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
 
     }
 
-    new CWG_Instock_Privacy_Checkbox();
+    $instock_privacy = new CWG_Instock_Privacy_Checkbox();
 }

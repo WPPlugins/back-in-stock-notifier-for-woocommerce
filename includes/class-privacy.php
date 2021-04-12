@@ -15,7 +15,7 @@ if (!class_exists('CWG_Instock_Notifier_Privacy')) {
 
         public function register_instock_notifier_exporter($exporters) {
             $exporters ['back-in-stock-notifier'] = array(
-                'exporter_friendly_name' => _x("Back In Stock Notifier", 'GDPR Privacy', 'cwginstocknotifier'),
+                'exporter_friendly_name' => _x("Back In Stock Notifier", 'GDPR Privacy', 'back-in-stock-notifier-for-woocommerce'),
                 'callback' => array($this, 'back_in_stock_notifier_exporter'),
             );
             return $exporters;
@@ -23,7 +23,7 @@ if (!class_exists('CWG_Instock_Notifier_Privacy')) {
 
         public function register_instock_notifier_eraser($erasers) {
             $erasers['back-in-stock-notifier'] = array(
-                'eraser_friendly_name' => _x("Back In Stock Notifier", 'GDPR Privacy', 'cwginstocknotifier'),
+                'eraser_friendly_name' => _x("Back In Stock Notifier", 'GDPR Privacy', 'back-in-stock-notifier-for-woocommerce'),
                 'callback' => array($this, 'back_in_stock_notifier_eraser'),
             );
             return $erasers;
@@ -46,7 +46,7 @@ if (!class_exists('CWG_Instock_Notifier_Privacy')) {
                     $data_to_export = $this->data_to_export($each_post);
                     $to_be_export[] = array(
                         'group_id' => 'back_in_stock_notifier',
-                        'group_label' => _x('Back In Stock Notifier Lists', 'GDPR privacy', 'cwginstocknotifier'),
+                        'group_label' => _x('Back In Stock Notifier Lists', 'GDPR privacy', 'back-in-stock-notifier-for-woocommerce'),
                         'item_id' => "back_in_stock_notifier-" . $each_post->ID,
                         'data' => $data_to_export,
                     );

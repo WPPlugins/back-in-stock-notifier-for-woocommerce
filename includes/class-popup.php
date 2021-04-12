@@ -23,7 +23,7 @@ if (!class_exists('CWG_Sweetalert_popup')) {
 
             $nonce = wp_create_nonce('cwg_trigger_popup_ajax');
             $get_option = get_option('cwginstocksettings');
-            $button_label = isset($get_option['button_label']) && $get_option['button_label'] != '' ? $get_option['button_label'] : __('Subscribe Now', 'cwginstocknotifier');
+            $button_label = isset($get_option['button_label']) && $get_option['button_label'] != '' ? $get_option['button_label'] : __('Subscribe Now', 'back-in-stock-notifier-for-woocommerce');
             $instock_api = new CWG_Instock_API();
             ?>
             <input type="submit" data-security="<?php echo $nonce; ?>" data-variation_id="<?php echo $variation ? $variation->get_id() : ''; ?>" data-product_id="<?php echo $product ? $product->get_id() : ''; ?>"  class="cwg_popup_submit" value="<?php echo $instock_api->sanitize_text_field($button_label); ?>" />
@@ -38,7 +38,7 @@ if (!class_exists('CWG_Sweetalert_popup')) {
                     $shortcode = "[cwginstock_subscribe_form product_id='" . $product_id . "' variation_id='" . $variation_id . "']";
                     echo do_shortcode($shortcode);
                 } else {
-                    _e("Unable to verify details, please try again after some time", 'cwginstocknotifier');
+                    _e("Unable to verify details, please try again after some time", 'back-in-stock-notifier-for-woocommerce');
                 }
             }
             die();
@@ -46,5 +46,5 @@ if (!class_exists('CWG_Sweetalert_popup')) {
 
     }
 
-    new CWG_Sweetalert_popup();
+    $instock_popup = new CWG_Sweetalert_popup();
 }

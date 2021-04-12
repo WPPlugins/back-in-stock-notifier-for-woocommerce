@@ -33,7 +33,7 @@ if (!class_exists('CWG_Instock_Logger')) {
                         $hidden = "";
                         if (strlen($hidden_character) > 0) {
                             for ($i = 1; $i <= strlen($hidden_character); $i++) {
-                                $hidden .="x";
+                                $hidden .= "x";
                             }
                         }
                         $arr_email[0] = $first_character . $hidden . $last_character;

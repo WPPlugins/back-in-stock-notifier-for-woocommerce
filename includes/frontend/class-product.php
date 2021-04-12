@@ -96,9 +96,9 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
                 $security = wp_create_nonce('codewoogeek-product_id-' . $product_id);
                 ob_start();
-                $name_placeholder = isset($get_option['name_placeholder']) && $get_option['name_placeholder'] != '' ? $get_option['name_placeholder'] : __('Your Name', 'cwginstocknotifier');
-                $placeholder = isset($get_option['form_placeholder']) && $get_option['form_placeholder'] != '' ? $get_option['form_placeholder'] : __('Your Email Address', 'cwginstocknotifier');
-                $button_label = isset($get_option['button_label']) && $get_option['button_label'] != '' ? $get_option['button_label'] : __('Subscribe Now', 'cwginstocknotifier');
+                $name_placeholder = isset($get_option['name_placeholder']) && $get_option['name_placeholder'] != '' ? $get_option['name_placeholder'] : __('Your Name', 'back-in-stock-notifier-for-woocommerce');
+                $placeholder = isset($get_option['form_placeholder']) && $get_option['form_placeholder'] != '' ? $get_option['form_placeholder'] : __('Your Email Address', 'back-in-stock-notifier-for-woocommerce');
+                $button_label = isset($get_option['button_label']) && $get_option['button_label'] != '' ? $get_option['button_label'] : __('Subscribe Now', 'back-in-stock-notifier-for-woocommerce');
                 $instock_api = new CWG_Instock_API();
 
                 $email = is_user_logged_in() ? $instock_api->get_user_email(get_current_user_id()) : '';
@@ -295,5 +295,5 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
     }
 
-    new CWG_Instock_Notifier_Product();
+    $instock_product = new CWG_Instock_Notifier_Product();
 }

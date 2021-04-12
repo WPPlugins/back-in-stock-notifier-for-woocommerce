@@ -5,10 +5,10 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.10.6
+ * Version: 1.10.7
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
- * Text Domain: cwginstocknotifier
+ * Text Domain: back-in-stock-notifier-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 2.2.0
  * WC tested up to: 5.1
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.10.6';
+        public $version = '1.10.7';
 
         /**
          *
@@ -145,8 +145,8 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
             wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
-            wp_register_script('sweetalert2', CWGINSTOCK_PLUGINURL . 'assets/js/sweetalert2.min.js', array('jquery','jquery-blockui'), $this->version,true);
-            wp_register_script('cwginstock_popup',CWGINSTOCK_PLUGINURL . 'assets/js/cwg-popup.js',array('jquery','jquery-blockui','sweetalert2'),$this->version, true);
+            wp_register_script('sweetalert2', CWGINSTOCK_PLUGINURL . 'assets/js/sweetalert2.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
+            wp_register_script('cwginstock_popup', CWGINSTOCK_PLUGINURL . 'assets/js/cwg-popup.js', array('jquery', 'jquery-blockui', 'sweetalert2'), $this->version, true);
 
             wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.min.css', array(), $this->version, false);
             wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
@@ -158,9 +158,9 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 wp_enqueue_script('jquery-blockui');
                 wp_enqueue_style('cwginstock_frontend_css');
                 wp_enqueue_style('cwginstock_bootstrap');
-                $get_empty_name = isset($get_option['empty_name_message']) && $get_option['empty_name_message'] != '' ? $get_option['empty_name_message'] : __('Name cannot be empty', 'cwginstocknotifier');
-                $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'cwginstocknotifier');
-                $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'cwginstocknotifier');
+                $get_empty_name = isset($get_option['empty_name_message']) && $get_option['empty_name_message'] != '' ? $get_option['empty_name_message'] : __('Name cannot be empty', 'back-in-stock-notifier-for-woocommerce');
+                $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'back-in-stock-notifier-for-woocommerce');
+                $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'back-in-stock-notifier-for-woocommerce');
                 $translation_array = apply_filters('cwginstock_localization_array', array(
                     'ajax_url' => admin_url('admin-ajax.php'),
                     'security' => wp_create_nonce('cwg_subscribe_product'),
@@ -188,7 +188,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
         }
 
         public function load_plugin_textdomain() {
-            $domain = 'cwginstocknotifier';
+            $domain = 'back-in-stock-notifier-for-woocommerce';
             $dir = untrailingslashit(WP_LANG_DIR);
             $locale = apply_filters('plugin_locale', get_locale(), $domain);
             if ($exists = load_textdomain($domain, $dir . '/plugins/' . $domain . '-' . $locale . '.mo')) {

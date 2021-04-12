@@ -230,5 +230,5 @@ if (!class_exists('CWG_Instock_Core')) {
 
     }
 
-    new CWG_Instock_Core();
+    $instock_core = new CWG_Instock_Core();
 }

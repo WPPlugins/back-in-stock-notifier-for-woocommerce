@@ -32,7 +32,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 $check_secret_key = isset($get_option['recaptcha_secret_key']) && $get_option['recaptcha_secret_key'] != '' ? $get_option['recaptcha_secret_key'] : '2';
                 //if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
                 if ($check_is_recaptcha_enabled == '2' || ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '2')) {
-                    if (!(check_ajax_referer('codewoogeek-product_id-'.$product_id, 'security', false)) && !wp_verify_nonce($post_data['security'], 'codewoogeek-product_id-'.$product_id)) {
+                    if (!(check_ajax_referer('codewoogeek-product_id-' . $product_id, 'security', false)) && !wp_verify_nonce($post_data['security'], 'codewoogeek-product_id-' . $product_id)) {
                         wp_die(-1, 403);
                     }
                 } elseif ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '1' && $check_secret_key != '2') {
@@ -49,7 +49,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 }
                 //for success
                 do_action('cwginstock_ajax_data', $post_data);
-                $success_msg = __('You have successfully subscribed, we will inform you when this product back in stock', 'cwginstocknotifier');
+                $success_msg = __('You have successfully subscribed, we will inform you when this product back in stock', 'back-in-stock-notifier-for-woocommerce');
                 $success = isset($get_option['success_subscription']) && $get_option['success_subscription'] ? $get_option['success_subscription'] : $success_msg;
                 $success_message = "<div class='cwginstocksuccess' style='color:green;'>$success</div>";
                 echo apply_filters('cwginstock_success_subscription_html', $success_message, $success);
@@ -87,7 +87,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 }
             } else {
                 $get_option = get_option('cwginstocksettings');
-                $already_sub_msg = __('Seems like you have already subscribed to this product', 'cwginstocknotifier');
+                $already_sub_msg = __('Seems like you have already subscribed to this product', 'back-in-stock-notifier-for-woocommerce');
                 $error = isset($get_option['already_subscribed']) && $get_option['already_subscribed'] ? $get_option['already_subscribed'] : $already_sub_msg;
                 echo "<div class='cwginstockerror' style='color:red;'>$error</div>";
                 die();
