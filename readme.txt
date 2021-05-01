@@ -165,6 +165,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 1.10.8 on 12th April 2021
+New: Webhook Support
+New: Product Table Pro Compatible
+Fix: Pop-up Subscribe Form not working in Back Order
+Fix: Missed Text Domain for Subscribe Form Header
+
 Version 1.10.7 on 07th April 2021
 Fix: Translation from WordPress not loaded properly
 Tweak: Variable declared for to instantiate class

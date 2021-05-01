@@ -23,6 +23,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             add_filter('woocommerce_grouped_product_list_column_price', array($this, 'display_in_grouped_product'), 10, 2);
             //shortcode support
             add_shortcode('cwginstock_subscribe_form', array($this, 'subscribe_form_shortcode'));
+            add_action('wpto_column_bottom', array($this, 'compatible_with_producttable_pro'), 10, 5);
         }
 
         public function display_in_simple_product() {
@@ -42,6 +43,13 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             return $value;
         }
 
+        public function compatible_with_producttable_pro($keyword, $table_ID, $settings, $column_settings, $product) {
+            $display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, array());
+            if ('stock' == $keyword) {
+                echo $this->display_subscribe_box($product, array(), $display_filter);
+            }
+        }
+
         public function display_in_no_variation_product() {
             global $product;
             $product_type = $product->get_type();
@@ -58,9 +66,10 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
         }
 
         public function display_subscribe_box($product, $variation = array(), $display = true) {
+            $get_option = get_option('cwginstocksettings');
+            $visibility_backorder = isset($get_option['show_on_backorders']) && $get_option['show_on_backorders'] == '1' ? true : false;
+
             if ($display) {
-                $get_option = get_option('cwginstocksettings');
-                $visibility_backorder = isset($get_option['show_on_backorders']) && $get_option['show_on_backorders'] == '1' ? true : false;
                 if (!$variation && !$product->is_in_stock() || ((!$variation && (($product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1)) || $product->is_on_backorder(1)) && $visibility_backorder))) {
                     return $this->html_subscribe_form($product);
                 } elseif ($variation && !$variation->is_in_stock() || (($variation && (($variation->managing_stock() && $variation->backorders_allowed() && $variation->is_on_backorder(1)) || $variation->is_on_backorder(1)) && $visibility_backorder))) {
@@ -110,7 +119,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                         <div class="panel-heading cwginstock-panel-heading">
                             <h4 style="text-align: center;">
                                 <?php
-                                $form_title = esc_html__('Email when stock available', 'cwginstocksettings');
+                                $form_title = esc_html__('Email when stock available', 'back-in-stock-notifier-for-woocommerce');
                                 echo isset($get_option['form_title']) && $get_option['form_title'] != '' ? $instock_api->sanitize_text_field($get_option['form_title']) : $form_title;
                                 ?>
                             </h4>
