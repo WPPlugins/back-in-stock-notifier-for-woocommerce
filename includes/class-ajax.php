@@ -9,55 +9,83 @@ if (!class_exists('CWG_Instock_Ajax')) {
     class CWG_Instock_Ajax {
 
         public function __construct() {
-            add_action('wp_ajax_cwginstock_product_subscribe', array($this, 'ajax_subscription'));
-            add_action('wp_ajax_nopriv_cwginstock_product_subscribe', array($this, 'ajax_subscription'));
-            add_action('cwginstock_ajax_data', array($this, 'perform_action_on_ajax_data'));
+            add_action('rest_api_init', array($this, 'register_rest_route'));
+            add_action('wp_ajax_cwginstock_product_subscribe', array($this, 'perform_ajax_subscription'));
+            add_action('wp_ajax_nopriv_cwginstock_product_subscribe', array($this, 'perform_ajax_subscription'));
+            add_action('cwginstock_ajax_data', array($this, 'perform_action_on_ajax_data'), 10, 2);
             add_action('cwginstock_after_insert_subscriber', array($this, 'perform_action_after_insertion'), 10, 2);
             add_action('wp_ajax_woocommerce_json_search_tags', array($this, 'json_search_tags'));
         }
 
-        public function ajax_subscription() {
+        public function perform_ajax_subscription() {
+            $this->ajax_subscription();
+        }
+
+        public function ajax_subscription($perform_security = true, $rest_api = false) {
             if (isset($_POST)) {
                 $obj = new CWG_Instock_API();
+                $array_error = array('msg' => '-1', 'code' => 'cwg_nonce_verify_failed');
                 $post_data = $obj->post_data_validation($_POST);
                 $product_id = $post_data['product_id'];
                 $get_option = get_option('cwginstocksettings');
                 $check_is_security = isset($post_data['security']) && $post_data['security'] != '' ? 'yes' : 'no';
                 if ($check_is_security == 'no') {
                     //block ajax request as it may be a bot
-                    wp_die(-1, 403);
+                    if (!$rest_api) {
+                        wp_send_json($array_error, 403);
+                    } else {
+                        return array('msg' => $array_error, 'status' => 403);
+                    }
                 }
                 $check_is_recaptcha_enabled = isset($get_option['enable_recaptcha']) && $get_option['enable_recaptcha'] == '1' ? '1' : '2';
                 $check_recaptcha_server_verify = isset($get_option['enable_recaptcha_verify']) && $get_option['enable_recaptcha_verify'] == '1' ? '1' : '2';
-                $check_secret_key = isset($get_option['recaptcha_secret_key']) && $get_option['recaptcha_secret_key'] != '' ? $get_option['recaptcha_secret_key'] : '2';
+                $check_secret_key = CWG_Instock_Google_Recaptcha :: get_secret_key() != '' ? CWG_Instock_Google_Recaptcha :: get_secret_key() : '2';
                 //if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
-                if ($check_is_recaptcha_enabled == '2' || ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '2')) {
-                    if (!(check_ajax_referer('codewoogeek-product_id-' . $product_id, 'security', false)) && !wp_verify_nonce($post_data['security'], 'codewoogeek-product_id-' . $product_id)) {
-                        wp_die(-1, 403);
+                if ($check_is_recaptcha_enabled == '2' || ($check_is_recaptcha_enabled == '1' && (!CWG_Instock_Google_Recaptcha::is_recaptcha_v3()) && $check_recaptcha_server_verify == '2')) {
+                    if (($perform_security && (!(check_ajax_referer('codewoogeek-product_id-' . $product_id, 'security', false)) && !wp_verify_nonce($post_data['security'], 'codewoogeek-product_id-' . $product_id)))) {
+                        if (!$rest_api) {
+                            wp_send_json($array_error, 403);
+                        } else {
+                            return array('msg' => $array_error, 'status' => 403);
+                        }
                     }
-                } elseif ($check_is_recaptcha_enabled == '1' && $check_recaptcha_server_verify == '1' && $check_secret_key != '2') {
+                } elseif ($check_is_recaptcha_enabled == '1' && ((!CWG_Instock_Google_Recaptcha::is_recaptcha_v3() && $check_recaptcha_server_verify == '1') || CWG_Instock_Google_Recaptcha::is_recaptcha_v3()) && $check_secret_key != '2') {
                     $verify_gresponse = $this->verify_recaptcha_client_response($post_data, $get_option);
                     if (is_wp_error($verify_gresponse)) {
-                        wp_die(-1, 403);
+                        if (!$rest_api) {
+                            wp_send_json($array_error, 403);
+                        } else {
+                            return array('msg' => $array_error, 'status' => 403);
+                        }
                     } else {
                         $gresponse_body = json_decode(wp_remote_retrieve_body($verify_gresponse));
                         $gresponse_status = $gresponse_body->success;
                         if (!$gresponse_status) {
-                            wp_die(-1, 403);
+                            if (!$rest_api) {
+                                wp_send_json($array_error, 403);
+                            } else {
+                                return array('msg' => $array_error, 'status' => 403);
+                            }
                         }
                     }
                 }
                 //for success
-                do_action('cwginstock_ajax_data', $post_data);
+                do_action('cwginstock_ajax_data', $post_data, $rest_api);
                 $success_msg = __('You have successfully subscribed, we will inform you when this product back in stock', 'back-in-stock-notifier-for-woocommerce');
                 $success = isset($get_option['success_subscription']) && $get_option['success_subscription'] ? $get_option['success_subscription'] : $success_msg;
                 $success_message = "<div class='cwginstocksuccess' style='color:green;'>$success</div>";
-                echo apply_filters('cwginstock_success_subscription_html', $success_message, $success);
+                $success_message = apply_filters('cwginstock_success_subscription_html', $success_message, $success);
+                $array_success = array('msg' => $success_message);
+                if (!$rest_api) {
+                    wp_send_json($array_success, 200);
+                } else {
+                    return array('msg' => $array_success, 'status' => 200);
+                }
             }
             die();
         }
 
-        public function perform_action_on_ajax_data($post_data) {
+        public function perform_action_on_ajax_data($post_data, $rest_api) {
             $get_email = $post_data['user_email'];
             $get_user_id = $post_data['user_id'];
             $product_id = $post_data['product_id'];
@@ -89,8 +117,15 @@ if (!class_exists('CWG_Instock_Ajax')) {
                 $get_option = get_option('cwginstocksettings');
                 $already_sub_msg = __('Seems like you have already subscribed to this product', 'back-in-stock-notifier-for-woocommerce');
                 $error = isset($get_option['already_subscribed']) && $get_option['already_subscribed'] ? $get_option['already_subscribed'] : $already_sub_msg;
-                echo "<div class='cwginstockerror' style='color:red;'>$error</div>";
-                die();
+                $error = "<div class='cwginstockerror' style='color:red;'>$error</div>";
+                $error_msg = array('msg' => $error);
+
+                if (!$rest_api) {
+                    wp_send_json($error_msg, 200);
+                } else {
+                    echo json_encode($error_msg);
+                    die();
+                }
             }
         }
 
@@ -112,7 +147,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
 
         private function verify_recaptcha_client_response($post, $options) {
             $verify_url = 'https://www.google.com/recaptcha/api/siteverify';
-            $site_key = $options['recaptcha_secret_key'];
+            $site_key = CWG_Instock_Google_Recaptcha :: get_secret_key();
             $gresponse = $post['security'];
             $args = array('body' => array('secret' => $site_key, 'response' => $gresponse));
             $response = wp_remote_post($verify_url, $args);
@@ -156,7 +191,31 @@ if (!class_exists('CWG_Instock_Ajax')) {
             wp_send_json(apply_filters('woocommerce_json_search_found_tags', $found_tags));
         }
 
+        public function register_rest_route() {
+            register_rest_route('back-in-stock/v1/subscriber', '/create/', array(
+                'methods' => 'POST',
+                'callback' => array($this, 'ajax_submission_mode'),
+                'permission_callback' => array($this, 'permission_callback')
+            ));
+        }
+
+        public function permission_callback($request) {
+            if (!$request->get_header('x_wp_nonce')) {
+                return false;
+            }
+            return true;
+        }
+
+        public function ajax_submission_mode() {
+            $request = $this->ajax_subscription(false, true);
+            if (isset($request['msg']) && isset($request['status'])) {
+                return new WP_REST_Response($request['msg'], $request['status']);
+            }
+        }
+
     }
 
     new CWG_Instock_Ajax();
 }
+
+ 

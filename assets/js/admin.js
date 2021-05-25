@@ -86,4 +86,43 @@ jQuery(function ($) {
             jQuery(this).selectWoo(select2_args).addClass('enhanced');
         });
     }).trigger('wc-enhanced-select-init');
+
+
+    //show/hide recaptcha settings fields as per the version
+    var instock_notifier_recaptcha = {
+        init: function () {
+            var cvalue = jQuery('.cwg_instock_recaptcha_version').val();
+            instock_notifier_recaptcha.visibility_fields(cvalue);
+            jQuery(document).on('change', '.cwg_instock_recaptcha_version', this.show_hide_fields);
+        },
+        
+        show_hide_fields: function (event) {
+            var current_value = jQuery(this).val();
+            instock_notifier_recaptcha.visibility_fields(current_value);
+        },
+        visibility_fields: function(current_value) {
+           if (current_value === 'v3') {
+                instock_notifier_recaptcha.v3_fields('show');
+                instock_notifier_recaptcha.v2_fields('hide');
+            } else {
+                instock_notifier_recaptcha.v3_fields('hide');
+                instock_notifier_recaptcha.v2_fields('show');
+            }  
+        },
+        v3_fields: function (display) {
+            if (display == 'show') {
+                jQuery('.cwg_instock_recaptcha_v3').parent().parent().show();
+            } else {
+                jQuery('.cwg_instock_recaptcha_v3').parent().parent().hide();
+        }
+        },
+        v2_fields: function (display) {
+            if (display == 'show') {
+                jQuery('.cwg_instock_recaptcha_v2').parent().parent().show();
+            } else {
+                jQuery('.cwg_instock_recaptcha_v2').parent().parent().hide();
+        }
+        },
+    };
+    instock_notifier_recaptcha.init();
 });

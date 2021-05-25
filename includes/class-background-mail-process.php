@@ -25,26 +25,33 @@ class CWG_Instock_Mail_Process extends WP_Background_Process {
      */
     protected function task($each_id) {
         $get_post_status = get_post_status($each_id);
-        if ($get_post_status == 'cwg_subscribed') {
-            $get_email = get_post_meta($each_id, 'cwginstock_subscriber_email', true);
-            $option = get_option('cwginstocksettings');
-            $is_enabled = $option['enable_instock_mail'];
-            if ($is_enabled == '1' || $is_enabled == 1) {
-                $mailer = new CWG_Trigger_Instock_Mail($each_id);
-                $send_mail = $mailer->send(); // mail sent
+        $pid = get_post_meta($each_id, 'cwginstock_pid', true);
+        $product_obj = wc_get_product($pid);
+        if ($product_obj && $product_obj->is_in_stock()) {
+            if ($get_post_status == 'cwg_subscribed') {
+                $get_email = get_post_meta($each_id, 'cwginstock_subscriber_email', true);
+                $option = get_option('cwginstocksettings');
+                $is_enabled = $option['enable_instock_mail'];
+                if ($is_enabled == '1' || $is_enabled == 1) {
+                    $mailer = new CWG_Trigger_Instock_Mail($each_id);
+                    $send_mail = $mailer->send(); // mail sent
 
-                if ($send_mail) {
-                    $api = new CWG_Instock_API();
-                    $mail_status = $api->mail_sent_status($each_id); // update mail sent status
-                    $logger = new CWG_Instock_Logger('info', "Automatic Instock Mail Triggered for ID #$each_id with #$get_email");
-                    $logger->record_log();
-                } else {
-                    $api = new CWG_Instock_API();
-                    $mail_status = $api->mail_not_sent_status($each_id);
-                    $logger = new CWG_Instock_Logger('error', "Failed to send Automatic Instock Mail for ID #$each_id with #$get_email");
-                    $logger->record_log();
+                    if ($send_mail) {
+                        $api = new CWG_Instock_API();
+                        $mail_status = $api->mail_sent_status($each_id); // update mail sent status
+                        $logger = new CWG_Instock_Logger('info', "Automatic Instock Mail Triggered for ID #$each_id with #$get_email");
+                        $logger->record_log();
+                    } else {
+                        $api = new CWG_Instock_API();
+                        $mail_status = $api->mail_not_sent_status($each_id);
+                        $logger = new CWG_Instock_Logger('error', "Failed to send Automatic Instock Mail for ID #$each_id with #$get_email");
+                        $logger->record_log();
+                    }
                 }
             }
+        } else {
+            $logger = new CWG_Instock_Logger('error', "Seems product has been out of stock, so no point in sending mail to the respective subscriber");
+            $logger->record_log();
         }
         return false;
     }

@@ -126,6 +126,16 @@ if (!class_exists('CWG_Instock_API')) {
             return $get_posts;
         }
 
+        public function update_subscriber($subscriber_id, $status) {
+            $args = array(
+                'ID' => $subscriber_id,
+                'post_type' => 'cwginstocknotifier',
+                'post_status' => $status,
+            );
+            $id = wp_update_post($args);
+            return $id;
+        }
+
         public function subscriber_subscribed($subscribe_id) {
             $args = array(
                 'ID' => $subscribe_id,

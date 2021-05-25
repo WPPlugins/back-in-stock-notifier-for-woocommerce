@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 1.10.8
+ * Version: 2.0
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: back-in-stock-notifier-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 5.1
+ * WC tested up to: 5.2
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '1.10.8';
+        public $version = '2.0';
 
         /**
          *
@@ -116,6 +116,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             include('includes/class-upgrade.php');
             include('includes/class-popup.php');
             include('includes/class-webhook.php');
+            include('includes/class-rest-api.php');
         }
 
         public function initialize() {
@@ -140,12 +141,11 @@ if (!class_exists('CWG_Instock_Notifier')) {
         }
 
         public function enqueue_scripts() {
-            wp_register_script('cwginstock_jquery_validation', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.validate.js', array('jquery'), $this->version, true);
             $check_already_enqueued = $this->check_script_is_already_loaded('jquery-blockui');
             if (!$check_already_enqueued) {
                 wp_register_script('jquery-blockui', CWGINSTOCK_PLUGINURL . 'assets/js/jquery.blockUI.js', array('jquery'), $this->version, true);
             }
-            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
+            wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend-dev.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
             wp_register_script('sweetalert2', CWGINSTOCK_PLUGINURL . 'assets/js/sweetalert2.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
             wp_register_script('cwginstock_popup', CWGINSTOCK_PLUGINURL . 'assets/js/cwg-popup.js', array('jquery', 'jquery-blockui', 'sweetalert2'), $this->version, true);
 
@@ -162,14 +162,18 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 $get_empty_name = isset($get_option['empty_name_message']) && $get_option['empty_name_message'] != '' ? $get_option['empty_name_message'] : __('Name cannot be empty', 'back-in-stock-notifier-for-woocommerce');
                 $get_empty_msg = isset($get_option['empty_error_message']) && $get_option['empty_error_message'] != '' ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'back-in-stock-notifier-for-woocommerce');
                 $invalid_msg = isset($get_option['invalid_email_error']) && $get_option['invalid_email_error'] != '' ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'back-in-stock-notifier-for-woocommerce');
+                $form_submission_mode = isset($get_option['ajax_submission_via']) && ('wordpress_rest_api_route' == $get_option['ajax_submission_via']) ? true : false;
+                $is_popup = isset($get_option['mode']) && ('2' == $get_option['mode']) ? 'yes' : 'no';
                 $translation_array = apply_filters('cwginstock_localization_array', array(
-                    'ajax_url' => admin_url('admin-ajax.php'),
-                    'security' => wp_create_nonce('cwg_subscribe_product'),
+                    'ajax_url' => $form_submission_mode ? rest_url() . 'back-in-stock/v1/subscriber/create/' : admin_url('admin-ajax.php'),
+                    'default_ajax_url' => admin_url('admin-ajax.php'),
+                    'security' => $form_submission_mode ? wp_create_nonce('wp_rest') : wp_create_nonce('cwg_subscribe_product'),
                     'user_id' => get_current_user_id(),
                     'security_error' => __("Something went wrong, please try after sometime", 'cwginstocknotifier'),
                     'empty_name' => $get_empty_name,
                     'empty_email' => $get_empty_msg,
                     'invalid_email' => $invalid_msg,
+                    'is_popup' => $is_popup,
                 ));
                 wp_localize_script('cwginstock_js', 'cwginstock', $translation_array);
                 wp_enqueue_script('cwginstock_js');

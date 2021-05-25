@@ -14,7 +14,7 @@ jQuery(document).on('click', '.cwg_popup_submit', function () {
     };
     jQuery.ajax({
         type: "post",
-        url: cwginstock.ajax_url,
+        url: cwginstock.default_ajax_url,
         data: data,
         success: function (msg) {
             jQuery.unblockUI();
@@ -45,10 +45,10 @@ jQuery(document).on('click', '.cwg_popup_submit', function () {
 });
 
 jQuery(document).on('cwginstock_popup_open_callback', function () {
-    onloadCallback();
+    instock_notifier.onloadcallback();
 });
 
 jQuery(document).on('cwginstock_popup_close_callback', function () {
-    resetcallback();
+    instock_notifier.resetcallback();
 });
 

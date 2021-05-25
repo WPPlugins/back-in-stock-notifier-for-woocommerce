@@ -22,8 +22,8 @@ Automatically send mails to your subscribers when Product Back In Stock - Suppor
 <li>Simple</li>
 <li>Variable</li>
 <li>Grouped</li>
-<li>Simple Subscription</li>
-<li>Variable Subscription</li>
+<li>Simple Subscription(From WooCommerce)</li>
+<li>Variable Subscription(From WooCommerce)</li>
 <li>Product Bundle(From WooCommerce)</li>
 </ul>
 
@@ -109,6 +109,36 @@ What if you want to sync your subscriber lists to mailchimp, using this add-on y
 Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(7 Add-ons x 5$ = 35$) which is only $20 for all seven add-ons + any new add-ons(future), this will also has unlimited license with premium support.
 
 
+== Something Went Wrong Error ==
+
+We use one layer of security to our ajax request which is WP Nonce – but due to caching mechanism from third party plugins/hosting this security nonce also cached which cause this error “something went wrong, please try again after some time”, some cases by setting up cache timeout in plugin settings reduce this kind of issue.
+
+<strong>How to get rid of this error?</strong>
+-----------------------------
+
+From version 2.0 we added different techniques to avoid Something Went Wrong Error - If your site has encounter such issues we suggest you to try the below steps to get rid of Something Went Wrong Error
+
+1. Go to Admin Dashboard -> Instock Notifier -> Settings -> Troubleshoot Settings Section -> Frontend Subscribe Form Submission via 
+It has two option one is WordPress AJAX(default)  and another one is WordPress REST API Route
+
+Try change that option to WordPress REST API Route and check it out(purge your cache and check it out).
+
+2. If the above steps not helpful then follow the another method which is Google reCAPTCHA v3(Invisible Recaptcha) - For that you need Site key and Secret Key of v3 - Go to Admin Dashboard -> Instock Notifier -> Settings -> Google reCAPTCHA Settings -> Enable Google reCAPTCHA and Choose Version -> V3 followed by Site Key and Secret Key(both fields required in order to function properly)
+
+3. If v3 not helps try v2 of Google reCAPTCHA 
+
+
+== REST API Support ==
+From Version 2.0 - We added support for REST API using that you can create/update/get/delete subscribers. For that you need Consumer Key and Consumer Secret
+
+<strong>How to generate Consumer key and Consumer Secret?</strong>
+-------------------------------------------------
+We enforce our plugin to work on top of WooCommerce hence the credentials created from woocommerce(consumer key and consumer secret) can also used for our REST API Endpoint to perform different actions. Go to WooCommerce -> Advanced -> REST API -> Create Keys(with read/write permissions)
+
+<strong>What are the endpoints provided from your plugin?</strong>
+-------------------------------------------------
+We created documentation for REST API which you can check it here [https://documenter.getpostman.com/view/15423262/TzJrDfTe](https://documenter.getpostman.com/view/15423262/TzJrDfTe)
+
 == Support ==
 
 You can contact us via support Forum of WordPress or by creating a support ticket from our site [https://codewoogeek.online/](https://codewoogeek.online/) 
@@ -165,6 +195,14 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.0 on 01st May 2021
+New: Google reCAPTCHA v3
+New: REST API
+New: Frontend Subscribe Form Submission via WordPress AJAX/WordPress REST API Route
+Tweak: Check stock upon Instock Email(if stock sold - this will avoid sending mail to the subscribers)
+Tweak: Revamped JS
+Tweak: Removed unused js scripts
+
 Version 1.10.8 on 12th April 2021
 New: Webhook Support
 New: Product Table Pro Compatible
