@@ -24,6 +24,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
             //shortcode support
             add_shortcode('cwginstock_subscribe_form', array($this, 'subscribe_form_shortcode'));
             add_action('wpto_column_bottom', array($this, 'compatible_with_producttable_pro'), 10, 5);
+            add_action('woocommerce_after_shop_loop_item', array($this, 'display_popup_button_in_catalog_page'), 999);
         }
 
         public function display_in_simple_product() {
@@ -113,52 +114,12 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
                 $email = is_user_logged_in() ? $instock_api->get_user_email(get_current_user_id()) : '';
                 $subscriber_name = is_user_logged_in() ? $instock_api->get_name(get_current_user_id()) : '';
                 $subscriber_name = trim($subscriber_name) != '' ? $subscriber_name : '';
-                ?>
-                <section class="cwginstock-subscribe-form <?php echo $variation_class; ?>">
-                    <div class="panel panel-primary cwginstock-panel-primary">
-                        <div class="panel-heading cwginstock-panel-heading">
-                            <h4 style="text-align: center;">
-                                <?php
-                                $form_title = esc_html__('Email when stock available', 'back-in-stock-notifier-for-woocommerce');
-                                echo isset($get_option['form_title']) && $get_option['form_title'] != '' ? $instock_api->sanitize_text_field($get_option['form_title']) : $form_title;
-                                ?>
-                            </h4>
-                        </div>
-                        <div class="panel-body cwginstock-panel-body">
-                            <?php
-                            if (!isset($get_option['enable_troubleshoot']) || $get_option['enable_troubleshoot'] != '1') {
-                                ?>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="col-md-12">
-                                        <?php } ?>
-                                        <div class="form-group center-block">
-                                            <?php if ($name_field_visibility) { ?>
-                                                <input type="text" style="width:100%; text-align:center;" class="cwgstock_name" name="cwgstock_name" placeholder="<?php echo $instock_api->sanitize_text_field($name_placeholder); ?>" value="<?php echo $subscriber_name; ?>" /><br><br>
-                                            <?php } ?>
-                                            <input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php echo $instock_api->sanitize_text_field($placeholder); ?>" value="<?php echo $email; ?>" />
-                                        </div>
-                                        <?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
-                                        <input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo $product_id; ?>"/>
-                                        <input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo $variation_id; ?>"/>
-                                        <input type="hidden" class="cwg-security" name="cwg-security" value="<?php echo $security; ?>"/>
-                                        <div class="form-group center-block" style="text-align:center;">
-                                            <input type="submit" name="cwgstock_submit" class="cwgstock_button" <?php echo apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id); ?> value="<?php echo $instock_api->sanitize_text_field($button_label); ?>"/>
-                                        </div>
 
-                                        <div class="cwgstock_output"></div>
-                                        <?php
-                                        if (!isset($get_option['enable_troubleshoot']) || $get_option['enable_troubleshoot'] != '1') {
-                                            ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php } ?>
-                            <!-- End ROW -->
-                        </div>
-                    </div>
-                </section>
-                <?php
+
+                $args = array('variation_class' => $variation_class, 'get_option' => $get_option, 'instock_api' => $instock_api, 'name_field_visibility' => $name_field_visibility, 'product_id' => $product_id, 'variation_id' => $variation_id, 'security' => $security, 'name_placeholder' => $name_placeholder, 'placeholder' => $placeholder, 'subscriber_name' => $subscriber_name, 'email' => $email, 'button_label' => $button_label);
+                $template = new CWG_Template('default-form.php', $args);
+                $template->get_template();
+
                 return ob_get_clean();
             } else {
                 return '';
@@ -300,6 +261,21 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
         public function bypass_recaptcha_for_variation($bool, $product_id, $variation_id) {
             return false;
+        }
+
+        public function display_popup_button_in_catalog_page() {
+            global $product;
+            $get_option = get_option('cwginstocksettings');
+            $visibility_backorder = isset($get_option['show_on_backorders']) && $get_option['show_on_backorders'] == '1' ? true : false;
+            $display_popup = isset($get_option['show_subscribe_button_catalog']) && $get_option['show_subscribe_button_catalog'] == '1' ? true : false;
+            $id = $product->get_id();
+            $product = wc_get_product($id);
+            $variation = array();
+            $is_not_variation = $product && $product->is_type('variation') || $product->is_type('variable') ? false : true;
+
+            if ($is_not_variation && $display_popup && (!$variation && !$product->is_in_stock() || ((!$variation && (($product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1)) || $product->is_on_backorder(1)) && $visibility_backorder )))) {
+                do_action('cwginstock_custom_form', $product, $variation);
+            }
         }
 
     }

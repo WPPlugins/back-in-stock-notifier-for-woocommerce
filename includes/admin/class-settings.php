@@ -56,6 +56,8 @@ if (!class_exists('CWG_Instock_Settings')) {
             add_settings_field('cwginstock_visibility_member', __('Hide Subscribe Form for Members', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_member'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
             add_settings_field('cwginstock_visibility_backorder', __('Show Subscribe Form on Backorders', 'back-in-stock-notifier-for-woocommerce'), array($this, 'show_form_for_backorders'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+            add_settings_field('cwginstock_visibility_subscribebutton_catalog', __('Show Subscribe Now Button in Catalog Page(shop/category)', 'back-in-stock-notifier-for-woocommerce'), array($this, 'show_subscribe_button_catalog'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+            add_settings_field('cwginstock_hide_readmore_button', __('Hide Read more Button in Catalog Page(shop/category)', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_readmore_button_catalog'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
             add_settings_field('cwginstock_visibility_products', __('Show/Hide Subscribe Form for specific products', 'back-in-stock-notifier-for-woocommerce'), array($this, 'visibility_for_specific_products'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
             add_settings_field('cwginstock_visibility_categories', __('Show/Hide Subscribe Form for specific categories', 'back-in-stock-notifier-for-woocommerce'), array($this, 'visibility_for_specific_categories'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
@@ -180,6 +182,22 @@ if (!class_exists('CWG_Instock_Settings')) {
             ?>
             <input type="checkbox" name="cwginstocksettings[show_on_backorders]" <?php isset($options['show_on_backorders']) ? checked($options['show_on_backorders'], 1) : ''; ?> value="1"/>
             <p><i><?php _e("Display Subscribe Form for Back Order", 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+            <?php
+        }
+
+        public function show_subscribe_button_catalog() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type="checkbox" name="cwginstocksettings[show_subscribe_button_catalog]" <?php isset($options['show_subscribe_button_catalog']) ? checked($options['show_subscribe_button_catalog'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Display Subscribe Now Button in Catalog Page", 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+            <?php
+        }
+
+        public function hide_readmore_button_catalog() {
+            $options = get_option('cwginstocksettings');
+            ?>
+            <input type="checkbox" name="cwginstocksettings[hide_readmore_button]" <?php isset($options['hide_readmore_button']) ? checked($options['hide_readmore_button'], 1) : ''; ?> value="1"/>
+            <p><i><?php _e("Hide Read more button in catalog page(shop/category)", 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
             <?php
         }
 

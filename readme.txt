@@ -195,6 +195,13 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.1 on 25th May 2021
+New: Subscribe Button in Catalog Page(shop/category)
+New: Option to Hide Read More Button in Catalog Page(shop/category)
+New: Template method to load Subscribe Form(now can load template from theme)
+Tweak: Enhanced REST API List Subscribers
+Fix: Uncaught JS Error 
+
 Version 2.0 on 01st May 2021
 New: Google reCAPTCHA v3
 New: REST API

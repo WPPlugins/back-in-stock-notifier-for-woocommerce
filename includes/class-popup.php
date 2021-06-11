@@ -37,6 +37,7 @@ if (!class_exists('CWG_Sweetalert_popup')) {
                     $variation_id = $_POST['variation_id'];
                     $shortcode = "[cwginstock_subscribe_form product_id='" . $product_id . "' variation_id='" . $variation_id . "']";
                     echo do_shortcode($shortcode);
+                    
                 } else {
                     _e("Unable to verify details, please try again after some time", 'back-in-stock-notifier-for-woocommerce');
                 }

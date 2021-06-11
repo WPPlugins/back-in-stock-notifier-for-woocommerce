@@ -45,9 +45,12 @@ var instock_notifier = {
         if (recaptcha_enabled == '1' && is_v3_recaptcha == 'yes') {
             grecaptcha.ready(function () {
                 grecaptcha.execute(recaptcha_site_key, {action: 'subscribe_form'}).then(function (token) {
-                    document.getElementsByClassName("cwg-security")[0].value = token;
-                    document.getElementsByClassName("cwgstock_button")[0].disabled = false;
-                    gtoken = token;
+                    var hasClass = document.getElementsByClassName("cwg-security");
+                    if (hasClass.length > 0) {
+                        document.getElementsByClassName("cwg-security")[0].value = token;
+                        document.getElementsByClassName("cwgstock_button")[0].disabled = false;
+                        gtoken = token;
+                    }
                 });
             });
         }
@@ -113,9 +116,12 @@ var instock_notifier = {
         }
     },
     recaptcha_callback: function (response) {
-        document.getElementsByClassName("cwgstock_button")[0].disabled = false;
-        if (recaptcha_verify_enabled == '1' && recaptcha_secret_present == 'yes') {
-            document.getElementsByClassName("cwg-security")[0].value = response;
+        var hasClass = document.getElementsByClassName("cwg-security");
+        if (hasClass.length > 0) {
+            document.getElementsByClassName("cwgstock_button")[0].disabled = false;
+            if (recaptcha_verify_enabled == '1' && recaptcha_secret_present == 'yes') {
+                document.getElementsByClassName("cwg-security")[0].value = response;
+            }
         }
     },
     onloadcallback: function () {

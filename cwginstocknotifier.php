@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 2.0
+ * Version: 2.1
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: back-in-stock-notifier-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 5.2
+ * WC tested up to: 5.3
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          *
          * @var string Version
          */
-        public $version = '2.0';
+        public $version = '2.1';
 
         /**
          *
@@ -99,6 +99,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
          * Include necessary files to load
          */
         public function include_files() {
+            include('includes/class-template.php');
             include('includes/admin/class-post-type.php');
             include('includes/frontend/class-product.php');
             include('includes/class-ajax.php');
@@ -128,6 +129,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
             $this->define('CWGINSTOCK_DIRNAME', basename(dirname(__FILE__)));
             $this->define('CWGINSTOCK_FILE', __FILE__);
             $this->define('CWGSTOCKPLUGINBASENAME', plugin_basename(__FILE__));
+            $this->define('CWGINSTOCK_PLUGINDIR', plugin_dir_path(__FILE__));
         }
 
         private function define($name, $value) {
@@ -179,6 +181,11 @@ if (!class_exists('CWG_Instock_Notifier')) {
                 wp_enqueue_script('cwginstock_js');
                 wp_enqueue_script('sweetalert2');
                 wp_enqueue_script('cwginstock_popup');
+                $is_read_more_hide = isset($get_option['hide_readmore_button']) && $get_option['hide_readmore_button'] != '' ? true : false;
+                if ($is_read_more_hide) {
+                    $read_more = ".products .outofstock .button {display: none; }";
+                    wp_add_inline_style('cwginstock_frontend_css', $read_more);
+                }
             }
         }
 

@@ -315,7 +315,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
         }
 
         public function list_table_primary_column($default, $screen) {
-            if ('edit-cwginstocknotifier' === $screen) {
+            if ('edit-cwginstocknotifier' === $screen && !wp_is_mobile()) {
                 $default = 'email';
             }
             return $default;

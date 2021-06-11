@@ -147,18 +147,26 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
             }
         }
 
-        public function format_subscriber_data_schema($response) {
+        public function format_subscriber_data_schema($response, $multi = false) {
             $data = array();
             $default = array(
                 'ID' => 'id',
                 'post_modified' => 'last_modified_date',
                 'post_status' => 'status',
             );
-            foreach ($default as $each_field => $new_field) {
-                $data[$new_field] = $response->$each_field;
+            if ($multi) {
+                foreach ($response as $each_response) {
+                    foreach ($default as $each_field => $new_field) {
+                        $data[][$new_field] = $each_response->$each_field;
+                    }
+                    $data[]['meta_data'] = get_post_meta($each_response->ID);
+                }
+            } else {
+                foreach ($default as $each_field => $new_field) {
+                    $data[$new_field] = $response->$each_field;
+                }
+                $data['meta_data'] = get_post_meta($response->ID);
             }
-            $data['meta_data'] = get_post_meta($response->ID);
-
             return rest_ensure_response($data);
         }
 
@@ -254,7 +262,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
             /*
              * SAMPLE JSON REQUEST
               {
-              "product_ids" : array('170','124'),
+              "p_ids" : array('170','124'),
               "variation_ids" : array('111','1244'),
               "include": "true/false",
               "status" : array('cwg_subscribed','cwg_unsubscribed'),
@@ -278,7 +286,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
             );
 
             $subscriptions = get_posts($args);
-            return rest_ensure_response($subscriptions);
+            return rest_ensure_response($this->format_subscriber_data_schema($subscriptions, true));
         }
 
     }
