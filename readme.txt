@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online
 Requires at least: 4.7
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -201,6 +201,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.3 on 24th July 2021
+Fix: Visibility for Pop-Up
+Tweak: Code enhanced as per security standards
+New: Hide Subscriber Count in Admin Menu as an option
+
 Version 2.2 on 11th June 2021
 New: Abstract Mailer
 New: Status Menu
