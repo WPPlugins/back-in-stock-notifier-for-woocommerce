@@ -23,6 +23,7 @@ if (!class_exists('CWG_Instock_Core')) {
 			add_action('cwginstock_notify_process', array($this, 'perform_woocommerce_background_process'), 100, 1);
 			add_filter('cwginstock_trigger_status_product', array($this, 'get_product_bundle_subscribers'), 10, 2);
 			add_filter('cwginstock_trigger_status_variation', array($this, 'get_product_bundle_subscribers'), 10, 2);
+			add_filter('cwg_before_process_instock_email', array($this, 'product_visibility_check'), 10, 3);
 		}
 
 		public function initialize() {
@@ -31,7 +32,7 @@ if (!class_exists('CWG_Instock_Core')) {
 
 		public function action_based_on_stock_status( $id, $stockstatus, $obj = '') {
 
-			if ('instock' == $stockstatus) {
+			if (apply_filters('cwg_before_process_instock_email', true, $id, $stockstatus) && 'instock' == $stockstatus) {
 				do_action('cwginstock_trigger_status', $id, $stockstatus, $obj);
 			}
 		}
@@ -67,7 +68,7 @@ if (!class_exists('CWG_Instock_Core')) {
 
 		public function send_subscription_copy_to_recipients( $to, $subject, $message) {
 			$get_option = get_option('cwginstocksettings');
-			$check_copy_enabled = isset($get_option['enable_copy_subscription']) && '1' == $get_option['enable_copy_subscription']? true : false;
+			$check_copy_enabled = isset($get_option['enable_copy_subscription']) && '1' == $get_option['enable_copy_subscription'] ? true : false;
 			if ($check_copy_enabled) {
 				$get_recipients = isset($get_option['subscription_copy_recipients']) && !empty($get_option['subscription_copy_recipients']) ? $get_option['subscription_copy_recipients'] : false;
 				if ($get_recipients) {
@@ -173,11 +174,11 @@ if (!class_exists('CWG_Instock_Core')) {
 					$pid = get_post_meta($each_id, 'cwginstock_pid', true);
 					$product_obj = wc_get_product($pid);
 					if ($product_obj && $product_obj->is_in_stock()) {
-						if ( 'cwg_subscribed' == $get_post_status) {
+						if ('cwg_subscribed' == $get_post_status) {
 							$get_email = get_post_meta($each_id, 'cwginstock_subscriber_email', true);
 							$option = get_option('cwginstocksettings');
 							$is_enabled = isset($option['enable_instock_mail']) ? $option['enable_instock_mail'] : 0;
-							if ( '1' == $is_enabled ||  1 == $is_enabled ) {
+							if ('1' == $is_enabled || 1 == $is_enabled) {
 								$mailer = new CWG_Instock_Mail($each_id);
 								$send_mail = $mailer->send(); // mail sent
 								if ($send_mail) {
@@ -232,6 +233,13 @@ if (!class_exists('CWG_Instock_Core')) {
 			}
 
 			return $subscribers;
+		}
+
+		public function product_visibility_check( $bool, $id, $stockstatus) {
+			$product = wc_get_product($id);
+			$options = get_option('cwginstocksettings');
+			$bool = $product && 'publish' != $product->get_status() && isset($options['enable_instock_mail_for_product_status']) && 1 == $options['enable_instock_mail_for_product_status'] ? false : $bool;
+			return $bool;
 		}
 
 	}

@@ -87,6 +87,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwg_instock_success_subscription_copy_recipients', __('Enter Email Ids separated by commas that you want to receive subscription copy mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'subscription_copy_recipients'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 
 			add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+			add_settings_field('cwg_instock_mail_product_visibility_status', __('Consider Only Published Product Status', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail_for_product_status'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 
@@ -347,7 +348,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			?>
 			<input type="checkbox" name="cwginstocksettings[enable_copy_subscription]" <?php isset($options['enable_copy_subscription']) ? checked($options['enable_copy_subscription'], 1) : ''; ?> value ='1'/>
 			<?php
-			echo esc_html( __('For Example: If admin/shop owner want to receive email copy of subcribers then enable this option followed by enter their email ids', 'back-in-stock-notifier-for-woocommerce'));
+			echo esc_html(__('For Example: If admin/shop owner want to receive email copy of subcribers then enable this option followed by enter their email ids', 'back-in-stock-notifier-for-woocommerce'));
 		}
 
 		public function success_subscription_mail_subject() {
@@ -375,6 +376,15 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<input type='checkbox' name='cwginstocksettings[enable_instock_mail]' <?php isset($options['enable_instock_mail']) ? checked($options['enable_instock_mail'], 1) : ''; ?> value="1"/>
+			<?php
+		}
+
+		public function enable_instock_mail_for_product_status() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input type='checkbox' name='cwginstocksettings[enable_instock_mail_for_product_status]' <?php isset($options['enable_instock_mail_for_product_status']) ? checked($options['enable_instock_mail_for_product_status'], 1) : ''; ?> value="1"/>
+			<p><i><?php esc_html_e('By enble this option, instock email will be send to the published product. Status with private/draft product status will not be considered.', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+
 			<?php
 		}
 

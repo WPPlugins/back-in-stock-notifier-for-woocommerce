@@ -18,7 +18,7 @@
 						<?php } ?>
 						<div class="form-group center-block">
 							<?php if ($name_field_visibility) { ?>
-								<input type="text" style="width:100%; text-align:center;" class="cwgstock_name" name="cwgstock_name" placeholder="<?php esc_html_e( $instock_api->sanitize_text_field($name_placeholder)); ?>" value="<?php esc_html_e( $subscriber_name); ?>" /><br><br>
+								<input type="text" style="width:100%; text-align:center;" class="cwgstock_name" name="cwgstock_name" placeholder="<?php esc_html_e( $instock_api->sanitize_text_field($name_placeholder)); ?>" value="<?php esc_html_e( $subscriber_name); ?>" />
 							<?php } ?>
 							<input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php esc_html_e( $instock_api->sanitize_text_field($placeholder)); ?>" value="<?php esc_html_e( $email); ?>" />
 						</div>

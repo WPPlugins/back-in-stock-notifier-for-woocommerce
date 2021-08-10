@@ -201,6 +201,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.3.1 on 02nd August 2021
+Fix: Filter by Product
+New: Option to consider only published product before send automatic email, status other than this will not be considered
+Tweak: Break tag removed and added margin for input field in subscribe form
+
 Version 2.3 on 24th July 2021
 Fix: Visibility for Pop-Up
 Tweak: Code enhanced as per security standards

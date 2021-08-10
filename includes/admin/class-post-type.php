@@ -330,7 +330,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 		}
 
 		public function send_manual_mail() {
-		   
+
 			if (isset($_REQUEST['nonce']) && isset($_REQUEST['post_id']) && isset($_SERVER['HTTP_REFERER'])) {
 				$post_id = intval($_REQUEST['post_id']);
 				$nonce = sanitize_text_field($_REQUEST['nonce']);
@@ -441,16 +441,17 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			//$type = 'cwginstocknotifier';
 			if (isset($_GET['post_type'])) {
 				$type = sanitize_text_field($_GET['post_type']);
+
 				if ('cwginstocknotifier' == $type) {
 					?>
 					<select style="width:320px;" data-placeholder="<?php esc_html_e('Filter by products', 'back-in-stock-notifier-for-woocommerce'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwg_filter_by_products[]" multiple="multiple" class="wc-product-search">
 						<?php
-						$current_v = isset($_GET['cwg_filter_by_products']) ?  sanitize_text_field($_GET['cwg_filter_by_products']) : array();
+						$current_v = isset($_GET['cwg_filter_by_products']) ? wc_clean($_GET['cwg_filter_by_products']) : array();
 						if (is_array($current_v) && !empty($current_v)) {
 							foreach ($current_v as $each_id) {
 								$product = wc_get_product($each_id);
 								if ($product) {
-									echo wp_kses_post('<option value="%s"%s>%s</option>', $each_id, ' selected="selected"', wp_kses_post($product->get_formatted_name()));
+									printf('<option value="%s"%s>%s</option>', intval($each_id), ' selected="selected"', wp_kses_post($product->get_formatted_name()));
 								}
 							}
 						}
@@ -478,17 +479,16 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 						'relation' => 'OR',
 						array(
 							'key' => 'cwginstock_pid',
-							'value' => sanitize_text_field($_GET['cwg_filter_by_products']),
+							'value' => wc_clean($_GET['cwg_filter_by_products']),
 							'compare' => 'IN',
 						),
 						array(
 							'key' => 'cwginstock_product_id',
-							'value' => sanitize_text_field($_GET['cwg_filter_by_products']),
+							'value' => wc_clean($_GET['cwg_filter_by_products']),
 							'compare' => 'IN',
 					));
 					$query->query_vars['meta_query'] = $meta_query;
 				}
-
 				if ('cwginstocknotifier' == $type && is_admin() && 'edit.php' == $pagenow && 'product' == $orderby) {
 					// for orderby just order based on product id
 					$query->set('meta_key', 'cwginstock_pid');
@@ -510,7 +510,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
 				add_persistent_notice(array(
 					'type' => 'success',
-									/* translators: %s:  */
+					/* translators: %s:  */
 					'message' => sprintf(__('%s - Data(s) Manually marked status to Mail Sent', 'back-in-stock-notifier-for-woocommerce'), $count),
 				));
 			}
@@ -529,8 +529,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
 				add_persistent_notice(array(
 					'type' => 'success',
-									/* translators: %s:  */
-					'message' =>sprintf(__('%s - Data(s) Manually marked status to Subscribed', 'back-in-stock-notifier-for-woocommerce'), $count),
+					/* translators: %s:  */
+					'message' => sprintf(__('%s - Data(s) Manually marked status to Subscribed', 'back-in-stock-notifier-for-woocommerce'), $count),
 				));
 			}
 		}
@@ -548,7 +548,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
 				add_persistent_notice(array(
 					'type' => 'success',
-									/* translators: %s: count */
+					/* translators: %s: count */
 					'message' => sprintf(__('%s - Data(s) Manually marked status to Unsubscribed', 'back-in-stock-notifier-for-woocommerce'), $count),
 				));
 			}
