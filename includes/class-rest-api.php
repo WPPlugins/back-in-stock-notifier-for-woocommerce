@@ -138,7 +138,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 				$data = get_post($request['id']);
 				if (!$data) {
 					return new WP_Error('woocommerce_rest_cannot_view', __('No Data found for your requested subscriber id', 'back-in-stock-notifier-for-woocommerce'), array('status' => '404'));
-				} elseif ( 'cwginstocknotifier' !=  $data->post_type) {
+				} elseif ('cwginstocknotifier' != $data->post_type) {
 					return new WP_Error('woocommerce_rest_cannot_view', __('Requested ID is not a Subscriber ID', 'back-in-stock-notifier-for-woocommerce'), array('status' => '404'));
 				}
 				return rest_ensure_response($this->format_subscriber_data_schema($data));
@@ -200,7 +200,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 				'status' => __('Valid Status required to perform your request', 'back-in-stock-notifier-for-woocommerce'),
 			);
 			foreach ($check_args as $key => $value) {
-				if (!isset($request[$key]) || ( isset($request[$key]) &&  '' == $request[$key] )) {
+				if (!isset($request[$key]) || ( isset($request[$key]) && '' == $request[$key] )) {
 					return new WP_Error('woocommerce_rest_cannot_view', $value, array('status' => '403'));
 				}
 			}

@@ -24,6 +24,7 @@ if (!class_exists('CWG_Instock_Core')) {
 			add_filter('cwginstock_trigger_status_product', array($this, 'get_product_bundle_subscribers'), 10, 2);
 			add_filter('cwginstock_trigger_status_variation', array($this, 'get_product_bundle_subscribers'), 10, 2);
 			add_filter('cwg_before_process_instock_email', array($this, 'product_visibility_check'), 10, 3);
+			add_filter('cwg_before_process_instock_email', array($this, 'minimum_stock_quantity_check'), 999, 3);
 		}
 
 		public function initialize() {
@@ -239,6 +240,14 @@ if (!class_exists('CWG_Instock_Core')) {
 			$product = wc_get_product($id);
 			$options = get_option('cwginstocksettings');
 			$bool = $product && 'publish' != $product->get_status() && isset($options['enable_instock_mail_for_product_status']) && 1 == $options['enable_instock_mail_for_product_status'] ? false : $bool;
+			return $bool;
+		}
+
+		public function minimum_stock_quantity_check( $bool, $id, $stockstatus) {
+			$product = wc_get_product($id);
+			$options = get_option('cwginstocksettings');
+			$min_stock_value = isset($options['set_stock_quantity_for_instock_mail']) && ( '' != $options['set_stock_quantity_for_instock_mail'] || 0 < $options['set_stock_quantity_for_instock_mail'] ) ? true : false;
+			$bool = $min_stock_value && $product && $product->managing_stock() && isset($options['set_stock_quantity_for_instock_mail']) && $product->get_stock_quantity() < $options['set_stock_quantity_for_instock_mail'] ? false : $bool;
 			return $bool;
 		}
 

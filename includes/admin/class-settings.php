@@ -90,6 +90,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwg_instock_mail_product_visibility_status', __('Consider Only Published Product Status', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail_for_product_status'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+			add_settings_field('cwg_instock_mail_set_minimum_stock_quantity', __('Minimum stock quantity threshold value', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_message_set_stock_quantity'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 
 			add_settings_section('cwginstock_section_bgprocess', __('Background Process Engine - Advanced Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'background_process_heading'), 'cwginstocknotifier_settings');
 			add_settings_field('cwginstock_bgp_selection', __('Background Process Engine', 'back-in-stock-notifier-for-woocommerce'), array($this, 'bgp_engine'), 'cwginstocknotifier_settings', 'cwginstock_section_bgprocess');
@@ -399,6 +400,15 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<textarea rows="15" cols="50" name="cwginstocksettings[instock_mail_message]"><?php echo wp_kses_post($this->api->sanitize_textarea_field($options['instock_mail_message'])); ?></textarea>
+			<?php
+		}
+				
+		public function instock_mail_message_set_stock_quantity() {
+			$options = get_option('cwginstocksettings');
+			$get_option_value_user = isset($options['set_stock_quantity_for_instock_mail']) && $options['set_stock_quantity_for_instock_mail'] > 0 ? $options['set_stock_quantity_for_instock_mail'] : 0;
+			?>
+			<input type='number' style='width: 400px;' name='cwginstocksettings[set_stock_quantity_for_instock_mail]' value="<?php echo wp_kses_post($get_option_value_user); ?>" step="any"/>
+			<i><p>Using this option Instock Email trigger can be controllable, when you manage product stock by quantity. For Ex: If you set 5 in this option, you have to update product stock more than or equal to 5 in product stock quantity in order to trigger instock email</p></i>
 			<?php
 		}
 

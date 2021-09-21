@@ -10,8 +10,8 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 		public function __construct() {
 			$options = get_option('cwginstocksettings');
 			$this->options = get_option('cwginstocksettings');
-			$check_is_enable = isset($options['enable_recaptcha']) &&  '1'  == $options['enable_recaptcha'] ? '1' : '2';
-			if ( '1' == $check_is_enable) {
+			$check_is_enable = isset($options['enable_recaptcha']) && '1' == $options['enable_recaptcha'] ? '1' : '2';
+			if ('1' == $check_is_enable) {
 				add_action('cwg_instock_after_email_field', array($this, 'add_recaptcha_to_subscribe_form'), 10, 2);
 				add_filter('cwgstock_submit_attr', array($this, 'disable_attr_on_recaptcha'), 10, 3);
 				add_action('wp_enqueue_scripts', array($this, 'enqueue_script'), 999);
@@ -46,7 +46,7 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 		}
 
 		public function enqueue_script() {
-			if ( '1'  == self::is_recaptcha_enabled()) {
+			if ('1' == self::is_recaptcha_enabled()) {
 				if (!self::is_recaptcha_v3()) {
 					wp_enqueue_script('recaptcha', 'https://www.google.com/recaptcha/api.js', array(), CWGINSTOCK_VERSION);
 				} else {
@@ -88,8 +88,8 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<select class="cwg_instock_recaptcha_version" name="cwginstocksettings[select_recaptcha_version]" style="width:65px;">
-				<option value="v2" <?php echo isset($options['select_recaptcha_version']) &&  'v2' ==$options['select_recaptcha_version']  ? 'selected=selected' : ''; ?>><?php esc_html_e('v2', 'back-in-stock-notifier-for-woocommerce'); ?></option>
-				<option value="v3" <?php echo isset($options['select_recaptcha_version']) && 'v3' == $options['select_recaptcha_version']  ? 'selected=selected' : ''; ?>><?php esc_html_e('v3', 'back-in-stock-notifier-for-woocommerce'); ?></option>
+				<option value="v2" <?php echo isset($options['select_recaptcha_version']) && 'v2' == $options['select_recaptcha_version'] ? 'selected=selected' : ''; ?>><?php esc_html_e('v2', 'back-in-stock-notifier-for-woocommerce'); ?></option>
+				<option value="v3" <?php echo isset($options['select_recaptcha_version']) && 'v3' == $options['select_recaptcha_version'] ? 'selected=selected' : ''; ?>><?php esc_html_e('v3', 'back-in-stock-notifier-for-woocommerce'); ?></option>
 			</select>
 			<?php
 		}
@@ -135,7 +135,7 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 
 		public static function is_recaptcha_enabled() {
 			$options = get_option('cwginstocksettings');
-			$is_enabled = isset($options['enable_recaptcha']) && '1'== $options['enable_recaptcha']  ? '1' : '2';
+			$is_enabled = isset($options['enable_recaptcha']) && '1' == $options['enable_recaptcha'] ? '1' : '2';
 			return $is_enabled;
 		}
 
@@ -158,7 +158,7 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			$options = get_option('cwginstocksettings');
 			$secret_key = isset($options['recaptcha_secret_key']) && '' != $options['recaptcha_secret_key'] ? $options['recaptcha_secret_key'] : '';
 			if (self::is_recaptcha_v3()) {
-				$secret_key = isset($options['recaptcha_v3_secret_key']) && '' !=  $options['recaptcha_v3_secret_key'] ? $options['recaptcha_v3_secret_key'] : '';
+				$secret_key = isset($options['recaptcha_v3_secret_key']) && '' != $options['recaptcha_v3_secret_key'] ? $options['recaptcha_v3_secret_key'] : '';
 			}
 			return $secret_key;
 		}
@@ -167,8 +167,8 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			$options = get_option('cwginstocksettings');
 			$already_loaded['enable_recaptcha'] = self::is_recaptcha_enabled();
 			$already_loaded['recaptcha_site_key'] = $this->get_site_key();
-			$already_loaded['enable_recaptcha_verify'] = !( self::is_recaptcha_v3() ) && isset($options['enable_recaptcha_verify']) && '1'  == $options['enable_recaptcha_verify'] ? '1' : '2';
-			$already_loaded['recaptcha_secret_present'] =  self::get_secret_key() != '' ? 'yes' : 'no';
+			$already_loaded['enable_recaptcha_verify'] = !( self::is_recaptcha_v3() ) && isset($options['enable_recaptcha_verify']) && '1' == $options['enable_recaptcha_verify'] ? '1' : '2';
+			$already_loaded['recaptcha_secret_present'] = self::get_secret_key() != '' ? 'yes' : 'no';
 			$already_loaded['is_v3_recaptcha'] = self::is_recaptcha_v3() ? 'yes' : 'no';
 			return $already_loaded;
 		}

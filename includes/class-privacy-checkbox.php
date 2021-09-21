@@ -57,7 +57,7 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
 		public function show_iagree_frontend( $product_id, $variation_id) {
 			$get_options = get_option('cwginstock_iagree_settings');
 			$is_enable = isset($get_options['enable_iagree']) ? $get_options['enable_iagree'] : false;
-			$get_text = isset($get_options['iagree_text']) &&  '' != $get_options['iagree_text'] ? $get_options['iagree_text'] : false;
+			$get_text = isset($get_options['iagree_text']) && '' != $get_options['iagree_text'] ? $get_options['iagree_text'] : false;
 			if ($is_enable && $get_text) {
 				?>
 				<div class="cwg_iagree_checkbox"> <label for="cwg_iagree_checkbox_input"> <input type="checkbox" id="cwg_iagree_checkbox_input" class="cwg_iagree_checkbox_input" value="1" name="cwg_iagree_checkbox_input">  <?php echo do_shortcode($get_text); ?></label> </div>

@@ -32,6 +32,6 @@
     background:skyblue;
     color:white;
 }
-.cwginstock-panel-body input[type=text], input[type=email] {
+.cwginstock-panel-body input[type=text], .cwginstock-panel-body input[type=email] {
     margin-bottom: 15px;
 }

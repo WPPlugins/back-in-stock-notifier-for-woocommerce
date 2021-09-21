@@ -201,6 +201,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.3.2 on 10th August 2021
+New: Minimum Stock Quantity Threshold Option before trigger Instock Email
+New: Fully Compatible with [WPC Variations Radio Buttons for WooCommerce](https://wordpress.org/plugins/wpc-variations-radio-buttons/)
+Fix: Email Field Margin
+
 Version 2.3.1 on 02nd August 2021
 Fix: Filter by Product
 New: Option to consider only published product before send automatic email, status other than this will not be considered

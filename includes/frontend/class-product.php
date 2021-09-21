@@ -26,6 +26,8 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			add_shortcode('cwginstock_subscribe_form', array($this, 'subscribe_form_shortcode'));
 			add_action('wpto_column_bottom', array($this, 'compatible_with_producttable_pro'), 10, 5);
 			add_action('woocommerce_after_shop_loop_item', array($this, 'display_popup_button_in_catalog_page'), 999);
+			//WPC Variation Radio Button Plugin Compatible for variation
+			add_filter('woovr_variation_availability', array($this, 'display_subscribe_form_in_wpcradiobutton'), 10, 2);
 		}
 
 		public function display_in_simple_product() {
@@ -308,6 +310,13 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 					}
 				}
 			}
+		}
+
+		public function display_subscribe_form_in_wpcradiobutton( $stock_html, $variation) {
+			global $product;
+			$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, $variation);
+			$stock_html = $stock_html . $this->display_subscribe_box($product, $variation, $display_filter);
+			return $stock_html;
 		}
 
 	}

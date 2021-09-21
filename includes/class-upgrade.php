@@ -19,7 +19,7 @@ if (!class_exists('CWG_Instock_Upgrade')) {
 
 		public function trigger_upgrade_instock( $upgrader_object, $options) {
 			$our_plugin = CWGSTOCKPLUGINBASENAME;
-			if ( 'update' == $options['action']&&  'plugin' ==$options['type']  && isset($options['plugins'])) {
+			if ('update' == $options['action'] && 'plugin' == $options['type'] && isset($options['plugins'])) {
 				foreach ($options['plugins'] as $plugin) {
 					if ($plugin == $our_plugin) {
 						//trigger update functionality here
@@ -56,7 +56,7 @@ if (!class_exists('CWG_Instock_Upgrade')) {
 		public function delete_duplicate_metas() {
 			global $wpdb;
 			$get_option = get_option('cwg_data_upgraded', 0);
-			if ( 0 == $get_option|| '0' ==$get_option) {
+			if (0 == $get_option || '0' == $get_option) {
 				//do upgrade process here
 				$key = 'cwg_total_subscribers';
 				$results = $wpdb->get_results($wpdb->prepare("SELECT count(pm.post_id) as cpid FROM {$wpdb->postmeta} pm WHERE pm.meta_key = %s", $key));

@@ -38,7 +38,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
 					}
 				}
 				$check_is_recaptcha_enabled = isset($get_option['enable_recaptcha']) && '1' == $get_option['enable_recaptcha'] ? '1' : '2';
-				$check_recaptcha_server_verify = isset($get_option['enable_recaptcha_verify']) &&  '1' == $get_option['enable_recaptcha_verify'] ? '1' : '2';
+				$check_recaptcha_server_verify = isset($get_option['enable_recaptcha_verify']) && '1' == $get_option['enable_recaptcha_verify'] ? '1' : '2';
 				$check_secret_key = CWG_Instock_Google_Recaptcha::get_secret_key() != '' ? CWG_Instock_Google_Recaptcha::get_secret_key() : '2';
 				//if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
 				if ('2' == $check_is_recaptcha_enabled || ( '1' == $check_is_recaptcha_enabled && ( !CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ) && '2' == $check_recaptcha_server_verify )) {
@@ -49,7 +49,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
 							return array('msg' => $array_error, 'status' => 403);
 						}
 					}
-				} elseif ('1' == $check_is_recaptcha_enabled && ( ( !CWG_Instock_Google_Recaptcha::is_recaptcha_v3() && '1' == $check_recaptcha_server_verify ) || CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ) &&  '2' != $check_secret_key) {
+				} elseif ('1' == $check_is_recaptcha_enabled && ( ( !CWG_Instock_Google_Recaptcha::is_recaptcha_v3() && '1' == $check_recaptcha_server_verify ) || CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ) && '2' != $check_secret_key) {
 					$verify_gresponse = $this->verify_recaptcha_client_response($post_data, $get_option);
 					if (is_wp_error($verify_gresponse)) {
 						if (!$rest_api) {
