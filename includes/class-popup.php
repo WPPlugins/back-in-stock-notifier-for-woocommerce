@@ -9,8 +9,6 @@ if (!class_exists(' CWG_Sweetalert_Popup')) {
 		public function __construct() {
 			add_filter('cwginstock_display_subscribe_form', array($this, 'hide_subscribe_form_variation'), 10, 3);
 			add_action('cwginstock_custom_form', array($this, 'display_custom_button'), 10, 2);
-			add_action('wp_ajax_cwg_trigger_popup_ajax', array($this, 'cwg_ajax_verification'));
-			add_action('wp_ajax_nopriv_cwg_trigger_popup_ajax', array($this, 'cwg_ajax_verification'));
 		}
 
 		public function hide_subscribe_form_variation( $bool, $product, $variation) {
@@ -31,18 +29,7 @@ if (!class_exists(' CWG_Sweetalert_Popup')) {
 			<?php
 		}
 
-		public function cwg_ajax_verification() {
-			if (isset($_POST['security']) && wp_verify_nonce(sanitize_text_field($_POST['security']), 'cwg_trigger_popup_ajax')) {
-				$product_id = isset($_POST['product_id']) ? sanitize_text_field($_POST['product_id']) : '';
-				$variation_id = isset($_POST['variation_id']) ? sanitize_text_field($_POST['variation_id']) : '';
-				$shortcode = "[cwginstock_subscribe_form product_id='" . $product_id . "' variation_id='" . $variation_id . "']";
-				echo do_shortcode($shortcode);
-			} else {
-				esc_html_e('Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce');
-			}
-
-			die();
-		}
+		
 
 	}
 

@@ -133,6 +133,18 @@ Try change that option to WordPress REST API Route and check it out(purge your c
 
 3. If v3 not helps try v2 of Google reCAPTCHA 
 
+== How to override/create custom template for front-end subscribe form? ==
+
+1. Create a folder inside  your current theme in the name of back-in-stock-notifier-for-woocommerce . For example:wordpress->wp-content->themes->storefront/(your theme)->back-in-stock-notifier-for-woocommerce
+
+2. Go to our plugin folder then inside find the templates folder. (wordpress -> wp-content -> plugins -> back-in-stock-notifier-for-woocommerce -> templates -> default-form.php)
+
+3. Open the templates folder and copy the file with the name of default-form.php file inside that folder.
+
+4. Now paste the copied file inside your theme under the folder name of back-in-stock-notifier-for-woocommerce(step 1).
+
+5. That's all now you've successfully loaded the template from theme - here you can edit whatever you want.
+
 
 == REST API Support ==
 From Version 2.0 - We added support for REST API using that you can create/update/get/delete subscribers. For that you need Consumer Key and Consumer Secret
@@ -201,6 +213,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.3.3 on 21st September 2021
+New: Google reCAPTCHA v3 support for popup
+New: Name search in list table
+Tweak: Pop-up js revamped
+
 Version 2.3.2 on 10th August 2021
 New: Minimum Stock Quantity Threshold Option before trigger Instock Email
 New: Fully Compatible with [WPC Variations Radio Buttons for WooCommerce](https://wordpress.org/plugins/wpc-variations-radio-buttons/)

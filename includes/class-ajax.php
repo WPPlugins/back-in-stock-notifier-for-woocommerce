@@ -15,6 +15,8 @@ if (!class_exists('CWG_Instock_Ajax')) {
 			add_action('cwginstock_ajax_data', array($this, 'perform_action_on_ajax_data'), 10, 2);
 			add_action('cwginstock_after_insert_subscriber', array($this, 'perform_action_after_insertion'), 10, 2);
 			add_action('wp_ajax_woocommerce_json_search_tags', array($this, 'json_search_tags'));
+			add_action('wp_ajax_cwg_trigger_popup_ajax', array($this, 'cwg_ajax_verification'));
+			add_action('wp_ajax_nopriv_cwg_trigger_popup_ajax', array($this, 'cwg_ajax_verification'));
 		}
 
 		public function perform_ajax_subscription() {
@@ -211,6 +213,40 @@ if (!class_exists('CWG_Instock_Ajax')) {
 			if (isset($request['msg']) && isset($request['status'])) {
 				return new WP_REST_Response($request['msg'], $request['status']);
 			}
+		}
+
+		public function cwg_ajax_verification() {
+			if (!isset($_POST['security']) || ( isset($_POST['security']) && !wp_verify_nonce(sanitize_text_field($_POST['security']), 'cwg_trigger_popup_ajax') )) {
+				if ('1' == CWG_Instock_Google_Recaptcha::is_recaptcha_enabled() && CWG_Instock_Google_Recaptcha::is_recaptcha_v3()) {
+					$verify_gresponse = $this->verify_recaptcha_client_response($_REQUEST, false);
+					if (is_wp_error($verify_gresponse)) {
+						esc_html_e('Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce');
+					} else {
+						$gresponse_body = json_decode(wp_remote_retrieve_body($verify_gresponse));
+						$gresponse_status = $gresponse_body->success;
+						if (!$gresponse_status) {
+							esc_html_e('Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce');
+						} else {
+							echo do_shortcode($this->subscribe_form_shortcode($_POST));
+						}
+					}
+				} else {
+					esc_html_e('Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce');
+				}
+			} else {
+
+				echo do_shortcode( $this->subscribe_form_shortcode($_POST));
+			}
+			die();
+		}
+
+		private function subscribe_form_shortcode( $post) {
+			
+			$product_id = isset($post['product_id']) ? sanitize_text_field($post['product_id']) : '';
+			$variation_id = isset($post['variation_id']) ? sanitize_text_field($post['variation_id']) : '';
+			$shortcode = "[cwginstock_subscribe_form product_id='" . $product_id . "' variation_id='" . $variation_id . "']";
+			return $shortcode;
+			
 		}
 
 	}

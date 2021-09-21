@@ -61,6 +61,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			add_action('manage_product_posts_custom_column', array($this, 'show_subscribers_count'), 999, 2);
 			add_filter('manage_edit-product_sortable_columns', array($this, 'subscribers_sortable_columns'), 999);
 			add_action('pre_get_posts', array($this, 'sort_total_subscribers'), 999);
+			add_filter('pre_get_posts', array($this, 'custom_search_query'));
 		}
 
 		/**
@@ -655,6 +656,25 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				$query->set('meta_key', 'cwg_total_subscribers');
 				$query->set('orderby', 'meta_value_num');
 			}
+		}
+
+		public function custom_search_query( $query) {
+			$custom_fields = array(
+				'cwginstock_subscriber_name',
+			);
+			$searchterm = $query->query_vars['s'];
+			$query->query_vars['s'] = '';
+			if ('' != $searchterm) {
+				$meta_query = array('relation' => 'OR');
+				foreach ($custom_fields as $cf) {
+					array_push($meta_query, array(
+						'key' => $cf,
+						'value' => $searchterm,
+						'compare' => 'LIKE'
+					));
+				}
+				$query->set('meta_query', $meta_query);
+			};
 		}
 
 	}
