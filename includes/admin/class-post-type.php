@@ -659,6 +659,13 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 		}
 
 		public function custom_search_query( $query) {
+			$post_type = 'cwginstocknotifier';
+			if (!is_admin()) {
+				return;
+			}
+			if ( $query->query['post_type'] != $post_type ) {
+				return;
+			}
 			$custom_fields = array(
 				'cwginstock_subscriber_name',
 			);

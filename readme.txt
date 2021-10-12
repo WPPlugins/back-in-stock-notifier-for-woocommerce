@@ -213,6 +213,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.3.3.1 on 21st September 2021
+Fix: Search Functionality conflicts with WooCommerce
+
 Version 2.3.3 on 21st September 2021
 New: Google reCAPTCHA v3 support for popup
 New: Name search in list table

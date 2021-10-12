@@ -95,7 +95,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 						update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
 						do_action('cwginstock_after_insert_subscriber', $id, $body_decode_json);
 						update_post_meta($id, 'cwginstock_created_via', 'rest_api');
-//logger
+						//logger
 						$logger = new CWG_Instock_Logger('success', "Subscriber #$email_id successfully created with status #$status via REST API - #$id");
 						$logger->record_log();
 						return $this->format_response(get_post($id));
@@ -191,7 +191,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 			$body = $request->get_body();
 			$body_decode_json = json_decode($body, true);
 
-//validation
+			//validation
 			$check_args = array(
 				'ID' => __('Subscriber ID missing in your request', 'back-in-stock-notifier-for-woocommerce'),
 				'subscriber_name' => __('Name field required to perform your request', 'back-in-stock-notifier-for-woocommerce'),
@@ -249,7 +249,7 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 						$data = wp_delete_post($request['id'], true);
 						return rest_ensure_response(array('msg' => '#' . $request['id'] . ' Deleted successfully'));
 					} else {
-//
+						//
 						return new WP_Error('woocommerce_rest_cannot_view', __('You cannot delete data other than Subscribers', 'back-in-stock-notifier-for-woocommerce'), array('status' => '404'));
 					}
 				}
