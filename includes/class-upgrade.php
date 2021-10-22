@@ -39,6 +39,8 @@ if (!class_exists('CWG_Instock_Upgrade')) {
 					as_schedule_single_action(time(), 'cwg_sync_instock_data', array('pid' => $each_array));
 				}
 			}
+
+			as_schedule_recurring_action(time(), 300, 'cwg_schedule_third_party_support');
 		}
 
 		public function perform_upgrade( $ids) {

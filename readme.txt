@@ -146,6 +146,18 @@ Try change that option to WordPress REST API Route and check it out(purge your c
 5. That's all now you've successfully loaded the template from theme - here you can edit whatever you want.
 
 
+== Automatic Instock Email support for Third-party Stock Management from v2.4 ==
+
+Not all site owners manage stock inside the website, some of them manage their stock through third-party inventory management, the problem with our plugin is Automatic Instock Email not triggered/detected, because some third-party software directly updates stock into the database. 
+
+From v2.4 we methodologically implemented to keep supporting Third-party stock management to send our Automatic Instock Email. Do the following things - If you manage stock from third party inventory
+
+Go to Admin Dashboard -> Instock Notifier -> Settings -> Troubleshoot Section -> Enable this option if you have updated the stock from a third-party inventory plugin ->Enable that checkbox option and save changes.
+
+Now we check the product every five minutes to trigger our Automatic Instock Email when the stock status becomes "In Stock"
+
+
+
 == REST API Support ==
 From Version 2.0 - We added support for REST API using that you can create/update/get/delete subscribers. For that you need Consumer Key and Consumer Secret
 
@@ -213,6 +225,10 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.4 on 12th October 2021
+New: Automatic Instock Email Support for Third-party Stock Management(Admin Dashboard -> Instock Notifier -> Settings -> Troubleshoot Section -> Enable this option if you have updated the stock from a third-party inventory plugin)
+Fix: Background Process Engine Option Selection
+
 Version 2.3.3.1 on 21st September 2021
 Fix: Search Functionality conflicts with WooCommerce
 

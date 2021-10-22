@@ -80,12 +80,12 @@ if (!class_exists('CWG_Instock_API')) {
 			}
 		}
 
-		public function is_already_subscribed() {
+		public function is_already_subscribed( $status = array('cwg_subscribed')) {
 			$args = array(
 				'post_type' => 'cwginstocknotifier',
 				'fields' => 'ids',
 				'posts_per_page' => -1,
-				'post_status' => 'cwg_subscribed',
+				'post_status' => $status,
 			);
 			$meta_query = array(
 				'relation' => 'AND',

@@ -17,6 +17,7 @@ if (!class_exists('CWG_Instock_Troubleshoot')) {
 			add_settings_field('cwg_instock_enable_troubleshoot', __('Enable if Subscribe Form Layout Problem/Input Field Overlap', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_troubleshoot'), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot');
 			add_settings_field('cwg_instock_enable_button_troubleshoot', __('Additional Class Name for Subscribe Button(seperated by commas)', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_button_for_class'), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot');
 			add_settings_field('cwg_instock_hide_subscribecount', __('Hide Subscriber Count(Admin Side)', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_subscribercount'), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot');
+			add_settings_field('cwg_instock_stock_updade_from_thirdparty', __('Enable this option if you have updated the stock from a third-party inventory plugin', 'back-in-stock-notifier-for-woocommerce'), array($this, 'update_stock_third_party'), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot');
 		}
 
 		public function troubleshoot_settings_heading() {
@@ -54,6 +55,13 @@ if (!class_exists('CWG_Instock_Troubleshoot')) {
 			?>
 			<input type='checkbox' name='cwginstocksettings[hide_subscribercount]' <?php isset($options['hide_subscribercount']) ? checked($options['hide_subscribercount'], 1) : ''; ?> value="1"/>
 			<p><i><?php esc_html_e('Select this option to hide subscriber count appeared in the admin menu', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+			<?php
+		}
+
+		public function update_stock_third_party() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input type='checkbox' name='cwginstocksettings[update_stock_third_party]' <?php isset($options['update_stock_third_party']) ? checked($options['update_stock_third_party'], 1) : ''; ?> value="1"/>
 			<?php
 		}
 
