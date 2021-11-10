@@ -313,11 +313,16 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				$newactions['trash'] = $actions['trash'];
 				$actions = $newactions;
 			} elseif ('product' == $post->post_type) {
-				$edit_list = admin_url('edit.php?post_type=cwginstocknotifier&cwg_filter_by_products[0]=' . $post_id . '&filter_action=Filter');
-				$query_arg = esc_url_raw($edit_list);
-				$api = new CWG_Instock_API();
-				$subscribers_count = $api->get_subscribers_count($post_id, 'any');
-				$actions['cwg_subscribers_count'] = "<a href='$query_arg'>" . __('View Subscribers', 'back-in-stock-notifier-for-woocommerce') . '( ' . $subscribers_count . ' ) </a>';
+				$options = get_option('cwginstocksettings');
+				$view_subscriber_visibility = isset($options['remove_view_subscriber_count']) && '1' == $options['remove_view_subscriber_count'] ? false: true;
+				if ($view_subscriber_visibility) {
+					$edit_list = admin_url('edit.php?post_type=cwginstocknotifier&cwg_filter_by_products[0]=' . $post_id . '&filter_action=Filter');
+					$query_arg = esc_url_raw($edit_list);
+					$api = new CWG_Instock_API();
+					$subscribers_count = $api->get_subscribers_count($post_id, 'any');
+					$actions['cwg_subscribers_count'] = "<a href='$query_arg'>" . __('View Subscribers', 'back-in-stock-notifier-for-woocommerce') . '( ' . $subscribers_count . ' ) </a>';
+				}
+				
 			}
 
 			return $actions;

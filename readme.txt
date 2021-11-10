@@ -225,9 +225,15 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.4.1 on 22nd October 2021
+New: Hide Google v3 reCAPTCHA Badge as an option
+Tweak: Remove View Subscribers Link in Product List Table(Admin Dashboard -> Products) as an option in Troubleshoot Settings
+Fix: Subscribe Form not working in Simple Subscription(WooCommerce)
+
 Version 2.4 on 12th October 2021
 New: Automatic Instock Email Support for Third-party Stock Management(Admin Dashboard -> Instock Notifier -> Settings -> Troubleshoot Section -> Enable this option if you have updated the stock from a third-party inventory plugin)
 Fix: Background Process Engine Option Selection
+
 
 Version 2.3.3.1 on 21st September 2021
 Fix: Search Functionality conflicts with WooCommerce

@@ -18,6 +18,7 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			}
 			add_action('cwginstock_register_settings', array($this, 'add_settings_field'));
 			add_filter('cwginstock_localization_array', array($this, 'add_localize_data'));
+			add_action('cwginstock_after_submit_button', array($this, 'google_credit'), 10, 2);
 		}
 
 		public function add_recaptcha_to_subscribe_form( $product_id, $variation_id) {
@@ -62,12 +63,12 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			add_settings_field('cwg_instock_select_recaptcha_version', __('Select Google reCAPTCHA version', 'back-in-stock-notifier-for-woocommerce'), array($this, 'select_recaptcha_version'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
 			add_settings_field('cwg_instock_recaptcha_sitekey', __('reCAPTCHA v2 Site Key', 'back-in-stock-notifier-for-woocommerce'), array($this, 'recaptcha_site_key'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
 			add_settings_field('cwg_instock_enable_gcaptcha_verify', __('Verify reCAPTCHA response in Server Side - this will ignore nonce validation', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_recaptcha_verify'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
-
 			add_settings_field('cwg_instock_recaptcha_secret', __('reCAPTCHA v2 Secret Key(this is required when you want to verify reCAPTCHA response in server side)', 'back-in-stock-notifier-for-woocommerce'), array($this, 'recaptcha_secret_key'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
 
 			//v3
 			add_settings_field('cwg_instock_recaptcha_vthree_sitekey', __('reCAPTCHA v3 Site Key', 'back-in-stock-notifier-for-woocommerce'), array($this, 'recaptcha_vthree_site_key'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
 			add_settings_field('cwg_instock_recaptcha_vthree_secret', __('reCAPTCHA v3 Secret Key', 'back-in-stock-notifier-for-woocommerce'), array($this, 'recaptcha_vthree_secret_key'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
+			add_settings_field('cwg_instock_recaptcha_vthree_hide_badge', __('Hide Google v3 recaptcha badge in website', 'back-in-stock-notifier-for-woocommerce'), array($this, 'recaptcha_vthree_badge_hide'), 'cwginstocknotifier_settings', 'cwginstock_section_recaptcha');
 		}
 
 		public function recaptcha_settings_heading() {
@@ -133,6 +134,13 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			<?php
 		}
 
+		public function recaptcha_vthree_badge_hide() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input class="cwg_instock_recaptcha_v3" type='checkbox' name='cwginstocksettings[recaptchav3_badge_hide]' <?php isset($options['recaptchav3_badge_hide']) ? checked($options['recaptchav3_badge_hide'], 1) : ''; ?> value="1"/>
+			<?php
+		}
+
 		public static function is_recaptcha_enabled() {
 			$options = get_option('cwginstocksettings');
 			$is_enabled = isset($options['enable_recaptcha']) && '1' == $options['enable_recaptcha'] ? '1' : '2';
@@ -171,6 +179,23 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 			$already_loaded['recaptcha_secret_present'] = self::get_secret_key() != '' ? 'yes' : 'no';
 			$already_loaded['is_v3_recaptcha'] = self::is_recaptcha_v3() ? 'yes' : 'no';
 			return $already_loaded;
+		}
+
+		public function google_credit( $product_id, $variation_id) {
+			$get_option = get_option('cwginstocksettings');
+			$is_v3 = self::is_recaptcha_v3() ? 'yes' : 'no';
+			$hide_recaptchav3_badge = 'yes' == $is_v3 && isset($get_option['recaptchav3_badge_hide']) && '' != $get_option['recaptchav3_badge_hide'] ? true : false;
+			if ($hide_recaptchav3_badge) {
+				?>
+				<div class="cwginstock_google_credit">
+					<small>
+						This site is protected by reCAPTCHA and the Google
+						<a href="https://policies.google.com/privacy">Privacy Policy</a> and
+						<a href="https://policies.google.com/terms">Terms of Service</a> apply.
+					</small>
+				</div>
+				<?php
+			}
 		}
 
 	}

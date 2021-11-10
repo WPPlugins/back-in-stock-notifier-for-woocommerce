@@ -5,13 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 2.4
+ * Version: 2.4.1
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: back-in-stock-notifier-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 5.7
+ * WC tested up to: 5.8
  *
  * @package     cwginstocknotifier
  * @author      codewoogeek
@@ -40,7 +40,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		 *
 		 * @var string Version
 		 */
-		public $version = '2.4';
+		public $version = '2.4.1';
 
 		/**
 		 * Instance variable
@@ -137,7 +137,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 			$this->define('CWGINSTOCK_FILE', __FILE__);
 			$this->define('CWGSTOCKPLUGINBASENAME', plugin_basename(__FILE__));
 			$this->define('CWGINSTOCK_PLUGINDIR', plugin_dir_path(__FILE__));
-						$this->define('CWGINSTOCK_VERSION', $this->version);
+			$this->define('CWGINSTOCK_VERSION', $this->version);
 		}
 
 		private function define( $name, $value) {
@@ -194,13 +194,20 @@ if (!class_exists('CWG_Instock_Notifier')) {
 					$read_more = '.products .outofstock .button {display: none; }';
 					wp_add_inline_style('cwginstock_frontend_css', $read_more);
 				}
+				//google v3 recaptcha 
+				$is_v3 = CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ? 'yes' : 'no';
+				$hide_recaptchav3_badge = 'yes' == $is_v3 && isset($get_option['recaptchav3_badge_hide']) && '' != $get_option['recaptchav3_badge_hide'] ? true : false;
+				if ($hide_recaptchav3_badge) {
+					$hide_badge_css = '.grecaptcha-badge { visibility: hidden !important; }';
+					wp_add_inline_style('cwginstock_frontend_css', $hide_badge_css);
+				}
 			}
 		}
 
 		public function admin_enqueue_scripts() {
 			$screen = get_current_screen();
 			if (isset($screen->id) && ( ( 'cwginstocknotifier_page_cwg-instock-mailer' == $screen->id ) || ( 'edit-cwginstocknotifier' == $screen->id ) || ( 'cwginstocknotifier_page_cwg-instock-status' == $screen->id ) || ( 'cwginstocknotifier_page_cwg-instock-extensions' == $screen->id ) )) {
-								wp_enqueue_style('cwginstock_admin_css', CWGINSTOCK_PLUGINURL . '/assets/css/admin.css', array(), $this->version);
+				wp_enqueue_style('cwginstock_admin_css', CWGINSTOCK_PLUGINURL . '/assets/css/admin.css', array(), $this->version);
 				wp_register_script('cwginstock_admin_js', CWGINSTOCK_PLUGINURL . '/assets/js/admin.js', array('jquery', 'wc-enhanced-select'), $this->version);
 				wp_localize_script('cwginstock_admin_js', 'cwg_enhanced_selected_params', array('search_tags_nonce' => wp_create_nonce('search-tags'), 'ajax_url' => admin_url('admin-ajax.php')));
 				wp_enqueue_script('cwginstock_admin_js');
@@ -211,7 +218,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 			$domain = 'back-in-stock-notifier-for-woocommerce';
 			$dir = untrailingslashit(WP_LANG_DIR);
 			$locale = apply_filters('plugin_locale', get_locale(), $domain);
-						$exists = load_textdomain($domain, $dir . '/plugins/' . $domain . '-' . $locale . '.mo');
+			$exists = load_textdomain($domain, $dir . '/plugins/' . $domain . '-' . $locale . '.mo');
 			if ($exists) {
 				return $exists;
 			} else {
