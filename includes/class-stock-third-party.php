@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 if (!class_exists(' CWG_Instock_Third_Party_Support')) {
 
-	class  CWG_Instock_Third_Party_Support {
+	class CWG_Instock_Third_Party_Support {
 
 		public function __construct() {
 			add_action('cwg_schedule_third_party_support', array($this, 'retrive_product_ids'));
@@ -14,7 +14,7 @@ if (!class_exists(' CWG_Instock_Third_Party_Support')) {
 
 		public function retrive_product_ids() {
 			$options = get_option('cwginstocksettings');
-			$check_stock_status_third_party =isset($options['update_stock_third_party']) && '1' == $options['update_stock_third_party'] ? true : false;
+			$check_stock_status_third_party = isset($options['update_stock_third_party']) && '1' == $options['update_stock_third_party'] ? true : false;
 			global $wpdb;
 			if ($check_stock_status_third_party) {
 				$args = array(
@@ -26,8 +26,11 @@ if (!class_exists(' CWG_Instock_Third_Party_Support')) {
 
 				$get_posts = get_posts($args);
 				if (is_array($get_posts) && !empty($get_posts)) {
-					$post_ids = implode(',', $get_posts);
-					$select_Query = $wpdb->get_col($wpdb->prepare("SELECT meta_value from $wpdb->postmeta where post_id IN(%s) and meta_key ='cwginstock_pid'", $post_ids));
+					$format = array_fill(0, count($get_posts), '%d');
+					$post_ids = '(' . implode(',', $format) . ')';
+					$select_Query = $wpdb->get_col($wpdb->prepare(
+									// phpcs:ignore
+									sprintf("SELECT meta_value from $wpdb->postmeta where post_id IN %s and meta_key ='cwginstock_pid'", $post_ids), $get_posts));
 					if (is_array($select_Query) && !empty($select_Query)) {
 						$array = array_unique($select_Query);
 						$chunk = array_chunk($array, 5);
@@ -58,10 +61,9 @@ if (!class_exists(' CWG_Instock_Third_Party_Support')) {
 					}
 				}
 			}
-			
 		}
 
 	}
 
-	new  CWG_Instock_Third_Party_Support();
+	new CWG_Instock_Third_Party_Support();
 }

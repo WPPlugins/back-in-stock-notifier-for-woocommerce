@@ -212,15 +212,6 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 					$variation_id = get_post_meta($post_id, 'cwginstock_variation_id', true);
 					$pid = get_post_meta($post_id, 'cwginstock_pid', true);
 					$intvariation = intval($variation_id);
-
-					$image = '';
-					if ($intvariation > 0) {
-						$var_obj = wc_get_product($intvariation);
-						// $image = $var_obj->get_image(array(40, 40));
-						$pid = $product_id;
-					} else {
-						$product_obj = wc_get_product($product_id);
-					}
 					if ($product_id) {
 						$permalink = esc_url_raw(admin_url("post.php?post=$product_id&action=edit"));
 						$permalink = " <a href='$permalink'>#{$pid } {$product_name}</a>";
@@ -314,7 +305,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				$actions = $newactions;
 			} elseif ('product' == $post->post_type) {
 				$options = get_option('cwginstocksettings');
-				$view_subscriber_visibility = isset($options['remove_view_subscriber_count']) && '1' == $options['remove_view_subscriber_count'] ? false: true;
+				$view_subscriber_visibility = isset($options['remove_view_subscriber_count']) && '1' == $options['remove_view_subscriber_count'] ? false : true;
 				if ($view_subscriber_visibility) {
 					$edit_list = admin_url('edit.php?post_type=cwginstocknotifier&cwg_filter_by_products[0]=' . $post_id . '&filter_action=Filter');
 					$query_arg = esc_url_raw($edit_list);
@@ -322,9 +313,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 					$subscribers_count = $api->get_subscribers_count($post_id, 'any');
 					$actions['cwg_subscribers_count'] = "<a href='$query_arg'>" . __('View Subscribers', 'back-in-stock-notifier-for-woocommerce') . '( ' . $subscribers_count . ' ) </a>';
 				}
-				
 			}
-
 			return $actions;
 		}
 
@@ -668,11 +657,13 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			if (!is_admin()) {
 				return;
 			}
-			if ( $query->query['post_type'] != $post_type ) {
+			if ($query->query['post_type'] != $post_type) {
 				return;
 			}
 			$custom_fields = array(
 				'cwginstock_subscriber_name',
+				'cwginstock_subscriber_email'
+							
 			);
 			$searchterm = $query->query_vars['s'];
 			$query->query_vars['s'] = '';

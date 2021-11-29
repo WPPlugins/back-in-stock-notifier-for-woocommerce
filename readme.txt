@@ -1,7 +1,7 @@
 === Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro ===
 Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
-Donate link: https://codewoogeek.online
+Donate link: https://codewoogeek.online/product-category/back-in-stock-notifier/
 Requires at least: 4.7
 Tested up to: 5.8
 Requires PHP: 5.6
@@ -225,6 +225,14 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.4.2 on 10th November 2021
+Fix: Fetch product ids for third Party inventory stock status check
+Fix: Search functionality not working for email in backend
+Tweak: Trigger Back In Stock Email to Variable Product Subscribers if any variation belongs to variable product become instock
+Tweak: Enhanced code to avoid duplication of scheduled event
+Tweak: Code Improvements for displaying product names in list table
+Tweak: Tested with WooCommerce 4.9.0
+
 Version 2.4.1 on 22nd October 2021
 New: Hide Google v3 reCAPTCHA Badge as an option
 Tweak: Remove View Subscribers Link in Product List Table(Admin Dashboard -> Products) as an option in Troubleshoot Settings

@@ -45,7 +45,17 @@ if (!class_exists('CWG_Instock_Core')) {
 			}
 			if ($obj && ( $obj->is_type('variation') || $obj->is_type('variable') )) {
 				$main_obj = $obj->is_type('variable') ? new CWG_Instock_API($id, 0) : new CWG_Instock_API(0, $id, '', 0);
-				$get_posts = apply_filters('cwginstock_trigger_status_variation', $main_obj->get_list_of_subscribers(), $id);
+				$get_type = 'variation' == $obj->get_type() ? true : false;
+				$list_of_subscribers = $main_obj->get_list_of_subscribers();
+				if ($get_type) {
+					$get_parent_id = $obj->get_parent_id();
+					$parent_obj = new CWG_Instock_API($get_parent_id, 0);
+					$parent_subscribers = $parent_obj->get_list_of_subscribers();
+					if ($parent_subscribers) {
+						$list_of_subscribers = array_merge($list_of_subscribers, $parent_subscribers);
+					}
+				}
+				$get_posts = apply_filters('cwginstock_trigger_status_variation', $list_of_subscribers, $id);
 				$this->background_process_core($get_posts, true, $id);
 			} else {
 				//for simple

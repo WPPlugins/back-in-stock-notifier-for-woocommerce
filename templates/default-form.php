@@ -38,7 +38,7 @@
 						</div>
 					</div>
 				</div>
-							<?php 
+			<?php 
 						} 
 						
 						do_action('cwginstock_after_submit_button', $product_id, $variation_id );
