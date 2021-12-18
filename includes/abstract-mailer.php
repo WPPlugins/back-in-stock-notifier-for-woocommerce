@@ -35,7 +35,11 @@ abstract class CWG_Instock_Mailer {
 
 	private function replace_shortcode( $content) {
 		$obj = new CWG_Instock_API();
-		$pid = get_post_meta($this->subscriber_id, 'cwginstock_pid', true);
+		if (!get_post_meta($this->subscriber_id, 'cwginstock_bypass_pid', true)) {
+			$pid = get_post_meta($this->subscriber_id, 'cwginstock_pid', true);
+		} else {
+			$pid = get_post_meta($this->subscriber_id, 'cwginstock_bypass_pid', true);
+		}
 		$product_name = $obj->display_product_name($this->subscriber_id);
 		$only_product_name = $obj->display_only_product_name($this->subscriber_id);
 		$product_link = $obj->display_product_link($this->subscriber_id);

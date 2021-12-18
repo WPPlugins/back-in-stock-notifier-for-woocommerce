@@ -225,6 +225,12 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.4.3 on 29th November 2021 
+New: Compatible with [Event Tickets Manager for WooCommerce](https://wordpress.org/plugins/event-tickets-manager-for-woocommerce/) from Author MakeWebBetter
+Tweak: Restore from trash goes to original status instead of draft for subscription entries.
+Tweak: Code enhanced
+Fix: Malformed Cart Link for Variable Product(not Variation) when back in stock
+
 Version 2.4.2 on 10th November 2021
 Fix: Fetch product ids for third Party inventory stock status check
 Fix: Search functionality not working for email in backend

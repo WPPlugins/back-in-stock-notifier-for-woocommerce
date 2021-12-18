@@ -27,7 +27,11 @@ class CWG_Instock_Mail_Process extends WP_Background_Process {
 	 */
 	protected function task( $each_id) {
 		$get_post_status = get_post_status($each_id);
-		$pid = get_post_meta($each_id, 'cwginstock_pid', true);
+		if (!get_post_meta($each_id, 'cwginstock_bypass_pid', true)) {
+			$pid = get_post_meta($each_id, 'cwginstock_pid', true);
+		} else {
+			$pid = get_post_meta($each_id, 'cwginstock_bypass_pid', true);
+		}
 		$product_obj = wc_get_product($pid);
 		if ($product_obj && $product_obj->is_in_stock()) {
 			if ('cwg_subscribed' == $get_post_status) {

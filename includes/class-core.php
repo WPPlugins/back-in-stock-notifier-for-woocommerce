@@ -52,6 +52,11 @@ if (!class_exists('CWG_Instock_Core')) {
 					$parent_obj = new CWG_Instock_API($get_parent_id, 0);
 					$parent_subscribers = $parent_obj->get_list_of_subscribers();
 					if ($parent_subscribers) {
+						if (is_array($parent_subscribers) && !empty($parent_subscribers)) {
+							foreach ($parent_subscribers as $each_entry) {
+								update_post_meta($each_entry, 'cwginstock_bypass_pid', $id);
+							}
+						}
 						$list_of_subscribers = array_merge($list_of_subscribers, $parent_subscribers);
 					}
 				}
@@ -182,7 +187,11 @@ if (!class_exists('CWG_Instock_Core')) {
 			if (is_array($ids) && !empty($ids)) {
 				foreach ($ids as $each_id) {
 					$get_post_status = get_post_status($each_id);
-					$pid = get_post_meta($each_id, 'cwginstock_pid', true);
+					if (!get_post_meta($each_id, 'cwginstock_bypass_pid', true)) {
+						$pid = get_post_meta($each_id, 'cwginstock_pid', true);
+					} else {
+						$pid = get_post_meta($each_id, 'cwginstock_bypass_pid', true);
+					}
 					$product_obj = wc_get_product($pid);
 					if ($product_obj && $product_obj->is_in_stock()) {
 						if ('cwg_subscribed' == $get_post_status) {

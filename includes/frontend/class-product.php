@@ -29,6 +29,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			add_action('woocommerce_after_shop_loop_item', array($this, 'display_popup_button_in_catalog_page'), 999);
 			//WPC Variation Radio Button Plugin Compatible for variation
 			add_filter('woovr_variation_availability', array($this, 'display_subscribe_form_in_wpcradiobutton'), 10, 2);
+			add_action('woocommerce_event_ticket_manager_add_to_cart', array($this, 'display_in_simple_product'), 31);	
 		}
 
 		public function display_in_simple_product() {

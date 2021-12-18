@@ -62,6 +62,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			add_filter('manage_edit-product_sortable_columns', array($this, 'subscribers_sortable_columns'), 999);
 			add_action('pre_get_posts', array($this, 'sort_total_subscribers'), 999);
 			add_filter('pre_get_posts', array($this, 'custom_search_query'));
+			add_filter('wp_untrash_post_status', array($this, 'wp_untrash_post_status'), 10, 3);
 		}
 
 		/**
@@ -286,10 +287,12 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				/*
 				 * ****************************************************
 				 */
+
 				$edit_list = admin_url('edit.php?post_type=cwginstocknotifier');
 				$action = 'cwginstock-sendmail';
 				$nonce = wp_create_nonce('cwginstock_sendmail-' . $post_id);
 				$query_arg = esc_url_raw(add_query_arg(array('action' => $action, 'post_id' => $post_id, 'nonce' => $nonce), $edit_list));
+
 				$caption = __('Send Instock Mail', 'back-in-stock-notifier-for-woocommerce');
 				$sendmail = "<a href='$query_arg'>$caption</a>";
 				/*
@@ -663,7 +666,6 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			$custom_fields = array(
 				'cwginstock_subscriber_name',
 				'cwginstock_subscriber_email'
-							
 			);
 			$searchterm = $query->query_vars['s'];
 			$query->query_vars['s'] = '';
@@ -678,6 +680,16 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				}
 				$query->set('meta_query', $meta_query);
 			};
+		}
+
+		public function wp_untrash_post_status( $new_status, $post_id, $previous_status) {
+			$post_type = array('post_type' => 'cwginstocknotifier');
+
+			if (in_array(get_post_type($post_id), $post_type, true)) {
+				$new_status = $previous_status;
+			}
+
+			return $new_status;
 		}
 
 	}
