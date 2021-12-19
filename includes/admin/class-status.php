@@ -89,7 +89,7 @@ if (!class_exists('CWG_Instock_Status')) {
 						foreach ($settings_information as $key => $value) {
 							if (is_array($value) && !empty($value)) {
 								foreach ($value as $checkbox_key => $checkbox_data) {
-									$is_enabled =  'checkbox' == $key ? ( isset($option[$checkbox_key]) ? $option[$checkbox_key] : 0 ) : ( isset($option[$checkbox_key]) && $option[$checkbox_key] ? 1 : 0 );
+									$is_enabled = 'checkbox' == $key ? ( isset($option[$checkbox_key]) ? $option[$checkbox_key] : 0 ) : ( isset($option[$checkbox_key]) && $option[$checkbox_key] ? 1 : 0 );
 									if (isset($checkbox_data[$is_enabled])) {
 										$split_by_colon = explode('::', $checkbox_data[$is_enabled]);
 										$heading = $split_by_colon[0];
@@ -142,11 +142,13 @@ if (!class_exists('CWG_Instock_Status')) {
 								'CWG_Instock_Notifier_Custom_CSS' => 'Custom CSS Add-on',
 								'CWG_Instock_Notifier_Unsubscribe' => 'Unsubscribe Add-on',
 								'CWG_Instock_Notifier_WPML' => 'WPML Add-on',
-																'CWG_Doubleopt_in' => 'Double Opt-In Add-on',
-								'CWG_Doubleopt_In' => 'Double Opt-In Add-on',
+								'CWG_Doubleopt_in' => 'Double Opt-In Add-on',
 								'CWG_Instock_Notifier_Export_CSV' => 'Export CSV Add-on',
 								'CWG_Instock_Notifier_Ban_Emails' => 'Ban Email Add-on',
-								'CWG_Instock_Notifier_Track_Sales' => 'Track Sales'
+								'CWG_Instock_Notifier_Track_Sales' => 'Track Sales',
+								'CWG_Instock_Import_CSV' => 'Import CSV',
+								'CWG_Instock_Notifier_Edit_Subscribers' => 'Edit Subscribers',
+								'CWG_Instock_Notifier_Polylang' => 'Polylang'
 							);
 
 							if (is_array($active_addons) && !empty($active_addons)) {
@@ -187,7 +189,7 @@ if (!class_exists('CWG_Instock_Status')) {
 					wp_send_json($status_detail);
 				} else {
 					$error = esc_html__('Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce');
-						wp_send_json_error($error, '401');
+					wp_send_json_error($error, '401');
 				}
 
 				die();

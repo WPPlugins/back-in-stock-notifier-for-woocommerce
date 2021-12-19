@@ -225,6 +225,18 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.5 on 18th December 2021
+New: Phone Number field for Subscribe Form
+Dev: Filter added for to extend/modify screen_ids
+Dev: Filter added for to modify post type arguments
+Tweak: Enhanced dev filter with additional parameters
+Tweak: Code enhanced for display product name
+Tweak: POT file updated
+Tweak: Minified cwg-popup.js
+Fix: Stock status change trigger email for variation(variable product subscribers)
+Fix: Cart Link issue for Simple Product
+
+
 Version 2.4.3 on 29th November 2021 
 New: Compatible with [Event Tickets Manager for WooCommerce](https://wordpress.org/plugins/event-tickets-manager-for-woocommerce/) from Author MakeWebBetter
 Tweak: Restore from trash goes to original status instead of draft for subscription entries.

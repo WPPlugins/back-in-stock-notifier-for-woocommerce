@@ -16,7 +16,7 @@ if (!class_exists('CWG_Instock_API')) {
 			$this->language = $language;
 		}
 
-		public function get_list_of_subscribers() {
+		public function get_list_of_subscribers( $relation = 'OR') {
 			$args = array(
 				'post_type' => 'cwginstocknotifier',
 				'fields' => 'ids',
@@ -24,14 +24,14 @@ if (!class_exists('CWG_Instock_API')) {
 				'post_status' => 'cwg_subscribed',
 			);
 			$meta_query = array(
-				'relation' => 'OR',
+				'relation' => $relation,
 				array(
 					'key' => 'cwginstock_product_id',
 					'value' => ( $this->product_id > '0' || $this->product_id ) ? $this->product_id : 'no_data_found',
 				),
 				array(
 					'key' => 'cwginstock_variation_id',
-					'value' => ( $this->variation_id > '0' || $this->variation_id > 0 ) ? $this->variation_id : 'no_data_found',
+					'value' => ( 'AND' == $relation || $this->variation_id > '0' || $this->variation_id > 0 ) ? $this->variation_id : 'no_data_found',
 				),
 			);
 
@@ -74,7 +74,7 @@ if (!class_exists('CWG_Instock_API')) {
 			if (is_array($custom_datas) && !empty($custom_datas)) {
 				foreach ($custom_datas as $each_data_key) {
 					if (isset($post_data[$each_data_key]) && !empty($post_data[$each_data_key])) {
-						update_post_meta($id, 'cwginstock_' . $each_data_key, $post_data[$each_data_key]);
+						update_post_meta($id, 'cwginstock_' . $each_data_key, wc_clean($post_data[$each_data_key]));
 					}
 				}
 			}
@@ -177,11 +177,9 @@ if (!class_exists('CWG_Instock_API')) {
 		}
 
 		public function display_product_name( $id) {
-			if (!get_post_meta($id, 'cwginstock_bypass_pid', true)) {
-				$pid = get_post_meta($id, 'cwginstock_pid', true);
-			} else {
-				$pid = get_post_meta($id, 'cwginstock_bypass_pid', true);
-			}
+
+			$pid = get_post_meta($id, 'cwginstock_pid', true);
+
 			$formatted_name = '';
 			if ($pid) {
 				$obj = wc_get_product($pid);
@@ -213,7 +211,7 @@ if (!class_exists('CWG_Instock_API')) {
 			} else {
 				$pid = get_post_meta($id, 'cwginstock_bypass_pid', true);
 			}
-		   
+
 			$product = wc_get_product($pid);
 			if ($product) {
 				$name = $product->get_name();
@@ -228,7 +226,7 @@ if (!class_exists('CWG_Instock_API')) {
 			} else {
 				$pid = get_post_meta($id, 'cwginstock_bypass_pid', true);
 			}
-		   
+
 			$product = wc_get_product($pid);
 			if ($product) {
 				$sku = $product->get_sku();
@@ -243,7 +241,7 @@ if (!class_exists('CWG_Instock_API')) {
 			} else {
 				$pid = get_post_meta($id, 'cwginstock_bypass_pid', true);
 			}
-		   
+
 			$product = wc_get_product($pid);
 			if ($product) {
 				$image = $product->get_image($size);
@@ -260,6 +258,11 @@ if (!class_exists('CWG_Instock_API')) {
 				}
 			}
 			return $subscriber_name;
+		}
+
+		public function get_subscriber_phone( $subscriber_id) {
+			$subscriber_phone = get_post_meta($subscriber_id, 'cwginstock_subscriber_phone', true);
+			return $subscriber_phone;
 		}
 
 		public function get_match_based_on_prefix_suffix( $string, $prefix = '{', $suffix = '}') {
@@ -284,7 +287,7 @@ if (!class_exists('CWG_Instock_API')) {
 					if ($object->is_type('variation')) {
 						$url = $object->add_to_cart_url();
 					} else {
-						$url = get_permalink(wc_get_page_id('cart')) . $object->add_to_cart_url();
+						$url = esc_url_raw(add_query_arg(array('add-to-cart' => $pid), $object->add_to_cart_url()));
 					}
 				}
 			}

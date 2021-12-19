@@ -45,21 +45,27 @@ if (!class_exists('CWG_Instock_Core')) {
 			}
 			if ($obj && ( $obj->is_type('variation') || $obj->is_type('variable') )) {
 				$main_obj = $obj->is_type('variable') ? new CWG_Instock_API($id, 0) : new CWG_Instock_API(0, $id, '', 0);
+				$options = get_option('cwginstocksettings');
+				$variable_any_variation_backinstock = isset($options['variable_any_variation_backinstock']) && '1' == $options['variable_any_variation_backinstock'] ? true : false;
 				$get_type = 'variation' == $obj->get_type() ? true : false;
 				$list_of_subscribers = $main_obj->get_list_of_subscribers();
+				
 				if ($get_type) {
-					$get_parent_id = $obj->get_parent_id();
-					$parent_obj = new CWG_Instock_API($get_parent_id, 0);
-					$parent_subscribers = $parent_obj->get_list_of_subscribers();
-					if ($parent_subscribers) {
-						if (is_array($parent_subscribers) && !empty($parent_subscribers)) {
-							foreach ($parent_subscribers as $each_entry) {
-								update_post_meta($each_entry, 'cwginstock_bypass_pid', $id);
+					if ($variable_any_variation_backinstock) {
+						$get_parent_id = $obj->get_parent_id();
+						$parent_obj = new CWG_Instock_API($get_parent_id, 0);
+						$parent_subscribers = $parent_obj->get_list_of_subscribers('AND');
+						if ($parent_subscribers) {
+							if (is_array($parent_subscribers) && !empty($parent_subscribers)) {
+								foreach ($parent_subscribers as $each_entry) {
+									update_post_meta($each_entry, 'cwginstock_bypass_pid', $id);
+								}
 							}
+							$list_of_subscribers = array_merge($list_of_subscribers, $parent_subscribers);
 						}
-						$list_of_subscribers = array_merge($list_of_subscribers, $parent_subscribers);
 					}
 				}
+			   
 				$get_posts = apply_filters('cwginstock_trigger_status_variation', $list_of_subscribers, $id);
 				$this->background_process_core($get_posts, true, $id);
 			} else {

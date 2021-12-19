@@ -51,6 +51,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 
 			add_settings_section('cwginstock_section_visibility', __('Visibility Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'visibility_section_heading'), 'cwginstocknotifier_settings');
 			add_settings_field('cwginstock_hide_name', __('Hide Name', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_name_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+			add_settings_field('cwginstock_show_phone', __('Show Phone', 'back-in-stock-notifier-for-woocommerce'), array($this, 'show_phone_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			// since version 1.7
 			add_settings_field('cwginstock_visibility_member', __('Hide Subscribe Form for Members', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_member'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
@@ -77,6 +78,9 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwg_instock_error_name_empty', __('Name Field Empty Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'empty_name_fields'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_email_empty', __('Email Field Empty Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'empty_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_email_invalid', __('Invalid Email Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'invalid_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+			add_settings_field('cwg_instock_error_phone_invalid', __('Invalid Phone Number Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'invalid_phone_number'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+			add_settings_field('cwg_instock_error_phone_too_short', __('Phone Number too short error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_number_too_short'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
+			add_settings_field('cwg_instock_error_phone_too_long', __('Phone Number too long error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_number_too_long'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 
 
 			add_settings_section('cwginstock_section_mail', __('Mail Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'mail_settings_heading'), 'cwginstocknotifier_settings');
@@ -159,7 +163,15 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<input type='checkbox' name='cwginstocksettings[hide_name_field]' <?php isset($options['hide_name_field']) ? checked($options['hide_name_field'], 1) : ''; ?> value="1"/>
-			<p><i><?php esc_html_e('Hide name field in front-end', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+			<p><i><?php esc_html_e('Hide name field in Subscribe Form', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+			<?php
+		}
+
+		public function show_phone_field() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input type='checkbox' name='cwginstocksettings[show_phone_field]' <?php isset($options['show_phone_field']) ? checked($options['show_phone_field'], 1) : ''; ?> value="1"/>
+			<p><i><?php esc_html_e('Show phone field in Subscribe Form', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
 			<?php
 		}
 
@@ -329,6 +341,30 @@ if (!class_exists('CWG_Instock_Settings')) {
 			<?php
 		}
 
+		public function invalid_phone_number() {
+			$options = get_option('cwginstocksettings');
+			$invalid_phone_number = isset($options['invalid_phone_error']) ? $options['invalid_phone_error'] : esc_html__('Please enter valid Phone Number', 'back-in-stock-notifier-for-woocommerce');
+			?>
+			<input type='text' style='width: 400px;' name='cwginstocksettings[invalid_phone_error]' value="<?php echo wp_kses_post($this->api->sanitize_text_field($invalid_phone_number)); ?>"/>
+			<?php
+		}
+
+		public function phone_number_too_short() {
+			$options = get_option('cwginstocksettings');
+			$phone_number_too_short = isset($options['phone_number_too_short']) ? $options['phone_number_too_short'] : esc_html__('Phone Number too short', 'back-in-stock-notifier-for-woocommerce');
+			?>
+			<input type='text' style='width: 400px;' name='cwginstocksettings[phone_number_too_short]' value="<?php echo wp_kses_post($this->api->sanitize_text_field($phone_number_too_short)); ?>"/>
+			<?php
+		}
+
+		public function phone_number_too_long() {
+			$options = get_option('cwginstocksettings');
+			$phone_number_too_long = isset($options['phone_number_too_long']) ? $options['phone_number_too_long'] : esc_html__('Phone Number too long', 'back-in-stock-notifier-for-woocommerce');
+			?>
+			<input type='text' style='width: 400px;' name='cwginstocksettings[phone_number_too_long]' value="<?php echo wp_kses_post($this->api->sanitize_text_field($phone_number_too_long)); ?>"/>
+			<?php
+		}
+
 		public function mail_settings_heading() {
 			esc_html_e('Customize Email Message and its corresponding settings', 'back-in-stock-notifier-for-woocommerce');
 			echo '<br> Available Shortcodes to be used for subject and message <br>';
@@ -402,7 +438,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			<textarea rows="15" cols="50" name="cwginstocksettings[instock_mail_message]"><?php echo wp_kses_post($this->api->sanitize_textarea_field($options['instock_mail_message'])); ?></textarea>
 			<?php
 		}
-				
+
 		public function instock_mail_message_set_stock_quantity() {
 			$options = get_option('cwginstocksettings');
 			$get_option_value_user = isset($options['set_stock_quantity_for_instock_mail']) && $options['set_stock_quantity_for_instock_mail'] > 0 ? $options['set_stock_quantity_for_instock_mail'] : 0;
@@ -420,9 +456,9 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<select name="cwginstocksettings[bgp_engine]" style="width:400px;">
-							<option value="wcbgp" <?php echo isset($options['bgp_engine']) && 'wcbgp' == $options['bgp_engine'] ? 'selected=selected' : ''; ?>><?php esc_html_e('WooCommerce Background Process', 'back-in-stock-notifier-for-woocommerce'); ?></option>
+				<option value="wcbgp" <?php echo isset($options['bgp_engine']) && 'wcbgp' == $options['bgp_engine'] ? 'selected=selected' : ''; ?>><?php esc_html_e('WooCommerce Background Process', 'back-in-stock-notifier-for-woocommerce'); ?></option>
 				<option value="wpbgp" <?php echo isset($options['bgp_engine']) && 'wpbgp' == $options['bgp_engine'] ? 'selected=selected' : ''; ?>><?php esc_html_e('Default Background Process', 'back-in-stock-notifier-for-woocommerce'); ?></option>
-				
+
 			</select>
 			<?php
 		}
@@ -462,7 +498,10 @@ if (!class_exists('CWG_Instock_Settings')) {
 				'instock_mail_message' => $instock_message,
 				'success_subscription' => 'You have successfully subscribed, we will inform you when this product back in stock',
 				'already_subscribed' => 'Seems like you have already subscribed to this product',
-				'empty_name_message' => 'Name cannot be empty'
+				'empty_name_message' => 'Name cannot be empty',
+				'invalid_phone_error' => 'Please enter valid Phone Number',
+				'phone_number_too_short' => 'Phone number is too short',
+				'phone_number_too_long' => 'Phone number is too long'
 			));
 
 			if (is_array($data) && !empty($data)) {

@@ -31,6 +31,9 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 				'Custom CSS - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/',
 				'Mailchimp - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/mailchimp/',
 				'Track Sales - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/track-sales/',
+				'Import CSV - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/import-csv/',
+				'Edit Subscribers - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/edit-subscribers/',
+				'PolyLang - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/polylang/',
 				'More Addons coming soon' => '',
 			);
 			?>
@@ -50,13 +53,15 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 						Premium Support
 					</li>
 					<li>
-						No Subscription
+						No Monthly/Yearly Subscription - One time fee and life time updates.
 					</li>
 					<li>
-						Handy Price for each Add-on - Just $5.00 only
+						Handy Price for each Add-on - Just $5.00 (limited period) only
 					</li>
 				</ol>
-
+								
+								<h3>Add-on Price Change from 15th January 2022</h3>
+								<p> We're planned to increase our add-on price from $5.00 to $10.00 on coming 15th January 2022. People whoever purchased already need not to pay extra amount, as this applicable only to the new buyers.</p>
 				<?php
 				$i = 1;
 				foreach ($array_of_extensions as $name => $url) {
@@ -71,9 +76,15 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 									<?php esc_html_e($name); ?>
 								</span>
 								<?php if ('' != $url) { ?>
-									<?php if (1 == $i) { ?>
-										<span class="pricetag">$20.00</span>
-									<?php } ?>
+									<?php 
+									if (1 == $i) { 
+										$price_tag ='$20.00';
+															
+									} else {
+																			$price_tag ='$5.00';
+									} 
+									?>
+															<span class="pricetag"><?php echo $price_tag; ?></span>
 									<span class="cwg-addon-bottom" style="font-weight:bold;">
 
 										<?php

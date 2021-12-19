@@ -20,23 +20,18 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			// manage columns
 			add_filter('manage_cwginstocknotifier_posts_columns', array($this, 'add_columns'));
 			add_action('manage_cwginstocknotifier_posts_custom_column', array($this, 'manage_columns'), 10, 2);
-
 			add_filter('list_table_primary_column', array($this, 'list_table_primary_column'), 10, 2);
-
 			// manage sortable columns
 			add_filter('manage_edit-cwginstocknotifier_sortable_columns', array($this, 'sortable_columns'));
 			// custom css
 			add_action('admin_head', array($this, 'custom_css'));
-
 			add_filter('post_row_actions', array($this, 'manage_row_actions'), 10, 2);
 			// perform admin action
 			add_action('admin_action_cwginstock-sendmail', array($this, 'send_manual_mail'));
-
 			// Bulk action unset edit
 			add_filter('bulk_actions-edit-cwginstocknotifier', array($this, 'remove_from_bulk_actions'));
 			// handle bulk actions
 			add_filter('handle_bulk_actions-edit-cwginstocknotifier', array($this, 'handle_bulk_actions'), 10, 3);
-
 			//mark status to mail sent
 			add_action('cwginstocknotifier_handle_action_mark_status_sent', array($this, 'bulk_mark_status_sent'));
 			//mark status to subscribed
@@ -45,16 +40,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			add_action('cwginstocknotifier_handle_action_mark_status_unsubscribed', array($this, 'bulk_mark_status_unsubscribed'));
 			//send mail in bulk
 			add_action('cwginstocknotifier_handle_action_send_mail', array($this, 'bulk_send_manual_email'));
-
 			add_action('admin_menu', array($this, 'display_subscribers_count'), 999);
-
 			add_filter('plugin_action_links_' . CWGSTOCKPLUGINBASENAME, array($this, 'plugin_action_links'));
-
 			// add filter option in custom post type
 			add_action('restrict_manage_posts', array($this, 'filter_by_subscribed_products'));
-
 			add_filter('parse_query', array($this, 'parse_query'));
-
 			// add columns in product list table
 			// manage columns
 			add_filter('manage_product_posts_columns', array($this, 'add_subscribers_count_column'), 999);
@@ -86,17 +76,18 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				'not_found_in_trash' => __('No Subscriber found in Trash', 'back-in-stock-notifier-for-woocommerce'),
 			);
 
-			$args = array(
+			$args = apply_filters('cwginstock_post_type_args', array(
 				'labels' => $labels,
 				'show_ui' => true,
 				'show_in_menu' => true,
+				'supports' => false,
 				'menu_icon' => 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iaXNvLTg4NTktMSI/PjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiIHZpZXdCb3g9IjAgMCA0OTMuNzczIDQ5My43NzMiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDQ5My43NzMgNDkzLjc3MzsiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxwYXRoIHN0eWxlPSJmaWxsOiM4RDk2OUU7IiBkPSJNNDc5LjI1Niw0ODUuODk2YzAsNC4zNTYtMy41MjEsNy44NzctNy44NzcsNy44NzdIMjIuMzk0Yy00LjM1NiwwLTcuODc3LTMuNTIxLTcuODc3LTcuODc3di0xMy43ODVjMC00LjM1NiwzLjUyMS03Ljg3Nyw3Ljg3Ny03Ljg3N2g0NDguOTg1YzQuMzU2LDAsNy44NzcsMy41MjEsNy44NzcsNy44NzdWNDg1Ljg5NnoiLz48cGF0aCBzdHlsZT0iZmlsbDojQUNCNUJDOyIgZD0iTTIyLjM5NCw0NjQuMjM0Yy00LjAwMSwwLTcuMTY4LDMuMDMzLTcuNjgsNi44OTJjMC41MTIsMy44NiwzLjY3OSw2Ljg5Miw3LjY4LDYuODkyaDQ0OC45ODVjNC4wMDEsMCw3LjE2OC0zLjAzMyw3LjY4LTYuODkyYy0wLjUwNC0zLjg2LTMuNjc4LTYuODkyLTcuNjgtNi44OTJIMjIuMzk0eiIvPjxwYXRoIHN0eWxlPSJmaWxsOiNENjA5NDk7IiBkPSJNNDI0LjEyNSwxNjkuMDMxYy00Ljc1OCwwLTkuNTc4LTEuMzA4LTEzLjkwMy00LjA0OUwyNDYuODg2LDYxLjY0NUw4My41NTEsMTY0Ljk4MmMtMTIuMTcsNy42OTYtMjguMjQ3LDQuMDgtMzUuOTM1LTguMDc0Yy03LjY5Ni0xMi4xNy00LjA4LTI4LjI0Nyw4LjA4Mi0zNS45MzVMMjQ2Ljg4NiwwbDE5MS4xODEsMTIwLjk2NmMxMi4xNjIsNy42OTYsMTUuNzg1LDIzLjc3Myw4LjA4MiwzNS45MzVDNDQxLjIwMiwxNjQuNzM4LDQzMi43NjYsMTY5LjAxNSw0MjQuMTI1LDE2OS4wMzF6Ii8+PHBhdGggc3R5bGU9ImZpbGw6I0I3MDI0MzsiIGQ9Ik04My41NTEsMTY0Ljk4MkwyNDYuODg2LDYxLjY0NWwxNjMuMzM2LDEwMy4zMzdjNC4zMjQsMi43NDEsOS4xMzcsNC4wNDksMTMuOTAzLDQuMDQ5YzcuNzEyLTAuMDE2LDE1LjExNi0zLjU4NCwyMC4xODEtOS44OTNjLTEuNzU3LTIuMTUtMy43NjUtNC4xMi02LjIzMS01LjY3OUwyNDYuODg2LDMyLjQ5Mkw1NS42OTgsMTUzLjQ1OGMtMi40ODEsMS41NjctNC41MjksMy41NjgtNi4yODYsNS43NDJDNTcuNjA0LDE2OS40MDEsNzIuMjI0LDE3Mi4xNSw4My41NTEsMTY0Ljk4MnoiLz48cGF0aCBzdHlsZT0iZmlsbDojQzE3RTUyOyIgZD0iTTIyOS4xNjMsNDMyLjI3YzAsMy41MTMtMi44NDQsNi4zNzItNi4zNzIsNi4zNzJIMTE3LjM4MmMtMy41MjEsMC02LjM3Mi0yLjg1MS02LjM3Mi02LjM3MlYzMjYuODUzYzAtMy41MTMsMi44NDQtNi4zNzIsNi4zNzItNi4zNzJoMTA1LjQxN2MzLjUyMSwwLDYuMzcyLDIuODUxLDYuMzcyLDYuMzcyVjQzMi4yN0gyMjkuMTYzeiIvPjxwYXRoIHN0eWxlPSJmaWxsOiNCNTY4NDE7IiBkPSJNMjI5LjE2MywzMjYuODUzVjQzMi4yN2MwLDMuNTEzLTIuODQ0LDYuMzcyLTYuMzcyLDYuMzcySDExNy4zODIiLz48cGF0aCBzdHlsZT0iZmlsbDojQTg2NzQzOyIgZD0iTTExMS4wMDksMzI2Ljg1M2MwLTMuNTEzLDIuODQ0LTYuMzcyLDYuMzcyLTYuMzcyaDEwNS40MTdjMy41MjEsMCw2LjM3MiwyLjg1MSw2LjM3Miw2LjM3MlY0MzIuMjdjMCwzLjUxMy0yLjg0NCw2LjM3Mi02LjM3Miw2LjM3MiIvPjxwYXRoIHN0eWxlPSJmaWxsOiNDMTdFNTI7IiBkPSJNMzgyLjc2Myw0MzIuMjdjMCwzLjUxMy0yLjg0NCw2LjM3Mi02LjM3Miw2LjM3MkgyNzAuOTgyYy0zLjUyMSwwLTYuMzcyLTIuODUxLTYuMzcyLTYuMzcyVjMyNi44NTNjMC0zLjUxMywyLjg0NC02LjM3Miw2LjM3Mi02LjM3MmgxMDUuNDE3YzMuNTIxLDAsNi4zNzIsMi44NTEsNi4zNzIsNi4zNzJWNDMyLjI3SDM4Mi43NjN6Ii8+PHBhdGggc3R5bGU9ImZpbGw6I0I1Njg0MTsiIGQ9Ik0zODIuNzYzLDMyNi44NTNWNDMyLjI3YzAsMy41MTMtMi44NDQsNi4zNzItNi4zNzIsNi4zNzJIMjcwLjk4MiIvPjxwYXRoIHN0eWxlPSJmaWxsOiNBODY3NDM7IiBkPSJNMjY0LjYwOSwzMjYuODUzYzAtMy41MTMsMi44NDQtNi4zNzIsNi4zNzItNi4zNzJoMTA1LjQxN2MzLjUyMSwwLDYuMzcyLDIuODUxLDYuMzcyLDYuMzcyVjQzMi4yN2MwLDMuNTEzLTIuODQ0LDYuMzcyLTYuMzcyLDYuMzcyIi8+PHBhdGggc3R5bGU9ImZpbGw6I0MxN0U1MjsiIGQ9Ik0zMDUuOTYzLDI4My45MjRjMCwzLjUxMy0yLjg0NCw2LjM3Mi02LjM3Miw2LjM3MkgxOTQuMTgyYy0zLjUyMSwwLTYuMzcyLTIuODUxLTYuMzcyLTYuMzcyVjE3OC41MDdjMC0zLjUxMywyLjg0NC02LjM3Miw2LjM3Mi02LjM3MmgxMDUuNDE3YzMuNTIxLDAsNi4zNzIsMi44NTEsNi4zNzIsNi4zNzJ2MTA1LjQxN0gzMDUuOTYzeiIvPjxwYXRoIHN0eWxlPSJmaWxsOiNCNTY4NDE7IiBkPSJNMzA1Ljk2MywxNzguNTA3djEwNS40MTdjMCwzLjUxMy0yLjg0NCw2LjM3Mi02LjM3Miw2LjM3MkgxOTQuMTgyIi8+PHBhdGggc3R5bGU9ImZpbGw6I0E4Njc0MzsiIGQ9Ik0xODcuODA5LDE3OC41MDdjMC0zLjUxMywyLjg0NC02LjM3Miw2LjM3Mi02LjM3MmgxMDUuNDE3YzMuNTIxLDAsNi4zNzIsMi44NTEsNi4zNzIsNi4zNzJ2MTA1LjQxN2MwLDMuNTEzLTIuODQ0LDYuMzcyLTYuMzcyLDYuMzcyIi8+PGc+PC9nPjxnPjwvZz48Zz48L2c+PGc+PC9nPjxnPjwvZz48Zz48L2c+PGc+PC9nPjxnPjwvZz48Zz48L2c+PGc+PC9nPjxnPjwvZz48Zz48L2c+PGc+PC9nPjxnPjwvZz48Zz48L2c+PC9zdmc+',
 				'capability_type' => 'post',
 				'capabilities' => array(
 					'create_posts' => 'do_not_allow',
 				),
 				'map_meta_cap' => true,
-			);
+			));
 
 			do_action('cwginstocknotifier_register_post_type');
 			register_post_type('cwginstocknotifier', $args);
@@ -193,12 +184,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 
 		protected function _manage_columns( $columns, $post_id) {
 			$email = get_post_meta($post_id, 'cwginstock_subscriber_email', true);
-
 			$obj = new CWG_Instock_API(0, 0, $email);
 
 			switch ($columns) {
 				case 'email':
-					esc_html_e($obj->get_subscriber_name($post_id) . ' ' . $email);
+					esc_html_e($obj->get_subscriber_name($post_id) . ' ' . $email . ' ' . $obj->get_subscriber_phone($post_id));
 					break;
 				case 'cwgimage':
 					echo do_shortcode(get_avatar($email, '32'));
@@ -209,15 +199,18 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				case 'product':
 					$obj = new CWG_Instock_API();
 					$product_name = $obj->display_product_name($post_id);
-					$product_id = get_post_meta($post_id, 'cwginstock_product_id', true);
-					$variation_id = get_post_meta($post_id, 'cwginstock_variation_id', true);
 					$pid = get_post_meta($post_id, 'cwginstock_pid', true);
-					$intvariation = intval($variation_id);
-					if ($product_id) {
-						$permalink = esc_url_raw(admin_url("post.php?post=$product_id&action=edit"));
-						$permalink = " <a href='$permalink'>#{$pid } {$product_name}</a>";
-						echo wp_kses_post($permalink);
+					$prod_obj = wc_get_product($pid);
+					if ($prod_obj) {
+						$get_type = $prod_obj->get_type();
+						$product_id = 'variation' == $get_type ? $prod_obj->get_parent_id() : $pid;
+						if ($product_id) {
+							$permalink = esc_url_raw(admin_url("post.php?post=$product_id&action=edit"));
+							$permalink = " <a href='$permalink'>#{$pid } {$product_name}</a>";
+							echo wp_kses_post($permalink);
+						}
 					}
+
 					break;
 				case 'userisexists':
 					$exists = $obj->is_user_exists();
@@ -300,9 +293,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				 */
 
 				$newactions['sendmail'] = $sendmail;
-
 				$newactions['trash'] = $actions['trash'];
-				return apply_filters('cwginstocknotifier_row_actions', $newactions);
+				return apply_filters('cwginstocknotifier_row_actions', $newactions, $actions, $post);
 			} elseif ('cwginstocknotifier' == $post->post_type && 'trash' != $post_status) {
 				$newactions['trash'] = $actions['trash'];
 				$actions = $newactions;
@@ -436,13 +428,12 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 		 * Add Filter Option based on subscribed product ids
 		 */
 		public function filter_by_subscribed_products() {
-			//$type = 'cwginstocknotifier';
 			if (isset($_GET['post_type'])) {
 				$type = sanitize_text_field($_GET['post_type']);
 
 				if ('cwginstocknotifier' == $type) {
 					?>
-					<select style="width:320px;" data-placeholder="<?php esc_html_e('Filter by products', 'back-in-stock-notifier-for-woocommerce'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwg_filter_by_products[]" multiple="multiple" class="wc-product-search">
+					<select class="wc-product-search" data-placeholder="<?php esc_html_e('Filter by products', 'back-in-stock-notifier-for-woocommerce'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwg_filter_by_products[]" multiple="multiple" style="width:250px;">
 						<?php
 						$current_v = isset($_GET['cwg_filter_by_products']) ? wc_clean($_GET['cwg_filter_by_products']) : array();
 						if (is_array($current_v) && !empty($current_v)) {
@@ -665,7 +656,8 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			}
 			$custom_fields = array(
 				'cwginstock_subscriber_name',
-				'cwginstock_subscriber_email'
+				'cwginstock_subscriber_email',
+				'cwginstock_subscriber_phone'
 			);
 			$searchterm = $query->query_vars['s'];
 			$query->query_vars['s'] = '';

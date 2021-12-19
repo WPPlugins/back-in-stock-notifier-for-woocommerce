@@ -16,8 +16,11 @@ var is_v3_recaptcha = cwginstock.is_v3_recaptcha;
 var is_popup = cwginstock.is_popup;
 var googlerecaptcha_widget_id = null;
 var gtoken = '';
-
-
+var iti;
+var phone_field = cwginstock.phone_field;
+var subscriber_phone = '';
+var phone_meta_data = '';
+var phone_error = cwginstock.phone_field_error;
 function cwginstock_recaptcha_callback(response) {
     document.getElementsByClassName("cwgstock_button")[0].disabled = false;
     if (recaptcha_verify_enabled == '1' && recaptcha_secret_present == 'yes') {
@@ -32,13 +35,33 @@ var instock_notifier = {
         }
         jQuery(document).on('click', '.cwgstock_button', this.submit_form);
         jQuery(".single_variation_wrap").on("show_variation", this.perform_upon_show_variation);
+        if(phone_field=='1') {
+            instock_notifier.initialize_phone();
+        }
     },
+
+    initialize_phone: function () {
+        var input = document.querySelector(".cwgstock_phone");
+        if(input) {
+        iti = window.intlTelInput(input, {
+            allowDropdown: true,
+            formatOnDisplay: true,
+            autoHideDialCode: false,
+            separateDialCode: true,
+            utilsScript: cwginstock.phone_utils_js,
+        });
+    }
+    },
+
     perform_upon_show_variation: function (event, variation) {
         var vid = variation.variation_id;
         jQuery('.cwginstock-subscribe-form').hide(); //remove existing form
         jQuery('.cwginstock-subscribe-form-' + vid).show(); //add subscribe form to show
         if (recaptcha_enabled == '1') {
             instock_notifier.onloadcallback();
+        }
+         if(phone_field=='1') {
+            instock_notifier.initialize_phone();
         }
     },
     generate_v3_response: function () {
@@ -64,9 +87,25 @@ var instock_notifier = {
         var submit_button_obj = jQuery(this);
         var subscriber_name = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_name').val();
         var email_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_email').val();
+        //Customised for Phone Field
+        if(phone_field =='1') {
+        var subscriber_phone = iti.getNumber();//jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_phone').val();
+        phone_meta_data = iti.getSelectedCountryData();
+        if (!iti.isValidNumber()) {
+            
+            var errorCode = iti.getValidationError();
+            console.log(errorCode);
+            var errorMsg = phone_error[errorCode];
+            if (errorCode == -99) {
+                errorMsg = phone_error[0];
+            }
+            jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+            jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + errorMsg + "</div>");
+            return false;
+        }
+    }
         var product_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-product-id').val();
         var var_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwg-variation-id').val();
-
         if (subscriber_name == '') {
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
             jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyname + "</div>");
@@ -97,6 +136,8 @@ var instock_notifier = {
                 product_id: product_id,
                 variation_id: var_id,
                 subscriber_name: subscriber_name,
+                subscriber_phone: subscriber_phone,
+                subscriber_phone_meta: phone_meta_data,
                 user_email: email_id,
                 user_id: userid,
                 security: security,

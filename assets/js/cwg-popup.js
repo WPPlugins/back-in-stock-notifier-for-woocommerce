@@ -89,6 +89,7 @@ popup_notifier.init();
 
 jQuery(document).on('cwginstock_popup_open_callback', function () {
     instock_notifier.onloadcallback();
+    instock_notifier.initialize_phone();
 });
 
 jQuery(document).on('cwginstock_popup_close_callback', function () {

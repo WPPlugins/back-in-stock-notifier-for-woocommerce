@@ -5,14 +5,13 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed buyers when products back in stock
- * Version: 2.4.3
+ * Version: 2.5
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: back-in-stock-notifier-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 5.9
- *
+ * WC tested up to: 6.0
  * @package     cwginstocknotifier
  * @author      codewoogeek
  * @copyright   2021 CodeWooGeek LLC
@@ -40,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		 *
 		 * @var string Version
 		 */
-		public $version = '2.4.3';
+		public $version = '2.5';
 
 		/**
 		 * Instance variable
@@ -157,23 +156,32 @@ if (!class_exists('CWG_Instock_Notifier')) {
 			}
 			wp_register_script('cwginstock_js', CWGINSTOCK_PLUGINURL . 'assets/js/frontend-dev.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
 			wp_register_script('sweetalert2', CWGINSTOCK_PLUGINURL . 'assets/js/sweetalert2.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
-			wp_register_script('cwginstock_popup', CWGINSTOCK_PLUGINURL . 'assets/js/cwg-popup.js', array('jquery', 'jquery-blockui', 'sweetalert2'), $this->version, true);
+			wp_register_script('cwginstock_popup', CWGINSTOCK_PLUGINURL . 'assets/js/cwg-popup.min.js', array('jquery', 'jquery-blockui', 'sweetalert2'), $this->version, true);
 
 			wp_register_style('cwginstock_frontend_css', CWGINSTOCK_PLUGINURL . 'assets/css/frontend.min.css', array(), $this->version, false);
 			wp_register_style('cwginstock_bootstrap', CWGINSTOCK_PLUGINURL . 'assets/css/bootstrap.min.css', array(), $this->version, false);
-
 			$get_option = get_option('cwginstocksettings');
+
 			$check_visibility = isset($get_option['hide_form_guests']) && '' != $get_option['hide_form_guests'] && !is_user_logged_in() ? false : true;
 			if ($check_visibility) {
 				wp_enqueue_script('jquery');
 				wp_enqueue_script('jquery-blockui');
 				wp_enqueue_style('cwginstock_frontend_css');
 				wp_enqueue_style('cwginstock_bootstrap');
+				$phone_field_visibility = isset($get_option['show_phone_field']) && '' != $get_option['show_phone_field'] ? true : false;
+				if ($phone_field_visibility) {
+					wp_enqueue_style('cwginstock_phone_css', CWGINSTOCK_PLUGINURL . 'assets/css/intlTelInput.min.css', array(), $this->version, false);
+					wp_enqueue_script('cwginstock_phone_js', CWGINSTOCK_PLUGINURL . 'assets/js/intlTelInput.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
+				}
 				$get_empty_name = isset($get_option['empty_name_message']) && '' != $get_option['empty_name_message'] ? $get_option['empty_name_message'] : __('Name cannot be empty', 'back-in-stock-notifier-for-woocommerce');
 				$get_empty_msg = isset($get_option['empty_error_message']) && '' != $get_option['empty_error_message'] ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'back-in-stock-notifier-for-woocommerce');
 				$invalid_msg = isset($get_option['invalid_email_error']) && '' != $get_option['invalid_email_error'] ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'back-in-stock-notifier-for-woocommerce');
 				$form_submission_mode = isset($get_option['ajax_submission_via']) && ( 'wordpress_rest_api_route' == $get_option['ajax_submission_via'] ) ? true : false;
 				$is_popup = isset($get_option['mode']) && ( '2' == $get_option['mode'] ) ? 'yes' : 'no';
+				$empty_phone_message = isset($get_option['empty_phone_message']) ? $get_option['empty_phone_message'] : esc_html__('Phone Number cannot be empty', 'back-in-stock-notifier-for-woocommerce');
+				$invalid_phone_number = isset($get_option['invalid_phone_error']) ? $get_option['invalid_phone_error'] : esc_html__('Please enter valid Phone Number', 'back-in-stock-notifier-for-woocommerce');
+				$phone_number_too_short = isset($get_option['phone_number_too_short']) ? $get_option['phone_number_too_short'] : esc_html__('Phone Number too short', 'back-in-stock-notifier-for-woocommerce');
+				$phone_number_too_long = isset($get_option['phone_number_too_long']) ? $get_option['phone_number_too_long'] : esc_html__('Phone Number too long', 'back-in-stock-notifier-for-woocommerce');
 				$translation_array = apply_filters('cwginstock_localization_array', array(
 					'ajax_url' => $form_submission_mode ? rest_url() . 'back-in-stock/v1/subscriber/create/' : admin_url('admin-ajax.php'),
 					'default_ajax_url' => admin_url('admin-ajax.php'),
@@ -184,6 +192,9 @@ if (!class_exists('CWG_Instock_Notifier')) {
 					'empty_email' => $get_empty_msg,
 					'invalid_email' => $invalid_msg,
 					'is_popup' => $is_popup,
+					'phone_field' => $phone_field_visibility ? '1' : '2',
+					'phone_field_error' => array($invalid_phone_number, $invalid_phone_number, $phone_number_too_short, $phone_number_too_long, $invalid_phone_number),
+					'phone_utils_js' => $phone_field_visibility ? CWGINSTOCK_PLUGINURL . 'assets/js/utils.js' : '',
 				));
 				wp_localize_script('cwginstock_js', 'cwginstock', $translation_array);
 				wp_enqueue_script('cwginstock_js');
@@ -227,8 +238,8 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		}
 
 		public function add_screen_ids_to_woocommerce( $screen_ids) {
-			$screen_ids[] = 'edit-cwginstocknotifier';
-			$screen_ids[] = 'cwginstocknotifier_page_cwg-instock-mailer';
+			$extend_screen_ids = apply_filters('cwginstock_screen_ids', array('edit-cwginstocknotifier', 'cwginstocknotifier_page_cwg-instock-mailer'));
+			$screen_ids = array_merge($screen_ids, $extend_screen_ids);
 			return $screen_ids;
 		}
 

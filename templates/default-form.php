@@ -5,6 +5,7 @@
 				<?php
 				$form_title = esc_html__('Email when stock available', 'back-in-stock-notifier-for-woocommerce');
 				esc_html_e(isset($get_option['form_title']) && '' != $get_option['form_title'] ? $instock_api->sanitize_text_field($get_option['form_title']) : $form_title);
+				
 				?>
 			</h4>
 		</div>
@@ -18,11 +19,16 @@
 						<?php } ?>
 						<div class="form-group center-block">
 							<?php if ($name_field_visibility) { ?>
-								<input type="text" style="width:100%; text-align:center;" class="cwgstock_name" name="cwgstock_name" placeholder="<?php esc_html_e( $instock_api->sanitize_text_field($name_placeholder)); ?>" value="<?php esc_html_e( $subscriber_name); ?>" />
+								<input type="text" style="width:100%; text-align:center;" class="cwgstock_name" name="cwgstock_name" placeholder="<?php esc_html_e($instock_api->sanitize_text_field($name_placeholder)); ?>" value="<?php esc_html_e($subscriber_name); ?>" />
 							<?php } ?>
-							<input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php esc_html_e( $instock_api->sanitize_text_field($placeholder)); ?>" value="<?php esc_html_e( $email); ?>" />
+							<input type="email" style="width:100%; text-align:center;" class="cwgstock_email" name="cwgstock_email" placeholder="<?php esc_html_e($instock_api->sanitize_text_field($placeholder)); ?>" value="<?php esc_html_e($email); ?>" />
+							<?php if ($phone_field_visibility) { ?>
+								<input type="tel" class="cwgstock_phone" name="cwgstock_phone"/>
+							<?php } ?>
 						</div>
 						<?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
+						<input type="hidden" class="cwg-phone-number" name="cwg-phone-number" value=""/>
+						<input type="hidden" class="cwg-phone-number-meta" name="cwg-phone-number-meta" value=""/>
 						<input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo intval($product_id); ?>"/>
 						<input type="hidden" class="cwg-variation-id" name="cwg-variation-id" value="<?php echo intval($variation_id); ?>"/>
 						<input type="hidden" class="cwg-security" name="cwg-security" value="<?php esc_html_e($security); ?>"/>
@@ -38,14 +44,14 @@
 						</div>
 					</div>
 				</div>
-			<?php 
-						} 
-						
-						do_action('cwginstock_after_submit_button', $product_id, $variation_id );
+				<?php
+						}
+
+			do_action('cwginstock_after_submit_button', $product_id, $variation_id);
 						?>
-									  
+
 			<!-- End ROW -->
-					   
+
 		</div>
 	</div>
 </section>

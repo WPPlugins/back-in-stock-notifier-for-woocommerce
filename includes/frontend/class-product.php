@@ -29,7 +29,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			add_action('woocommerce_after_shop_loop_item', array($this, 'display_popup_button_in_catalog_page'), 999);
 			//WPC Variation Radio Button Plugin Compatible for variation
 			add_filter('woovr_variation_availability', array($this, 'display_subscribe_form_in_wpcradiobutton'), 10, 2);
-			add_action('woocommerce_event_ticket_manager_add_to_cart', array($this, 'display_in_simple_product'), 31);	
+			add_action('woocommerce_event_ticket_manager_add_to_cart', array($this, 'display_in_simple_product'), 31);
 		}
 
 		public function display_in_simple_product() {
@@ -78,7 +78,6 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
 			$check_guest_visibility = isset($get_option['hide_form_guests']) && '' != $get_option['hide_form_guests'] && !is_user_logged_in() ? false : true;
 			$check_member_visibility = isset($get_option['hide_form_members']) && '' != $get_option['hide_form_members'] && is_user_logged_in() ? false : true;
-			$name_field_visibility = isset($get_option['hide_name_field']) && '' != $get_option['hide_name_field'] ? false : true;
 			$product_id = $product->get_id();
 			$variation_class = '';
 			if ($variation) {
@@ -115,6 +114,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			$check_guest_visibility = isset($get_option['hide_form_guests']) && '' != $get_option['hide_form_guests'] && !is_user_logged_in() ? false : true;
 			$check_member_visibility = isset($get_option['hide_form_members']) && '' != $get_option['hide_form_members'] && is_user_logged_in() ? false : true;
 			$name_field_visibility = isset($get_option['hide_name_field']) && '' != $get_option['hide_name_field'] ? false : true;
+			$phone_field_visibility = isset($get_option['show_phone_field']) && '' != $get_option['show_phone_field'] ? true : false;
 			$product_id = $product->get_id();
 			$variation_class = '';
 			if ($variation) {
@@ -136,9 +136,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			$email = is_user_logged_in() ? $instock_api->get_user_email(get_current_user_id()) : '';
 			$subscriber_name = is_user_logged_in() ? $instock_api->get_name(get_current_user_id()) : '';
 			$subscriber_name = trim($subscriber_name) != '' ? $subscriber_name : '';
+			$subscriber_phone = '';
 
 
-			$args = array('variation_class' => $variation_class, 'get_option' => $get_option, 'instock_api' => $instock_api, 'name_field_visibility' => $name_field_visibility, 'product_id' => $product_id, 'variation_id' => $variation_id, 'security' => $security, 'name_placeholder' => $name_placeholder, 'placeholder' => $placeholder, 'subscriber_name' => $subscriber_name, 'email' => $email, 'button_label' => $button_label);
+
+			$args = array('variation_class' => $variation_class, 'get_option' => $get_option, 'instock_api' => $instock_api, 'name_field_visibility' => $name_field_visibility, 'phone_field_visibility' => $phone_field_visibility, 'product_id' => $product_id, 'variation_id' => $variation_id, 'security' => $security, 'name_placeholder' => $name_placeholder, 'placeholder' => $placeholder, 'subscriber_name' => $subscriber_name, 'email' => $email, 'subscriber_phone' => $subscriber_phone, 'button_label' => $button_label);
 			$template = new CWG_Template('default-form.php', $args);
 			$template->get_template();
 
@@ -295,7 +297,6 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
 				$check_guest_visibility = isset($get_option['hide_form_guests']) && '' != $get_option['hide_form_guests'] && !is_user_logged_in() ? false : true;
 				$check_member_visibility = isset($get_option['hide_form_members']) && '' != $get_option['hide_form_members'] && is_user_logged_in() ? false : true;
-				$name_field_visibility = isset($get_option['hide_name_field']) && '' != $get_option['hide_name_field'] ? false : true;
 				$product_id = $product->get_id();
 				$variation_class = '';
 				if ($variation) {
