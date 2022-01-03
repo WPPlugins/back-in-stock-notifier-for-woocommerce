@@ -5,7 +5,6 @@
 				<?php
 				$form_title = esc_html__('Email when stock available', 'back-in-stock-notifier-for-woocommerce');
 				esc_html_e(isset($get_option['form_title']) && '' != $get_option['form_title'] ? $instock_api->sanitize_text_field($get_option['form_title']) : $form_title);
-				
 				?>
 			</h4>
 		</div>
@@ -44,10 +43,10 @@
 						</div>
 					</div>
 				</div>
-				<?php
+							<?php
 						}
 
-			do_action('cwginstock_after_submit_button', $product_id, $variation_id);
+						do_action('cwginstock_after_submit_button', $product_id, $variation_id);
 						?>
 
 			<!-- End ROW -->

@@ -9,7 +9,6 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 
 		public function __construct() {
 			add_action('admin_menu', array($this, 'add_settings_menu'), 999);
-			// add_filter('woocommerce_screen_ids', array($this, 'manage_screen_ids'));
 		}
 
 		public function add_settings_menu() {
@@ -59,9 +58,9 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 						Handy Price for each Add-on - Just $5.00 (limited period) only
 					</li>
 				</ol>
-								
-								<h3>Add-on Price Change from 15th January 2022</h3>
-								<p> We're planned to increase our add-on price from $5.00 to $10.00 on coming 15th January 2022. People whoever purchased already need not to pay extra amount, as this applicable only to the new buyers.</p>
+
+				<h3>Add-on Price Change from 15th January 2022</h3>
+				<p> We're planned to increase our add-on price from $5.00 to $10.00 on coming 15th January 2022. People whoever purchased already need not to pay extra amount, as this applicable only to the new buyers.</p>
 				<?php
 				$i = 1;
 				foreach ($array_of_extensions as $name => $url) {
@@ -76,15 +75,14 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 									<?php esc_html_e($name); ?>
 								</span>
 								<?php if ('' != $url) { ?>
-									<?php 
-									if (1 == $i) { 
-										$price_tag ='$20.00';
-															
+									<?php
+									if (1 == $i) {
+										$price_tag = '$20.00';
 									} else {
-																			$price_tag ='$5.00';
-									} 
+										$price_tag = '$5.00';
+									}
 									?>
-															<span class="pricetag"><?php echo $price_tag; ?></span>
+									<span class="pricetag"><?php echo do_shortcode($price_tag); ?></span>
 									<span class="cwg-addon-bottom" style="font-weight:bold;">
 
 										<?php
@@ -107,15 +105,6 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 				<div class="clear"></div>
 			</div>
 			<?php
-		}
-
-		public function manage_screen_ids( $screen_ids) {
-			$get_current_screen = get_current_screen();
-			$screen = $get_current_screen->id;
-			if ('cwginstocknotifier_page_cwg-instock-extensions' == $screen) {
-				$screen_ids[] = $screen;
-			}
-			return $screen_ids;
 		}
 
 	}

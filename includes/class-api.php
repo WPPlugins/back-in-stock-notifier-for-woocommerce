@@ -304,6 +304,9 @@ if (!class_exists('CWG_Instock_API')) {
 		}
 
 		public function post_data_validation( $post) {
+			if (isset($post['dataobj']['phone_field_error'])) {
+				unset($post['dataobj']['phone_field_error']);
+			}
 
 			$post_data = array();
 			if (is_array($post) && !empty($post)) {
@@ -321,6 +324,7 @@ if (!class_exists('CWG_Instock_API')) {
 		}
 
 		public function format_field( $key, $value) {
+
 			$list_of_fields = array(
 				'product_id' => intval(sanitize_text_field($value)),
 				'variation_id' => intval(sanitize_text_field($value)),

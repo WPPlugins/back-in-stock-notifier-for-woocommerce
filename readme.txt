@@ -55,6 +55,9 @@ We designed this plugin to overcome this situation by sending a mail in a backgr
  	<li><strong>ADD-ON $5.00: Export Waitlist as CSV file</strong>.</li>
 	<li><strong>ADD-ON $5.00: Mailchimp Sync</strong>.</li>
 	<li><strong>ADD-ON $5.00: Track Sales</strong>.</li>
+        <li><strong>ADD-ON $5.00: Polylang</strong>.</li>
+        <li><strong>ADD-ON $5.00: Edit Subscribers</strong>.</li>
+        <li><strong>ADD-ON $5.00: Import CSV</strong>.</li>
  	<li>Notification Mails are <strong>highly customizable</strong>.</li>
  	<li><strong>Works out of the box</strong>.</li>
  	<li><strong>Simple and Easy to use</strong>.</li>
@@ -65,7 +68,7 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
 
 <strong>Listed Extensions</strong> is not <strong>mandatory to use</strong> but <strong>we recommend</strong> to <strong>buy all this extensions. </strong>
 <ol>
-    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/wpml/"><strong>WPML - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+ <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/wpml/"><strong>WPML - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/"><strong>Unsubscribe - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/doubleoptin/"><strong>Double Opt-In - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/"><strong>Ban Emails - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
@@ -73,6 +76,9 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/"><strong>Custom CSS - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/mailchimp/"><strong>Mailchimp - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/track-sales/"><strong>Track Sales - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/polylang/"><strong>Polylang - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/import-csv/"><strong>Import CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/edit-subscribers/"><strong>Edit Subscribers - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/"><strong>Bundle Add-ons(All Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong></a></li>
     <li><a href="https://codewoogeek.online/product-category/back-in-stock-notifier/"><strong>and more coming soon</strong></a></li>
 </ol>
@@ -110,9 +116,21 @@ What if you want to sync your subscriber lists to mailchimp, using this add-on y
 
 Track Sales is an add-on for Back In Stock Notifier. Using this Add-on you can track the subscribers who purchase product through our back in stock email.
 
-[<strong>Bundle Add-ons(All 8 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
+[<strong>Polylang - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/polylang/)
 
-Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(8 Add-ons x 5$ = 40$) which is only $20 for all eight add-ons + any new add-ons(future), this will also has unlimited license with premium support.
+Polylang is an add-on for Back In Stock Notifier which support sending mail(both success subscription and back in stock email) based on user chosen language.
+
+[<strong>Import CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/import-csv/)
+
+Import CSV add-on is for Back In Stock Notifier plugin, using this add-on you can import subscribers via CSV file. This add-on will be helpful when you want to move/clone other platform subscribers into our platform. For a streamlined import we highly suggest you to import 500 entries for a single csv file.
+
+[<strong>Edit Subscribers - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $5.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier/edit-subscribers/)
+
+Edit Subscribers is an add-on for Back In Stock Notifier - Using this add-on admin can edit already subscribed user entries without any hassle. Let say you found that entries of subscriptions contain wrong information which you want to correct it, with this add-on you can able to achieve that easily.
+
+[<strong>Bundle Add-ons(All 11 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $20.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
+
+Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(11 Add-ons x 5$ = 55$) which is only $20 for all eight add-ons + any new add-ons(future), this will also has unlimited license with premium support.
 
 
 == Something Went Wrong Error ==
@@ -225,6 +243,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.5.1 on 19th December 2021
+Fix: Unable to Subscribe Product(s) after 2.5 update
+
 Version 2.5 on 18th December 2021
 New: Phone Number field for Subscribe Form
 Dev: Filter added for to extend/modify screen_ids
