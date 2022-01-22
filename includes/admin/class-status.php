@@ -9,6 +9,7 @@ if (!class_exists('CWG_Instock_Status')) {
 
 		public function __construct() {
 			add_action('admin_menu', array($this, 'add_settings_menu'));
+			add_action('admin_head', array($this, 'hide_notice'));
 			add_action('wp_ajax_cwginstock_test_email', array($this, 'test_email_callback'));
 		}
 
@@ -153,6 +154,7 @@ if (!class_exists('CWG_Instock_Status')) {
 
 							if (is_array($active_addons) && !empty($active_addons)) {
 								$i = 1;
+
 								foreach ($active_addons as $add_on => $add_on_name) {
 									if (class_exists($add_on)) {
 										?>
@@ -170,6 +172,38 @@ if (!class_exists('CWG_Instock_Status')) {
 			</table>
 
 			<?php
+		}
+
+		public function hide_notice() {
+			$active_addons = apply_filters('cwginstock_addon_list', array(
+				'CWG_Instock_Mailchimp' => 'Mailchimp Add-on',
+				'CWG_Instock_Notifier_Custom_CSS' => 'Custom CSS Add-on',
+				'CWG_Instock_Notifier_Unsubscribe' => 'Unsubscribe Add-on',
+				'CWG_Instock_Notifier_WPML' => 'WPML Add-on',
+				'CWG_Doubleopt_in' => 'Double Opt-In Add-on',
+				'CWG_Instock_Notifier_Export_CSV' => 'Export CSV Add-on',
+				'CWG_Instock_Notifier_Ban_Emails' => 'Ban Email Add-on',
+				'CWG_Instock_Notifier_Track_Sales' => 'Track Sales',
+				'CWG_Instock_Import_CSV' => 'Import CSV',
+				'CWG_Instock_Notifier_Edit_Subscribers' => 'Edit Subscribers',
+				'CWG_Instock_Notifier_Polylang' => 'Polylang'
+			));
+			$is_active = false;
+
+			foreach ($active_addons as $each_addon_class => $addon_name) {
+				if (class_exists($each_addon_class)) {
+					$is_active = true;
+				}
+			}
+			if ($is_active) {
+				?>
+				<style type='text/css'>
+					.cwg_marketing_notice {
+						display:none;
+					}
+				</style>
+				<?php
+			}
 		}
 
 		public function test_email_callback() {

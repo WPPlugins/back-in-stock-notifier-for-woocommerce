@@ -20,7 +20,7 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 		}
 
 		public function display_as_html() {
-			$array_of_extensions = array(
+			$array_of_extensions = apply_filters('cwginstock_addon_list_with_link', array(
 				'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/',
 				'WPML - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/wpml/',
 				'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/',
@@ -34,7 +34,7 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 				'Edit Subscribers - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/edit-subscribers/',
 				'PolyLang - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/polylang/',
 				'More Addons coming soon' => '',
-			);
+			));
 			?>
 			<div class="wrap cwg-addon-wrap">
 				<h1>

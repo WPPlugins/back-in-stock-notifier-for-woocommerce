@@ -171,9 +171,9 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			if (( is_array($selected_products) && !empty($selected_products) ) && '' != $product_visibility_mode) {
 				if ($variation_id > 0) {
 					//$product_visibility_mode 1 is for show and 2 is for hide
-					if ('1' == $product_visibility_mode && !in_array($variation_id, $selected_products)) {
+					if ('1' == $product_visibility_mode && ( !in_array($variation_id, $selected_products) && !in_array($product_id, $selected_products) )) {
 						return false;
-					} elseif ('2' == $product_visibility_mode && in_array($variation_id, $selected_products)) {
+					} elseif ('2' == $product_visibility_mode && ( in_array($product_id, $selected_products) || in_array($variation_id, $selected_products) )) {
 						return false;
 					}
 				} else {
@@ -242,13 +242,14 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 		}
 
 		public function display_out_of_stock_products_in_variable( $value) {
+			global $wp_query;
 			$option = get_option('cwginstocksettings');
 			$ignore_wc_visibility = isset($option['ignore_wc_visibility']) && '1' == $option['ignore_wc_visibility'] ? true : false;
 			if (!class_exists('WooCommerce')) {
 				//to avoid fatal error is_product conflict with other plugins like boost sales etc
 				return $value;
 			}
-			if (is_product() && $ignore_wc_visibility) {
+			if ($wp_query && !is_admin() && $ignore_wc_visibility && is_product()) {
 				//remove restriction only on single product page and followed by our settings page
 				return 'no';
 			}

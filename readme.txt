@@ -243,6 +243,14 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 2.6 on 03rd January 2022
+New: Auto Delete Subscribers
+New: Phone Field optional
+New: Shortcode for phone number
+Tweak: Visibility apply for entire variation when variable product selected
+Fix: is_singular php error
+Fix: Add to cart url issue
+
 Version 2.5.1 on 19th December 2021
 Fix: Unable to Subscribe Product(s) after 2.5 update
 

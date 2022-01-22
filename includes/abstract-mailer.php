@@ -46,10 +46,11 @@ abstract class CWG_Instock_Mailer {
 		$only_product_sku = $obj->get_product_sku($this->subscriber_id);
 		$product_image = $obj->get_product_image($this->subscriber_id);
 		$subscriber_name = $obj->get_subscriber_name($this->subscriber_id);
+		$subscriber_phone = $obj->get_subscriber_phone($this->subscriber_id);
 		$cart_url = $obj->get_cart_link($this->subscriber_id); //esc_url_raw(add_query_arg('add-to-cart', $pid, get_permalink(wc_get_page_id('cart'))));
 		$blogname = get_bloginfo('name');
-		$find_array = array('{product_name}', '{product_id}', '{product_link}', '{shopname}', '{email_id}', '{subscriber_email}', '{cart_link}', '{only_product_name}', '{only_product_sku}', '{product_image}', '{subscriber_name}');
-		$replace_array = array(strip_tags($product_name), $pid, $product_link, $blogname, $this->email, $this->email, $cart_url, $only_product_name, $only_product_sku, $product_image, $subscriber_name);
+		$find_array = array('{product_name}', '{product_id}', '{product_link}', '{shopname}', '{email_id}', '{subscriber_email}', '{cart_link}', '{only_product_name}', '{only_product_sku}', '{product_image}', '{subscriber_name}', '{subscriber_phone}');
+		$replace_array = array(strip_tags($product_name), $pid, $product_link, $blogname, $this->email, $this->email, $cart_url, $only_product_name, $only_product_sku, $product_image, $subscriber_name, $subscriber_phone);
 		$formatted_content = str_replace($find_array, $replace_array, $content);
 		return apply_filters('cwginstock_replace_shortcode', $formatted_content, $this->subscriber_id);
 	}

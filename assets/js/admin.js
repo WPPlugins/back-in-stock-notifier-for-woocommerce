@@ -86,7 +86,26 @@ jQuery(function ($) {
             jQuery(this).selectWoo(select2_args).addClass('enhanced');
         });
     }).trigger('wc-enhanced-select-init');
+    //Phone field check
+    var show_hide_phone_field = {
+        init: function () {
+            var ele = '.show_phone_field';
+            show_hide_phone_field.show_hide(ele);
+            jQuery(document).on('click', '.show_phone_field', function () {
+                var element = this;
+                show_hide_phone_field.show_hide(element);
+            });
 
+        },
+        show_hide: function (element) {
+            if (jQuery(element).is(':checked')) {
+                jQuery('.phone_field_optional').parent().parent().show();
+            } else {
+                jQuery('.phone_field_optional').parent().parent().hide();
+            }
+        }
+    }
+    show_hide_phone_field.init();
 
     //show/hide recaptcha settings fields as per the version
     var instock_notifier_recaptcha = {
@@ -124,6 +143,10 @@ jQuery(function ($) {
             }
         },
     };
+
+
+
+
     jQuery(function ($) {
         $("#submitForm").click(function (e) {
             e.preventDefault();

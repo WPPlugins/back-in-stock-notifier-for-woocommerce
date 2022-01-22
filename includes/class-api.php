@@ -284,10 +284,16 @@ if (!class_exists('CWG_Instock_API')) {
 			if ($pid) {
 				$object = wc_get_product($pid);
 				if ($object) {
-					if ($object->is_type('variation')) {
-						$url = $object->add_to_cart_url();
-					} else {
-						$url = esc_url_raw(add_query_arg(array('add-to-cart' => $pid), $object->add_to_cart_url()));
+					$url = $object->add_to_cart_url();
+					if (filter_var($url, FILTER_VALIDATE_URL) === false) {
+						$get_permalink = $object->get_permalink();
+						if ($object->is_type('variation')) {
+							$get_parent_id = $object->get_parent_id();
+							$query_arg = array('variation_id' => $pid, 'add-to-cart' => $get_parent_id);
+						} else {
+							$query_arg = array('add-to-cart' => $pid);
+						}
+						$url = esc_url_raw(add_query_arg($query_arg, $get_permalink));
 					}
 				}
 			}

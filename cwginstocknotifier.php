@@ -4,8 +4,8 @@
  *
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
- * Description: Notify subscribed buyers when products back in stock
- * Version: 2.5.1
+ * Description: Notify subscribed users when products back in stock
+ * Version: 2.6
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: back-in-stock-notifier-for-woocommerce
@@ -14,7 +14,7 @@
  * WC tested up to: 6.0
  * @package     cwginstocknotifier
  * @author      codewoogeek
- * @copyright   2021 CodeWooGeek LLC
+ * @copyright   2022 CodeWooGeek LLC
  * @license     GPL-3.0+
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * @icons used from https://www.flaticon.com/authors/roundicons
@@ -39,7 +39,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		 *
 		 * @var string Version
 		 */
-		public $version = '2.5.1';
+		public $version = '2.6';
 
 		/**
 		 * Instance variable
@@ -124,6 +124,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 			include('includes/admin/class-status.php');
 			include('includes/class-test-mail.php');
 			include('includes/class-stock-third-party.php');
+			include('includes/class-auto-delete.php');
 		}
 
 		public function initialize() {
@@ -173,6 +174,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 					wp_enqueue_style('cwginstock_phone_css', CWGINSTOCK_PLUGINURL . 'assets/css/intlTelInput.min.css', array(), $this->version, false);
 					wp_enqueue_script('cwginstock_phone_js', CWGINSTOCK_PLUGINURL . 'assets/js/intlTelInput.min.js', array('jquery', 'jquery-blockui'), $this->version, true);
 				}
+								$phone_field_optional = isset($get_option['phone_field_optional']) && '' != $get_option['phone_field_optional'] ? true : false;
 				$get_empty_name = isset($get_option['empty_name_message']) && '' != $get_option['empty_name_message'] ? $get_option['empty_name_message'] : __('Name cannot be empty', 'back-in-stock-notifier-for-woocommerce');
 				$get_empty_msg = isset($get_option['empty_error_message']) && '' != $get_option['empty_error_message'] ? $get_option['empty_error_message'] : __('Email Address cannot be empty', 'back-in-stock-notifier-for-woocommerce');
 				$invalid_msg = isset($get_option['invalid_email_error']) && '' != $get_option['invalid_email_error'] ? $get_option['invalid_email_error'] : __('Please Enter Valid Email Address', 'back-in-stock-notifier-for-woocommerce');
@@ -195,6 +197,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 					'phone_field' => $phone_field_visibility ? '1' : '2',
 					'phone_field_error' => array($invalid_phone_number, $invalid_phone_number, $phone_number_too_short, $phone_number_too_long, $invalid_phone_number),
 					'phone_utils_js' => $phone_field_visibility ? CWGINSTOCK_PLUGINURL . 'assets/js/utils.js' : '',
+										'is_phone_field_optional' => $phone_field_optional ? '1' : '2',
 				));
 				wp_localize_script('cwginstock_js', 'cwginstock', $translation_array);
 				wp_enqueue_script('cwginstock_js');

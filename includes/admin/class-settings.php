@@ -25,7 +25,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			<form action='options.php' method='post' id="cwginstocknotifier_settings">
 
 				<h1><?php esc_html_e('Back In Stock Notifier for WooCommerce Settings', 'cwginstocknotifier'); ?></h1>
-				<div class="notice">
+				<div class="notice cwg_marketing_notice">
 					<p>Browse our <a href="https://codewoogeek.online/product-category/back-in-stock-notifier/" target="_blank"><strong>Back In Stock Notifier Add-ons</strong></a> which cost you only <strong>$5.00(It help us to keep support this plugin) - Unlimited Site License and No Monthly Subscription</strong></p>
 				</div>
 				<?php
@@ -52,6 +52,8 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_section('cwginstock_section_visibility', __('Visibility Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'visibility_section_heading'), 'cwginstocknotifier_settings');
 			add_settings_field('cwginstock_hide_name', __('Hide Name', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_name_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_show_phone', __('Show Phone', 'back-in-stock-notifier-for-woocommerce'), array($this, 'show_phone_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+
+			add_settings_field('cwginstock_show_phone_optional', __('Phone field optional', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_field_optional'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			// since version 1.7
 			add_settings_field('cwginstock_visibility_member', __('Hide Subscribe Form for Members', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_member'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
@@ -170,8 +172,16 @@ if (!class_exists('CWG_Instock_Settings')) {
 		public function show_phone_field() {
 			$options = get_option('cwginstocksettings');
 			?>
-			<input type='checkbox' name='cwginstocksettings[show_phone_field]' <?php isset($options['show_phone_field']) ? checked($options['show_phone_field'], 1) : ''; ?> value="1"/>
+			<input type='checkbox' class='show_phone_field' name='cwginstocksettings[show_phone_field]'<?php isset($options['show_phone_field']) ? checked($options['show_phone_field'], 1) : ''; ?> value="1"/>
 			<p><i><?php esc_html_e('Show phone field in Subscribe Form', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+			<?php
+		}
+
+		public function phone_field_optional() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input type='checkbox' class ='phone_field_optional' name='cwginstocksettings[phone_field_optional]' <?php isset($options['phone_field_optional']) ? checked($options['phone_field_optional'], 1) : ''; ?> value="1"/>
+			<p><i><?php esc_html_e('Enable this option to make phone field as optional', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
 			<?php
 		}
 
@@ -368,7 +378,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 		public function mail_settings_heading() {
 			esc_html_e('Customize Email Message and its corresponding settings', 'back-in-stock-notifier-for-woocommerce');
 			echo '<br> Available Shortcodes to be used for subject and message <br>';
-			echo '<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {subscriber_name}, {cart_link}, {only_product_name}, {only_product_sku}, {product_image}</strong>';
+			echo '<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {subscriber_name}, {subscriber_phone}, {cart_link}, {only_product_name}, {only_product_sku}, {product_image}</strong>';
 			echo '<br> If you want to show the image with specified size then you can try something like this one <strong>{product_image=thumbnail}</strong>, (you can pass parameter like <strong>thumbnail/medium/large</strong>) it also accept any custom width and height by pass something like this one <strong>{product_image=100x100}</strong> (widthxheight)';
 			echo "<br> <strong> When you use {product_link} or {cart_link} make sure you add anchor tag(some email client shows as plain text instead of hyperlink) <pre>&lt;a href='{product_link}'&gt;{product_name}&lt;/a&gt; </pre><pre>&lt;a href='{cart_link}'&gt;{cart_link}&lt;/a&gt;</pre> </strong>";
 		}
@@ -421,7 +431,6 @@ if (!class_exists('CWG_Instock_Settings')) {
 			?>
 			<input type='checkbox' name='cwginstocksettings[enable_instock_mail_for_product_status]' <?php isset($options['enable_instock_mail_for_product_status']) ? checked($options['enable_instock_mail_for_product_status'], 1) : ''; ?> value="1"/>
 			<p><i><?php esc_html_e('By enble this option, instock email will be send to the published product. Status with private/draft product status will not be considered.', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
-
 			<?php
 		}
 
