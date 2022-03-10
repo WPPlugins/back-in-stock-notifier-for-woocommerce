@@ -100,12 +100,15 @@ jQuery(function ($) {
         show_hide: function (element) {
             if (jQuery(element).is(':checked')) {
                 jQuery('.phone_field_optional').parent().parent().show();
+                jQuery('.cwg_default_country').parent().parent().show();
             } else {
                 jQuery('.phone_field_optional').parent().parent().hide();
+                jQuery('.cwg_default_country').parent().parent().hide();
             }
         }
     }
     show_hide_phone_field.init();
+
 
     //show/hide recaptcha settings fields as per the version
     var instock_notifier_recaptcha = {

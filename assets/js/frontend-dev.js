@@ -1,5 +1,4 @@
 "use strict";
-
 var ajaxurl = cwginstock.ajax_url;
 var security_error = cwginstock.security_error;
 var userid = cwginstock.user_id;
@@ -22,6 +21,8 @@ var subscriber_phone = '';
 var phone_meta_data = '';
 var phone_error = cwginstock.phone_field_error;
 var is_phone_field_optional = cwginstock.is_phone_field_optional;
+var default_country_code = cwginstock.default_country_code;
+
 function cwginstock_recaptcha_callback(response) {
     document.getElementsByClassName("cwgstock_button")[0].disabled = false;
     if (recaptcha_verify_enabled == '1' && recaptcha_secret_present == 'yes') {
@@ -50,10 +51,10 @@ var instock_notifier = {
                 autoHideDialCode: false,
                 separateDialCode: true,
                 utilsScript: cwginstock.phone_utils_js,
+                initialCountry: default_country_code,
             });
         }
     },
-
     perform_upon_show_variation: function (event, variation) {
         var vid = variation.variation_id;
         jQuery('.cwginstock-subscribe-form').hide(); //remove existing form

@@ -26,7 +26,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 
 				<h1><?php esc_html_e('Back In Stock Notifier for WooCommerce Settings', 'cwginstocknotifier'); ?></h1>
 				<div class="notice cwg_marketing_notice">
-					<p>Browse our <a href="https://codewoogeek.online/product-category/back-in-stock-notifier/" target="_blank"><strong>Back In Stock Notifier Add-ons</strong></a> which cost you only <strong>$5.00(It help us to keep support this plugin) - Unlimited Site License and No Monthly Subscription</strong></p>
+					<p>Browse our <a href="https://codewoogeek.online/product-category/back-in-stock-notifier/" target="_blank"><strong>Back In Stock Notifier Add-ons</strong></a> which cost you only <strong>$10.00(It help us to keep support this plugin) - Unlimited Site License and No Monthly Subscription</strong></p>
 				</div>
 				<?php
 				settings_fields('cwginstocknotifier_settings');
@@ -51,9 +51,11 @@ if (!class_exists('CWG_Instock_Settings')) {
 
 			add_settings_section('cwginstock_section_visibility', __('Visibility Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'visibility_section_heading'), 'cwginstocknotifier_settings');
 			add_settings_field('cwginstock_hide_name', __('Hide Name', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_name_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+			//phone
 			add_settings_field('cwginstock_show_phone', __('Show Phone', 'back-in-stock-notifier-for-woocommerce'), array($this, 'show_phone_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
-
 			add_settings_field('cwginstock_show_phone_optional', __('Phone field optional', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_field_optional'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+			add_settings_field('cwginstock_phone_default_country', __('Default Country for Phone Field', 'back-in-stock-notifier-for-woocommerce'), array($this, 'default_country'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+
 			add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			// since version 1.7
 			add_settings_field('cwginstock_visibility_member', __('Hide Subscribe Form for Members', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_member'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
@@ -182,6 +184,26 @@ if (!class_exists('CWG_Instock_Settings')) {
 			?>
 			<input type='checkbox' class ='phone_field_optional' name='cwginstocksettings[phone_field_optional]' <?php isset($options['phone_field_optional']) ? checked($options['phone_field_optional'], 1) : ''; ?> value="1"/>
 			<p><i><?php esc_html_e('Enable this option to make phone field as optional', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+			<?php
+		}
+
+		public function default_country() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<select name='cwginstocksettings[default_country]'class='cwg_default_country'>
+				<option value=''>Select Default Country</option>
+				<?php
+				$countries_obj = new WC_Countries();
+				if ($countries_obj) {
+					$countries = $countries_obj->__get('countries');
+					foreach ($countries as $each_country => $country_name) {
+						?>
+						<option value='<?php esc_html_e($each_country); ?>' <?php echo isset($options['default_country']) && $each_country == $options['default_country'] ? 'selected=selected' : ''; ?>><?php esc_html_e($country_name, 'back-in-stock-notifier-for-woocommerce'); ?></option>
+						<?php
+					}
+				}
+				?>
+			</select>
 			<?php
 		}
 
@@ -467,7 +489,6 @@ if (!class_exists('CWG_Instock_Settings')) {
 			<select name="cwginstocksettings[bgp_engine]" style="width:400px;">
 				<option value="wcbgp" <?php echo isset($options['bgp_engine']) && 'wcbgp' == $options['bgp_engine'] ? 'selected=selected' : ''; ?>><?php esc_html_e('WooCommerce Background Process', 'back-in-stock-notifier-for-woocommerce'); ?></option>
 				<option value="wpbgp" <?php echo isset($options['bgp_engine']) && 'wpbgp' == $options['bgp_engine'] ? 'selected=selected' : ''; ?>><?php esc_html_e('Default Background Process', 'back-in-stock-notifier-for-woocommerce'); ?></option>
-
 			</select>
 			<?php
 		}

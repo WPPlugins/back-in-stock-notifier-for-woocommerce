@@ -106,9 +106,7 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 		public function recaptcha_site_key() {
 			$options = get_option('cwginstocksettings');
 			?>
-
 			<input type='text' class="cwg_instock_recaptcha_v2" style='width: 400px;' name='cwginstocksettings[recaptcha_site_key]' value='<?php echo wp_kses_post(isset($options['recaptcha_site_key']) ? $options['recaptcha_site_key'] : ''); ?>'/>
-
 			<?php
 		}
 
