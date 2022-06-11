@@ -1,15 +1,15 @@
-# Copyright (C) 2021 codewoogeek
+# Copyright (C) 2022 codewoogeek
 # This file is distributed under the same license as the Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro 2.5\n"
+"Project-Id-Version: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro 2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/back-in-stock-notifier-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-12-18T15:14:53+05:30\n"
+"POT-Creation-Date: 2022-03-10T15:04:11+05:30\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: back-in-stock-notifier-for-woocommerce\n"
@@ -23,7 +23,7 @@ msgid "https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/"
 msgstr ""
 
 #. Description of the plugin
-msgid "Notify subscribed buyers when products back in stock"
+msgid "Notify subscribed users when products back in stock"
 msgstr ""
 
 #. Author of the plugin
@@ -34,39 +34,39 @@ msgstr ""
 msgid "https://codewoogeek.online"
 msgstr ""
 
-#: cwginstocknotifier.php:179
-#: includes/admin/class-settings.php:324
+#: cwginstocknotifier.php:178
+#: includes/admin/class-settings.php:356
 msgid "Name cannot be empty"
 msgstr ""
 
-#: cwginstocknotifier.php:180
+#: cwginstocknotifier.php:179
 msgid "Email Address cannot be empty"
 msgstr ""
 
-#: cwginstocknotifier.php:181
+#: cwginstocknotifier.php:180
 msgid "Please Enter Valid Email Address"
 msgstr ""
 
-#: cwginstocknotifier.php:184
+#: cwginstocknotifier.php:183
 msgid "Phone Number cannot be empty"
 msgstr ""
 
-#: cwginstocknotifier.php:185
-#: includes/admin/class-settings.php:346
+#: cwginstocknotifier.php:184
+#: includes/admin/class-settings.php:378
 msgid "Please enter valid Phone Number"
 msgstr ""
 
-#: cwginstocknotifier.php:186
-#: includes/admin/class-settings.php:354
+#: cwginstocknotifier.php:185
+#: includes/admin/class-settings.php:386
 msgid "Phone Number too short"
 msgstr ""
 
-#: cwginstocknotifier.php:187
-#: includes/admin/class-settings.php:362
+#: cwginstocknotifier.php:186
+#: includes/admin/class-settings.php:394
 msgid "Phone Number too long"
 msgstr ""
 
-#: includes/admin/class-extra.php:16
+#: includes/admin/class-extra.php:15
 msgid "Add-ons"
 msgstr ""
 
@@ -325,312 +325,324 @@ msgstr ""
 msgid "Hide Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:54
+#: includes/admin/class-settings.php:55
 msgid "Show Phone"
 msgstr ""
 
-#: includes/admin/class-settings.php:55
-msgid "Hide Subscribe Form for Guests"
+#: includes/admin/class-settings.php:56
+msgid "Phone field optional"
 msgstr ""
 
 #: includes/admin/class-settings.php:57
-msgid "Hide Subscribe Form for Members"
+msgid "Default Country for Phone Field"
 msgstr ""
 
 #: includes/admin/class-settings.php:59
-msgid "Show Subscribe Form on Backorders"
-msgstr ""
-
-#: includes/admin/class-settings.php:60
-msgid "Show Subscribe Now Button in Catalog Page(shop/category)"
+msgid "Hide Subscribe Form for Guests"
 msgstr ""
 
 #: includes/admin/class-settings.php:61
-msgid "Hide Read more Button in Catalog Page(shop/category)"
+msgid "Hide Subscribe Form for Members"
 msgstr ""
 
 #: includes/admin/class-settings.php:63
-msgid "Show/Hide Subscribe Form for specific products"
+msgid "Show Subscribe Form on Backorders"
 msgstr ""
 
 #: includes/admin/class-settings.php:64
-msgid "Show/Hide Subscribe Form for specific categories"
+msgid "Show Subscribe Now Button in Catalog Page(shop/category)"
 msgstr ""
 
 #: includes/admin/class-settings.php:65
-msgid "Show/Hide Subscribe Form for specific tags"
+msgid "Hide Read more Button in Catalog Page(shop/category)"
 msgstr ""
 
 #: includes/admin/class-settings.php:67
-#: includes/admin/class-settings.php:314
-msgid "Hide Subscribe Form on Regular Products out of stock"
+msgid "Show/Hide Subscribe Form for specific products"
 msgstr ""
 
 #: includes/admin/class-settings.php:68
-#: includes/admin/class-settings.php:288
-msgid "Hide Subscribe Form on Sale Products out of stock"
+msgid "Show/Hide Subscribe Form for specific categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:70
-msgid "Don't overwrite disabled out of stock variations from theme configuration"
+#: includes/admin/class-settings.php:69
+msgid "Show/Hide Subscribe Form for specific tags"
 msgstr ""
 
 #: includes/admin/class-settings.php:71
-msgid "Ignore WooCommerce Out of Stock Visibility Settings for Variation"
+#: includes/admin/class-settings.php:346
+msgid "Hide Subscribe Form on Regular Products out of stock"
 msgstr ""
 
-#: includes/admin/class-settings.php:73
-msgid "Message Settings"
+#: includes/admin/class-settings.php:72
+#: includes/admin/class-settings.php:320
+msgid "Hide Subscribe Form on Sale Products out of stock"
 msgstr ""
 
 #: includes/admin/class-settings.php:74
-msgid "Success Subscription Message"
+msgid "Don't overwrite disabled out of stock variations from theme configuration"
 msgstr ""
 
 #: includes/admin/class-settings.php:75
-msgid "Email Already Subscribed Message"
+msgid "Ignore WooCommerce Out of Stock Visibility Settings for Variation"
+msgstr ""
+
+#: includes/admin/class-settings.php:77
+msgid "Message Settings"
 msgstr ""
 
 #: includes/admin/class-settings.php:78
-msgid "Name Field Empty Error"
+msgid "Success Subscription Message"
 msgstr ""
 
 #: includes/admin/class-settings.php:79
-msgid "Email Field Empty Error"
-msgstr ""
-
-#: includes/admin/class-settings.php:80
-msgid "Invalid Email Error"
-msgstr ""
-
-#: includes/admin/class-settings.php:81
-msgid "Invalid Phone Number Error"
+msgid "Email Already Subscribed Message"
 msgstr ""
 
 #: includes/admin/class-settings.php:82
-msgid "Phone Number too short error"
+msgid "Name Field Empty Error"
 msgstr ""
 
 #: includes/admin/class-settings.php:83
-msgid "Phone Number too long error"
+msgid "Email Field Empty Error"
+msgstr ""
+
+#: includes/admin/class-settings.php:84
+msgid "Invalid Email Error"
+msgstr ""
+
+#: includes/admin/class-settings.php:85
+msgid "Invalid Phone Number Error"
 msgstr ""
 
 #: includes/admin/class-settings.php:86
-msgid "Mail Settings"
+msgid "Phone Number too short error"
 msgstr ""
 
 #: includes/admin/class-settings.php:87
-msgid "Enable Success Subscription Mail"
-msgstr ""
-
-#: includes/admin/class-settings.php:88
-msgid "Success Subscription Mail Subject"
-msgstr ""
-
-#: includes/admin/class-settings.php:89
-msgid "Success Subscription Mail Message"
+msgid "Phone Number too long error"
 msgstr ""
 
 #: includes/admin/class-settings.php:90
-msgid "Additionally Send this Subscription mail as a copy to specific email ids"
+msgid "Mail Settings"
 msgstr ""
 
 #: includes/admin/class-settings.php:91
-msgid "Enter Email Ids separated by commas that you want to receive subscription copy mail"
+msgid "Enable Success Subscription Mail"
+msgstr ""
+
+#: includes/admin/class-settings.php:92
+msgid "Success Subscription Mail Subject"
 msgstr ""
 
 #: includes/admin/class-settings.php:93
-msgid "Enable Instock Mail"
+msgid "Success Subscription Mail Message"
 msgstr ""
 
 #: includes/admin/class-settings.php:94
-msgid "Consider Only Published Product Status"
+msgid "Additionally Send this Subscription mail as a copy to specific email ids"
 msgstr ""
 
 #: includes/admin/class-settings.php:95
-msgid "Instock Mail Subject"
-msgstr ""
-
-#: includes/admin/class-settings.php:96
-msgid "Instock Mail Message"
+msgid "Enter Email Ids separated by commas that you want to receive subscription copy mail"
 msgstr ""
 
 #: includes/admin/class-settings.php:97
-msgid "Minimum stock quantity threshold value"
+msgid "Enable Instock Mail"
+msgstr ""
+
+#: includes/admin/class-settings.php:98
+msgid "Consider Only Published Product Status"
 msgstr ""
 
 #: includes/admin/class-settings.php:99
-msgid "Background Process Engine - Advanced Settings"
+msgid "Instock Mail Subject"
 msgstr ""
 
 #: includes/admin/class-settings.php:100
+msgid "Instock Mail Message"
+msgstr ""
+
+#: includes/admin/class-settings.php:101
+msgid "Minimum stock quantity threshold value"
+msgstr ""
+
+#: includes/admin/class-settings.php:103
+msgid "Background Process Engine - Advanced Settings"
+msgstr ""
+
+#: includes/admin/class-settings.php:104
 msgid "Background Process Engine"
 msgstr ""
 
-#: includes/admin/class-settings.php:106
+#: includes/admin/class-settings.php:110
 msgid "Customize the Frontend Subscribe Form when Product become out of stock"
 msgstr ""
 
-#: includes/admin/class-settings.php:112
+#: includes/admin/class-settings.php:116
 msgid "Inline Subscribe Form"
 msgstr ""
 
-#: includes/admin/class-settings.php:112
+#: includes/admin/class-settings.php:116
 msgid "Pop-Up Subscribe Form"
 msgstr ""
 
-#: includes/admin/class-settings.php:138
-#: includes/frontend/class-product.php:131
+#: includes/admin/class-settings.php:142
+#: includes/frontend/class-product.php:133
 msgid "Your Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:159
+#: includes/admin/class-settings.php:163
 msgid "Visibility Settings for Subscriber Form Frontend"
 msgstr ""
 
-#: includes/admin/class-settings.php:166
+#: includes/admin/class-settings.php:170
 msgid "Hide name field in Subscribe Form"
 msgstr ""
 
-#: includes/admin/class-settings.php:174
+#: includes/admin/class-settings.php:178
 msgid "Show phone field in Subscribe Form"
 msgstr ""
 
-#: includes/admin/class-settings.php:182
-msgid "Hide Subscribe Form for non logged-in Users"
-msgstr ""
-
-#: includes/admin/class-settings.php:190
-msgid "Hide Subscribe Form for logged-in Users"
-msgstr ""
-
-#: includes/admin/class-settings.php:198
-msgid "Display Subscribe Form for Back Order"
-msgstr ""
-
-#: includes/admin/class-settings.php:206
-msgid "Display Subscribe Now Button in Catalog Page"
+#: includes/admin/class-settings.php:186
+msgid "Enable this option to make phone field as optional"
 msgstr ""
 
 #: includes/admin/class-settings.php:214
+msgid "Hide Subscribe Form for non logged-in Users"
+msgstr ""
+
+#: includes/admin/class-settings.php:222
+msgid "Hide Subscribe Form for logged-in Users"
+msgstr ""
+
+#: includes/admin/class-settings.php:230
+msgid "Display Subscribe Form for Back Order"
+msgstr ""
+
+#: includes/admin/class-settings.php:238
+msgid "Display Subscribe Now Button in Catalog Page"
+msgstr ""
+
+#: includes/admin/class-settings.php:246
 msgid "Hide Read more button in catalog page(shop/category)"
 msgstr ""
 
-#: includes/admin/class-settings.php:221
+#: includes/admin/class-settings.php:253
 msgid "Select Products"
 msgstr ""
 
-#: includes/admin/class-settings.php:234
-#: includes/admin/class-settings.php:256
-#: includes/admin/class-settings.php:278
+#: includes/admin/class-settings.php:266
+#: includes/admin/class-settings.php:288
+#: includes/admin/class-settings.php:310
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-settings.php:235
-#: includes/admin/class-settings.php:257
-#: includes/admin/class-settings.php:279
+#: includes/admin/class-settings.php:267
+#: includes/admin/class-settings.php:289
+#: includes/admin/class-settings.php:311
 msgid "Hide"
 msgstr ""
 
-#: includes/admin/class-settings.php:236
-#: includes/admin/class-settings.php:258
-#: includes/admin/class-settings.php:280
+#: includes/admin/class-settings.php:268
+#: includes/admin/class-settings.php:290
+#: includes/admin/class-settings.php:312
 msgid "By Default this field will empty means subscribe form will shown to all out of stock products by default"
 msgstr ""
 
-#: includes/admin/class-settings.php:243
+#: includes/admin/class-settings.php:275
 msgid "Select Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:265
+#: includes/admin/class-settings.php:297
 msgid "Select Product Tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:297
+#: includes/admin/class-settings.php:329
 msgid "Enable this option to not overwrite disabled out of stock variation settings from themes(some themes)"
 msgstr ""
 
-#: includes/admin/class-settings.php:306
+#: includes/admin/class-settings.php:338
 msgid "Enable this option to ignore WooCommerce Out of stock Visibility Settings for Variations"
 msgstr ""
 
-#: includes/admin/class-settings.php:319
+#: includes/admin/class-settings.php:351
 msgid "Customize Error Message and its Visibility"
 msgstr ""
 
-#: includes/admin/class-settings.php:369
+#: includes/admin/class-settings.php:401
 msgid "Customize Email Message and its corresponding settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:388
+#: includes/admin/class-settings.php:420
 msgid "For Example: If admin/shop owner want to receive email copy of subcribers then enable this option followed by enter their email ids"
 msgstr ""
 
-#: includes/admin/class-settings.php:423
+#: includes/admin/class-settings.php:455
 msgid "By enble this option, instock email will be send to the published product. Status with private/draft product status will not be considered."
 msgstr ""
 
-#: includes/admin/class-settings.php:452
+#: includes/admin/class-settings.php:483
 msgid "Please select background process engine, this is important to send a mail in background by default it is WP Background Process and you can also choose WooCommerce Background Process"
 msgstr ""
 
-#: includes/admin/class-settings.php:459
+#: includes/admin/class-settings.php:490
 msgid "WooCommerce Background Process"
 msgstr ""
 
-#: includes/admin/class-settings.php:460
+#: includes/admin/class-settings.php:491
 msgid "Default Background Process"
 msgstr ""
 
-#: includes/admin/class-status.php:57
+#: includes/admin/class-status.php:58
 msgid "Success Subscription Mail::Disabled"
 msgstr ""
 
-#: includes/admin/class-status.php:61
+#: includes/admin/class-status.php:62
 msgid "Back in Stock Email::Disabled"
 msgstr ""
 
-#: includes/admin/class-status.php:67
+#: includes/admin/class-status.php:68
 msgid "Success Subscription Email Subject::missing"
 msgstr ""
 
-#: includes/admin/class-status.php:68
+#: includes/admin/class-status.php:69
 msgid "Success Subscription Email Subject::present"
 msgstr ""
 
-#: includes/admin/class-status.php:72
+#: includes/admin/class-status.php:73
 msgid "Success Subscription Email Message::missing"
 msgstr ""
 
-#: includes/admin/class-status.php:73
+#: includes/admin/class-status.php:74
 msgid "Success Subscription Email Message::present"
 msgstr ""
 
-#: includes/admin/class-status.php:77
+#: includes/admin/class-status.php:78
 msgid "Back In stock Email Subject::missing"
 msgstr ""
 
-#: includes/admin/class-status.php:78
+#: includes/admin/class-status.php:79
 msgid "Back In Stock Email Subject::present"
 msgstr ""
 
-#: includes/admin/class-status.php:82
+#: includes/admin/class-status.php:83
 msgid "Back In Stock Email Message::missing"
 msgstr ""
 
-#: includes/admin/class-status.php:83
+#: includes/admin/class-status.php:84
 msgid "Back In Stock Email Message::present"
 msgstr ""
 
-#: includes/admin/class-status.php:121
+#: includes/admin/class-status.php:122
 msgid "Email sending Failed, last tested on:"
 msgstr ""
 
-#: includes/admin/class-status.php:121
+#: includes/admin/class-status.php:122
 msgid "Email sent successfully, last tested on:"
 msgstr ""
 
-#: includes/admin/class-status.php:192
+#: includes/admin/class-status.php:244
 #: includes/class-ajax.php:223
 #: includes/class-ajax.php:228
 #: includes/class-ajax.php:234
@@ -643,6 +655,22 @@ msgstr ""
 
 #: includes/class-ajax.php:120
 msgid "Seems like you have already subscribed to this product"
+msgstr ""
+
+#: includes/class-auto-delete.php:16
+msgid "Auto Delete Settings"
+msgstr ""
+
+#: includes/class-auto-delete.php:17
+msgid "Enable Auto Delete"
+msgstr ""
+
+#: includes/class-auto-delete.php:18
+msgid "Delete subscribers after x days (By considering the following statuses: MAIL SENT, UNSUBSCRIBED, and PURCHASED)"
+msgstr ""
+
+#: includes/class-auto-delete.php:22
+msgid "After a certain number of days, delete subscribers from the following statuses: MAIL SENT, UNSUBSCRIBED, and PURCHASED"
 msgstr ""
 
 #: includes/class-google-recaptcha.php:61
@@ -701,12 +729,12 @@ msgstr ""
 msgid "By Default this option is unchecked means reCAPTCHA verified in client side and WP Nonce Verification in server side, if you check this option then reCAPTCHA Verification can take place in both Client/Server Side(validate again client reCAPTCHA response) and ignore WP Nonce"
 msgstr ""
 
-#: includes/class-google-recaptcha.php:119
+#: includes/class-google-recaptcha.php:117
 msgid "reCAPTCHA Secret Key required only when you enabled this option - 'Verify reCAPTCHA response in Server Side', otherwise it is optional"
 msgstr ""
 
-#: includes/class-popup.php:23
-#: includes/frontend/class-product.php:133
+#: includes/class-popup.php:24
+#: includes/frontend/class-product.php:135
 msgid "Subscribe Now"
 msgstr ""
 
@@ -845,27 +873,35 @@ msgstr ""
 msgid "Trigger mail to variable product subscribers when any other variation of that product is back in stock"
 msgstr ""
 
-#: includes/class-troubleshoot.php:26
+#: includes/class-troubleshoot.php:23
+msgid "Force load Template from Plugin - This option ignores the template override from theme"
+msgstr ""
+
+#: includes/class-troubleshoot.php:27
 msgid "If frontend Subscribe Form layout breaks/input field overlap? then enable below checkbox option to troubleshoot this issue. If it is not work out then please open a support ticket with us https://codewoogeek.online"
 msgstr ""
 
-#: includes/class-troubleshoot.php:34
+#: includes/class-troubleshoot.php:35
 msgid "Wordpress AJAX(default)"
 msgstr ""
 
-#: includes/class-troubleshoot.php:35
+#: includes/class-troubleshoot.php:36
 msgid "Wordpress REST API Route"
 msgstr ""
 
-#: includes/class-troubleshoot.php:44
+#: includes/class-troubleshoot.php:45
 msgid "Select this option only if the subscribe form layout breaks in frontend(experimental)"
 msgstr ""
 
-#: includes/class-troubleshoot.php:59
+#: includes/class-troubleshoot.php:60
 msgid "Select this option to hide subscriber count appeared in the admin menu"
 msgstr ""
 
-#: includes/frontend/class-product.php:132
+#: includes/class-troubleshoot.php:89
+msgid "Select this option to ignore the loading of subscribe form template from theme"
+msgstr ""
+
+#: includes/frontend/class-product.php:134
 msgid "Your Email Address"
 msgstr ""
 
