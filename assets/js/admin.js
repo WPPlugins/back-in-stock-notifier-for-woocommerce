@@ -101,9 +101,11 @@ jQuery(function ($) {
             if (jQuery(element).is(':checked')) {
                 jQuery('.phone_field_optional').parent().parent().show();
                 jQuery('.cwg_default_country').parent().parent().show();
+                jQuery('.hide_country_placeholder').parent().parent().show();
             } else {
                 jQuery('.phone_field_optional').parent().parent().hide();
                 jQuery('.cwg_default_country').parent().parent().hide();
+                jQuery('.hide_country_placeholder').parent().parent().hide();
             }
         }
     }

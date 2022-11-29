@@ -120,7 +120,7 @@ if (!class_exists('CWG_Instock_Ajax')) {
 				$already_sub_msg = __('Seems like you have already subscribed to this product', 'back-in-stock-notifier-for-woocommerce');
 				$error = isset($get_option['already_subscribed']) && $get_option['already_subscribed'] ? $get_option['already_subscribed'] : $already_sub_msg;
 				$raw_error = $error;
-								$error = "<div class='cwginstockerror' style='color:red;'>$error</div>";
+				$error = "<div class='cwginstockerror' style='color:red;'>$error</div>";
 				$error = apply_filters('cwginstock_error_subscription_html', $error, $raw_error, $post_data);
 				$error_msg = array('msg' => $error);
 

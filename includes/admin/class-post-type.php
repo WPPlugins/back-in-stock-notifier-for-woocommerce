@@ -185,7 +185,6 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 		protected function _manage_columns( $columns, $post_id) {
 			$email = get_post_meta($post_id, 'cwginstock_subscriber_email', true);
 			$obj = new CWG_Instock_API(0, 0, $email);
-
 			switch ($columns) {
 				case 'email':
 					esc_html_e($obj->get_subscriber_name($post_id) . ' ' . $email . ' ' . $obj->get_subscriber_phone($post_id));
@@ -293,10 +292,14 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 				 */
 
 				$newactions['sendmail'] = $sendmail;
-				$newactions['trash'] = $actions['trash'];
+				if (isset($actions['trash'])) {
+					$newactions['trash'] = $actions['trash'];
+				}
 				return apply_filters('cwginstocknotifier_row_actions', $newactions, $actions, $post);
 			} elseif ('cwginstocknotifier' == $post->post_type && 'trash' != $post_status) {
-				$newactions['trash'] = $actions['trash'];
+				if (isset($actions['trash'])) {
+					$newactions['trash'] = $actions['trash'];
+				}
 				$actions = $newactions;
 			} elseif ('product' == $post->post_type) {
 				$options = get_option('cwginstocksettings');
@@ -651,7 +654,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			if (!is_admin()) {
 				return;
 			}
-			if ($query->query['post_type'] != $post_type) {
+			if (isset($query->query['post_type']) != $post_type) {
 				return;
 			}
 			$custom_fields = array(

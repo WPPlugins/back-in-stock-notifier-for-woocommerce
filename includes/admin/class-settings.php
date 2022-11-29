@@ -57,6 +57,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwginstock_phone_default_country', __('Default Country for Phone Field', 'back-in-stock-notifier-for-woocommerce'), array($this, 'default_country'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_phone_country_placeholder', __('Default Country for Phone Field Placeholder', 'back-in-stock-notifier-for-woocommerce'), array($this, 'default_country_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_phone_custom_placeholder', __('Custom Placeholder', 'back-in-stock-notifier-for-woocommerce'), array($this, 'custom_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+			add_settings_field('cwginstock_remove_placeholder', __('Hide Country Placeholder', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
 			add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			// since version 1.7
@@ -95,7 +96,8 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwg_instock_success_subscription_message', __('Success Subscription Mail Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'success_subscription_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_success_subscription_copy', __('Additionally Send this Subscription mail as a copy to specific email ids', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_copy_subscription'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_success_subscription_copy_recipients', __('Enter Email Ids separated by commas that you want to receive subscription copy mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'subscription_copy_recipients'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
-            add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+
+			add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_product_visibility_status', __('Consider Only Published Product Status', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail_for_product_status'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
@@ -222,6 +224,14 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<input type='text' class="cwg_custom_placeholder" style='width: 400px;' name='cwginstocksettings[custom_placeholder]' value='<?php echo wp_kses_post(isset($options['custom_placeholder']) ? $options['custom_placeholder'] : ''); ?>'/>
+			<?php
+		}
+
+		public function hide_placeholder() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input type='checkbox' class ='hide_country_placeholder' name='cwginstocksettings[hide_country_placeholder]' <?php isset($options['hide_country_placeholder']) ? checked($options['hide_country_placeholder'], 1) : ''; ?> value="1"/>
+			<p><i><?php esc_html_e('Enable this option to hide the placeholder for the phone field in the front-end subscribe form', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
 			<?php
 		}
 

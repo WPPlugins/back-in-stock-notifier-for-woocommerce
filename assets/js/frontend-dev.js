@@ -21,6 +21,7 @@ var subscriber_phone = '';
 var phone_meta_data = '';
 var phone_error = cwginstock.phone_field_error;
 var is_phone_field_optional = cwginstock.is_phone_field_optional;
+var hide_country_placeholder = cwginstock.hide_country_placeholder;
 var default_country_code = cwginstock.default_country_code;
 
 function cwginstock_recaptcha_callback(response) {
@@ -54,15 +55,17 @@ var instock_notifier = {
                 initialCountry: default_country_code,
                 customPlaceholder: function (selectedCountryPlaceholder, selectedCountryData) {
                     default_country_code = default_country_code.toLowerCase();
-                    if (default_country_code == selectedCountryData.iso2) {
+                    if (default_country_code == selectedCountryData.iso2 && cwginstock.hide_country_placeholder == '2') {
                         if (cwginstock.custom_country_placeholder != '') {
                             return cwginstock.custom_country_placeholder;
                         }
+                        return selectedCountryPlaceholder;
+                    } else {
+                        return '';
                     }
-                    return selectedCountryPlaceholder;
                 }
             });
-            
+
         }
     },
     perform_upon_show_variation: function (event, variation) {
@@ -212,7 +215,7 @@ var instock_notifier = {
         }
     },
     perform_ajax: function (data, submit_button_obj) {
-        
+
         jQuery.ajax({
             type: "post",
             url: ajax_url,
