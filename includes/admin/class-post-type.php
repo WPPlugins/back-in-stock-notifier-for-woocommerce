@@ -654,27 +654,29 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			if (!is_admin()) {
 				return;
 			}
-			if (isset($query->query['post_type']) != $post_type) {
-				return;
-			}
-			$custom_fields = array(
-				'cwginstock_subscriber_name',
-				'cwginstock_subscriber_email',
-				'cwginstock_subscriber_phone'
-			);
-			$searchterm = $query->query_vars['s'];
-			$query->query_vars['s'] = '';
-			if ('' != $searchterm) {
-				$meta_query = array('relation' => 'OR');
-				foreach ($custom_fields as $cf) {
-					array_push($meta_query, array(
-						'key' => $cf,
-						'value' => $searchterm,
-						'compare' => 'LIKE'
-					));
+			if (isset($query->query['post_type'])) {
+				if ($query->query['post_type'] != $post_type) {
+					return;
 				}
-				$query->set('meta_query', $meta_query);
-			};
+				$custom_fields = array(
+					'cwginstock_subscriber_name',
+					'cwginstock_subscriber_email',
+					'cwginstock_subscriber_phone'
+				);
+				$searchterm = $query->query_vars['s'];
+				$query->query_vars['s'] = '';
+				if ('' != $searchterm) {
+					$meta_query = array('relation' => 'OR');
+					foreach ($custom_fields as $cf) {
+						array_push($meta_query, array(
+							'key' => $cf,
+							'value' => $searchterm,
+							'compare' => 'LIKE'
+						));
+					}
+					$query->set('meta_query', $meta_query);
+				};
+			}
 		}
 
 		public function wp_untrash_post_status( $new_status, $post_id, $previous_status) {

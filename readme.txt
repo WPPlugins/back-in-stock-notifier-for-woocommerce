@@ -243,6 +243,9 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 3.2 on 29th November 2022
+Fix: Theme Search Functionality
+
 Version 3.1 on 28th November 2022
 New: Hide Country placeholder
 Fix: PHP Notice: Undefined index: post_type 
