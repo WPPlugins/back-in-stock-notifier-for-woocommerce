@@ -194,6 +194,11 @@ if (!class_exists('CWG_Instock_Status')) {
 		}
 
 		public function hide_notice() {
+			/**
+			 * Filter for add-on list
+			 * 
+			 * @since 1.0.0
+			 */
 			$active_addons = apply_filters('cwginstock_addon_list', array(
 				'CWG_Instock_Mailchimp' => 'Mailchimp Add-on',
 				'CWG_Instock_Notifier_Custom_CSS' => 'Custom CSS Add-on',
@@ -252,6 +257,6 @@ if (!class_exists('CWG_Instock_Status')) {
 	}
 
 	new CWG_Instock_Status();
-}     
+}
 
 			

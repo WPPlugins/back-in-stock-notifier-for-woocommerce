@@ -32,8 +32,17 @@ if (!class_exists('CWG_Instock_Core')) {
 		}
 
 		public function action_based_on_stock_status( $id, $stockstatus, $obj = '') {
-
+			/**
+			 * Filter allows processing (returns true) if the stock status is "in-stock".             
+			 * 
+			 * @since 1.0.0
+			 */
 			if (apply_filters('cwg_before_process_instock_email', true, $id, $stockstatus) && 'instock' == $stockstatus) {
+				/**
+				 * Action based on stock status.
+				 * 
+				 * @since 1.0.0
+				 */
 				do_action('cwginstock_trigger_status', $id, $stockstatus, $obj);
 			}
 		}
@@ -49,7 +58,7 @@ if (!class_exists('CWG_Instock_Core')) {
 				$variable_any_variation_backinstock = isset($options['variable_any_variation_backinstock']) && '1' == $options['variable_any_variation_backinstock'] ? true : false;
 				$get_type = 'variation' == $obj->get_type() ? true : false;
 				$list_of_subscribers = $main_obj->get_list_of_subscribers();
-				
+
 				if ($get_type) {
 					if ($variable_any_variation_backinstock) {
 						$get_parent_id = $obj->get_parent_id();
@@ -65,12 +74,21 @@ if (!class_exists('CWG_Instock_Core')) {
 						}
 					}
 				}
-			   
+				/**
+				 * Filter for trigger status variation
+				 * 
+				 * @since 1.0.0
+				 */
 				$get_posts = apply_filters('cwginstock_trigger_status_variation', $list_of_subscribers, $id);
 				$this->background_process_core($get_posts, true, $id);
 			} else {
 				//for simple
 				$main_obj = new CWG_Instock_API($id, 0);
+				/**
+				 * Filter for trigger status product
+				 * 
+				 * @since 1.0.0
+				 */
 				$get_posts = apply_filters('cwginstock_trigger_status_product', $main_obj->get_list_of_subscribers(), $id);
 				$this->background_process_core($get_posts, false, $id);
 			}
@@ -161,7 +179,6 @@ if (!class_exists('CWG_Instock_Core')) {
 			$started_log = $this->placeholder_log_replacement($started_log, $get_posts, $id);
 
 			if (is_array($get_posts) && !empty($get_posts)) {
-
 				if ('wpbgp' == $get_bg_engine) {
 					foreach ($get_posts as $each_id) {
 						$this->process_mail->push_to_queue($each_id);

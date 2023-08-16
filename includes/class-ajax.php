@@ -71,11 +71,20 @@ if (!class_exists('CWG_Instock_Ajax')) {
 						}
 					}
 				}
-				//for success
+				/**
+				 * Action for success subscription
+				 * 
+				 * @since 1.0.0
+				 */
 				do_action('cwginstock_ajax_data', $post_data, $rest_api);
 				$success_msg = __('You have successfully subscribed, we will inform you when this product back in stock', 'back-in-stock-notifier-for-woocommerce');
 				$success = isset($get_option['success_subscription']) && $get_option['success_subscription'] ? $get_option['success_subscription'] : $success_msg;
 				$success_message = "<div class='cwginstocksuccess' style='color:green;'>$success</div>";
+				/**
+				 * Filter for HTML success subscription
+				 * 
+				 * @since 1.0.0
+				 */
 				$success_message = apply_filters('cwginstock_success_subscription_html', $success_message, $success, $post_data);
 				$array_success = array('msg' => $success_message);
 				if (!$rest_api) {
@@ -98,21 +107,40 @@ if (!class_exists('CWG_Instock_Ajax')) {
 			$check_is_already_subscribed = $obj->is_already_subscribed();
 
 			if (!$check_is_already_subscribed) {
+				/**
+				 * Filter for insert subscriber
+				 * 
+				 * @since 1.0.0
+				 */
 				if (apply_filters('cwginstocknotifier_insert_subscriber', true, $post_data)) {
 					$id = $obj->insert_subscriber();
 					if ($id) {
 						$obj->insert_data($id);
+						/**
+						 * Filter for insert custom meta data
+						 * 
+						 * @since 1.0.0
+						 */
 						$custom_datas = apply_filters('cwginstocknotifier_insert_custom_meta_data', array('subscriber_name', 'subscriber_phone', 'subscriber_phone_meta'));
 						$obj->insert_custom_data($id, $post_data, $custom_datas);
 						$get_count = $obj->get_subscribers_count($product_id, 'cwg_subscribed');
 						update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
+						/**
+						 * Actions after a subscriber is inserted
+						 * 
+						 * @since 1.0.0
+						 */
 						do_action('cwginstock_after_insert_subscriber', $id, $post_data);
 						//logger
 						$logger = new CWG_Instock_Logger('success', "Subscriber #$get_email successfully subscribed - #$id");
 						$logger->record_log();
 					}
 				} else {
-					//double optin
+					/**
+					 * Double opt-in
+					 * 
+					 * @since 1.9
+					 */
 					do_action('cwginstocknotifier_double_optin', $post_data);
 				}
 			} else {
@@ -121,6 +149,11 @@ if (!class_exists('CWG_Instock_Ajax')) {
 				$error = isset($get_option['already_subscribed']) && $get_option['already_subscribed'] ? $get_option['already_subscribed'] : $already_sub_msg;
 				$raw_error = $error;
 				$error = "<div class='cwginstockerror' style='color:red;'>$error</div>";
+				/**
+				 * Filter for HTML error subscription
+				 * 
+				 * @since 1.0.0
+				 */
 				$error = apply_filters('cwginstock_error_subscription_html', $error, $raw_error, $post_data);
 				$error_msg = array('msg' => $error);
 
@@ -192,6 +225,11 @@ if (!class_exists('CWG_Instock_Ajax')) {
 					$found_tags[$term->term_id] = $term;
 				}
 			}
+			/**
+			 * Filter for search tags
+			 * 
+			 * @since 1.0.0
+			 */
 			wp_send_json(apply_filters('woocommerce_json_search_found_tags', $found_tags));
 		}
 
@@ -236,7 +274,6 @@ if (!class_exists('CWG_Instock_Ajax')) {
 					esc_html_e('Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce');
 				}
 			} else {
-
 				echo do_shortcode($this->subscribe_form_shortcode($_POST));
 			}
 			die();
@@ -254,5 +291,3 @@ if (!class_exists('CWG_Instock_Ajax')) {
 
 	new CWG_Instock_Ajax();
 }
-
-

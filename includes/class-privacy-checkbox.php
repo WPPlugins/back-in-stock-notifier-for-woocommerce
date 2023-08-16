@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
 
 	class CWG_Instock_Privacy_Checkbox {
+	
 
 		public function __construct() {
 			$settings = get_option('cwginstock_iagree_settings');
@@ -97,7 +98,6 @@ if (!class_exists('CWG_Instock_Privacy_Checkbox')) {
 			}
 			return $input;
 		}
-
 	}
 
 	$instock_privacy = new CWG_Instock_Privacy_Checkbox();

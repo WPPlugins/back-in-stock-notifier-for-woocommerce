@@ -30,6 +30,11 @@ if (!class_exists('CWG_Instock_Settings')) {
 				</div>
 				<?php
 				settings_fields('cwginstocknotifier_settings');
+				/**
+				 * Action before the setting section
+				 * 
+				 * @since 1.0.0
+				 */
 				do_action('cwginstocksettings_before_section');
 				do_settings_sections('cwginstocknotifier_settings');
 				submit_button();
@@ -81,14 +86,12 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwg_instock_sub_success', __('Success Subscription Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'success_subscription_message'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_already_exists', __('Email Already Subscribed Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'email_already_subscribed'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 
-
 			add_settings_field('cwg_instock_error_name_empty', __('Name Field Empty Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'empty_name_fields'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_email_empty', __('Email Field Empty Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'empty_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_email_invalid', __('Invalid Email Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'invalid_email_address'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_phone_invalid', __('Invalid Phone Number Error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'invalid_phone_number'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_phone_too_short', __('Phone Number too short error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_number_too_short'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
 			add_settings_field('cwg_instock_error_phone_too_long', __('Phone Number too long error', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_number_too_long'), 'cwginstocknotifier_settings', 'cwginstock_section_error');
-
 
 			add_settings_section('cwginstock_section_mail', __('Mail Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'mail_settings_heading'), 'cwginstocknotifier_settings');
 			add_settings_field('cwg_instock_success_subscription_mail', __('Enable Success Subscription Mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'success_subscription_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
@@ -105,7 +108,11 @@ if (!class_exists('CWG_Instock_Settings')) {
 
 			add_settings_section('cwginstock_section_bgprocess', __('Background Process Engine - Advanced Settings', 'back-in-stock-notifier-for-woocommerce'), array($this, 'background_process_heading'), 'cwginstocknotifier_settings');
 			add_settings_field('cwginstock_bgp_selection', __('Background Process Engine', 'back-in-stock-notifier-for-woocommerce'), array($this, 'bgp_engine'), 'cwginstocknotifier_settings', 'cwginstock_section_bgprocess');
-
+			/**
+			 * Action to register settings
+			 * 
+			 * @since 1.0.0
+			 */
 			do_action('cwginstock_register_settings');
 		}
 
@@ -119,18 +126,18 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$array_of_modes = array('1' => __('Inline Subscribe Form', 'back-in-stock-notifier-for-woocommerce'), '2' => __('Pop-Up Subscribe Form', 'back-in-stock-notifier-for-woocommerce'));
 			?>
 			<select name = "cwginstocksettings[mode]">  
-				<?php
-				if (is_array($array_of_modes) && !empty($array_of_modes)) {
-					foreach ($array_of_modes as $each_key => $each_value) {
-						$chosen_mode = isset($options['mode']) && $options['mode'] == $each_key ? 'selected=selected' : '';
-						?>
+			<?php
+			if (is_array($array_of_modes) && !empty($array_of_modes)) {
+				foreach ($array_of_modes as $each_key => $each_value) {
+					$chosen_mode = isset($options['mode']) && $options['mode'] == $each_key ? 'selected=selected' : '';
+					?>
 						<option value = "<?php echo do_shortcode($each_key); ?>" <?php echo do_shortcode($chosen_mode); ?>><?php echo do_shortcode($each_value); ?></option>
 						<?php
-					}
 				}
-				?>
+			}
+			?>
 			</select>
-			<?php
+				<?php
 		}
 
 		public function form_title() {
@@ -195,19 +202,19 @@ if (!class_exists('CWG_Instock_Settings')) {
 			?>
 			<select name='cwginstocksettings[default_country]'class='cwg_default_country'>
 				<option value=''>Select Default Country</option>
-				<?php
-				$countries_obj = new WC_Countries();
-				if ($countries_obj) {
-					$countries = $countries_obj->__get('countries');
-					foreach ($countries as $each_country => $country_name) {
-						?>
+			<?php
+			$countries_obj = new WC_Countries();
+			if ($countries_obj) {
+				$countries = $countries_obj->__get('countries');
+				foreach ($countries as $each_country => $country_name) {
+					?>
 						<option value='<?php esc_html_e($each_country); ?>' <?php echo isset($options['default_country']) && $each_country == $options['default_country'] ? 'selected=selected' : ''; ?>><?php esc_html_e($country_name, 'back-in-stock-notifier-for-woocommerce'); ?></option>
 						<?php
-					}
 				}
-				?>
+			}
+			?>
 			</select>
-			<?php
+				<?php
 		}
 
 		public function default_country_placeholder() {
@@ -279,17 +286,17 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<select style="width:320px;" data-placeholder="<?php esc_html_e('Select Products', 'back-in-stock-notifier-for-woocommerce'); ?>" data-allow_clear="true" tabindex="-1" aria-hidden="true" name="cwginstocksettings[specific_products][]" multiple="multiple" class="wc-product-search">
-				<?php
-				$current_v = isset($options['specific_products']) ? $options['specific_products'] : '';
-				if (is_array($current_v) && !empty($current_v)) {
-					foreach ($current_v as $each_id) {
-						$product = wc_get_product($each_id);
-						if ($product) {
-							printf('<option value="%s"%s>%s</option>', intval($each_id), ' selected="selected"', wp_kses_post($product->get_formatted_name()));
-						}
+			<?php
+			$current_v = isset($options['specific_products']) ? $options['specific_products'] : '';
+			if (is_array($current_v) && !empty($current_v)) {
+				foreach ($current_v as $each_id) {
+					$product = wc_get_product($each_id);
+					if ($product) {
+						printf('<option value="%s"%s>%s</option>', intval($each_id), ' selected="selected"', wp_kses_post($product->get_formatted_name()));
 					}
 				}
-				?>
+			}
+			?>
 			</select>
 			<label><input type="radio" name="cwginstocksettings[specific_products_visibility]" <?php isset($options['specific_products_visibility']) ? checked($options['specific_products_visibility'], 1) : ''; ?> value="1"/> <?php esc_html_e('Show', 'back-in-stock-notifier-for-woocommerce'); ?></label>
 			<label><input type="radio" name="cwginstocksettings[specific_products_visibility]" <?php isset($options['specific_products_visibility']) ? checked($options['specific_products_visibility'], 2) : ''; ?> value="2"/> <?php esc_html_e('Hide', 'back-in-stock-notifier-for-woocommerce'); ?></label>
@@ -301,17 +308,17 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<select style="width:320px;" data-placeholder="<?php esc_html_e('Select Categories', 'back-in-stock-notifier-for-woocommerce'); ?>" data-allow_clear="true" name="cwginstocksettings[specific_categories][]" multiple="multiple" class="wc-category-search">
-				<?php
-				$current_v = isset($options['specific_categories']) ? $options['specific_categories'] : '';
-				if (is_array($current_v) && !empty($current_v)) {
-					foreach ($current_v as $each_slug) {
-						$current_category = $each_slug ? get_term_by('slug', $each_slug, 'product_cat') : false;
-						if ($current_category) {
-							printf('<option value="%s"%s>%s</option>', esc_attr($each_slug), ' selected="selected"', esc_attr($current_category->name . '(' . $current_category->count . ')'));
-						}
+			<?php
+			$current_v = isset($options['specific_categories']) ? $options['specific_categories'] : '';
+			if (is_array($current_v) && !empty($current_v)) {
+				foreach ($current_v as $each_slug) {
+					$current_category = $each_slug ? get_term_by('slug', $each_slug, 'product_cat') : false;
+					if ($current_category) {
+						printf('<option value="%s"%s>%s</option>', esc_attr($each_slug), ' selected="selected"', esc_attr($current_category->name . '(' . $current_category->count . ')'));
 					}
 				}
-				?>
+			}
+			?>
 			</select>
 			<label><input type="radio" name="cwginstocksettings[specific_categories_visibility]" <?php isset($options['specific_categories_visibility']) ? checked($options['specific_categories_visibility'], 1) : ''; ?> value="1"/> <?php esc_html_e('Show', 'back-in-stock-notifier-for-woocommerce'); ?></label>
 			<label><input type="radio" name="cwginstocksettings[specific_categories_visibility]" <?php isset($options['specific_categories_visibility']) ? checked($options['specific_categories_visibility'], 2) : ''; ?> value="2"/> <?php esc_html_e('Hide', 'back-in-stock-notifier-for-woocommerce'); ?></label>
@@ -323,17 +330,17 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<select style="width:320px;" data-placeholder="<?php esc_html_e('Select Product Tags', 'back-in-stock-notifier-for-woocommerce'); ?>" data-allow_clear="true" name="cwginstocksettings[specific_tags][]" multiple="multiple" class="wc-tag-search">
-				<?php
-				$current_v = isset($options['specific_tags']) ? $options['specific_tags'] : '';
-				if (is_array($current_v) && !empty($current_v)) {
-					foreach ($current_v as $each_slug) {
-						$current_category = $each_slug ? get_term_by('slug', $each_slug, 'product_tag') : false;
-						if ($current_category) {
-							printf('<option value="%s"%s>%s</option>', esc_attr($each_slug), ' selected="selected"', esc_attr($current_category->name . '(' . $current_category->count . ')'));
-						}
+			<?php
+			$current_v = isset($options['specific_tags']) ? $options['specific_tags'] : '';
+			if (is_array($current_v) && !empty($current_v)) {
+				foreach ($current_v as $each_slug) {
+					$current_category = $each_slug ? get_term_by('slug', $each_slug, 'product_tag') : false;
+					if ($current_category) {
+						printf('<option value="%s"%s>%s</option>', esc_attr($each_slug), ' selected="selected"', esc_attr($current_category->name . '(' . $current_category->count . ')'));
 					}
 				}
-				?>
+			}
+			?>
 			</select>
 			<label><input type="radio" name="cwginstocksettings[specific_tags_visibility]" <?php isset($options['specific_tags_visibility']) ? checked($options['specific_tags_visibility'], 1) : ''; ?> value="1"/> <?php esc_html_e('Show', 'back-in-stock-notifier-for-woocommerce'); ?></label>
 			<label><input type="radio" name="cwginstocksettings[specific_tags_visibility]" <?php isset($options['specific_tags_visibility']) ? checked($options['specific_tags_visibility'], 2) : ''; ?> value="2"/> <?php esc_html_e('Hide', 'back-in-stock-notifier-for-woocommerce'); ?></label>
@@ -428,7 +435,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 		public function mail_settings_heading() {
 			esc_html_e('Customize Email Message and its corresponding settings', 'back-in-stock-notifier-for-woocommerce');
 			echo '<br> Available Shortcodes to be used for subject and message <br>';
-			echo '<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {subscriber_name}, {subscriber_phone}, {cart_link}, {only_product_name}, {only_product_sku}, {product_image}</strong>';
+			echo '<strong>{product_name}, {product_id}, {product_link}, {shopname}, {email_id}, {subscriber_email}, {subscriber_name}, {subscriber_phone}, {cart_link}, {only_product_name}, {only_product_sku}, {product_price}, {product_image}</strong>';
 			echo '<br> If you want to show the image with specified size then you can try something like this one <strong>{product_image=thumbnail}</strong>, (you can pass parameter like <strong>thumbnail/medium/large</strong>) it also accept any custom width and height by pass something like this one <strong>{product_image=100x100}</strong> (widthxheight)';
 			echo "<br> <strong> When you use {product_link} or {cart_link} make sure you add anchor tag(some email client shows as plain text instead of hyperlink) <pre>&lt;a href='{product_link}'&gt;{product_name}&lt;/a&gt; </pre><pre>&lt;a href='{cart_link}'&gt;{cart_link}&lt;/a&gt;</pre> </strong>";
 		}
@@ -543,6 +550,11 @@ if (!class_exists('CWG_Instock_Settings')) {
 					. 'Thank you for subscribing to the #{product_name}. We will email you once product back in stock';
 			$instock_message = 'Hello {subscriber_name}, <br/>'
 					. "Thanks for your patience and finally the wait is over! <br/> Your Subscribed Product {product_name} is now back in stock! We only have a limited amount of stock, and this email is not a guarantee you'll get one, so hurry to be one of the lucky shoppers who do <br/> Add this product {product_name} directly to your cart <a href='{cart_link}'>{cart_link}</a>";
+			/**
+			 * Filter for modifying the array of default values
+			 * 
+			 * @since 1.0.0
+			 */
 			$data = apply_filters('cwginstock_default_values', array(
 				'form_title' => 'Email when stock available',
 				'name_placeholder' => 'Your Name',
@@ -580,11 +592,20 @@ if (!class_exists('CWG_Instock_Settings')) {
 				$get_data['specific_tags_visibility'] = '1';
 				update_option('cwginstocksettings', $get_data);
 			}
-
+			/**
+			 * Action related to default settings
+			 * 
+			 * @since 1.0.0
+			 */
 			do_action('cwginstock_settings_default');
 		}
 
 		public function sanitize_data( $input) {
+			/**
+			 * Filter for textarea fields
+			 * 
+			 * @since 1.0.0
+			 */
 			$textarea_field = apply_filters('cwg_instock_textarea_fields', array('instock_mail_message', 'success_sub_message'));
 			if (is_array($input) && !empty($input)) {
 				foreach ($input as $key => $value) {

@@ -22,7 +22,11 @@ if (!class_exists('CWG_Instock_Upgrade')) {
 			if ('update' == $options['action'] && 'plugin' == $options['type'] && isset($options['plugins'])) {
 				foreach ($options['plugins'] as $plugin) {
 					if ($plugin == $our_plugin) {
-						//trigger update functionality here
+						/**
+						 * Trigger update functionality here
+						 * 
+						 * @since 1.0.0
+						 */
 						do_action('cwg_instock_upgrade');
 					}
 				}

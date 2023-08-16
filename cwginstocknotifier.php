@@ -5,16 +5,16 @@
  * Plugin Name: Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro
  * Plugin URI: https://codewoogeek.online/shop/free-plugins/back-in-stock-notifier/
  * Description: Notify subscribed users when products back in stock
- * Version: 3.2
+ * Version: 4.0.0
  * Author: codewoogeek
  * Author URI: https://codewoogeek.online
  * Text Domain: back-in-stock-notifier-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 2.2.0
- * WC tested up to: 7.1.0
+ * WC tested up to: 7.7.0
  * @package     cwginstocknotifier
  * @author      codewoogeek
- * @copyright   2022 CodeWooGeek LLC
+ * @copyright   2023 CodeWooGeek LLC
  * @license     GPL-3.0+
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * @icons used from https://www.flaticon.com/authors/roundicons
@@ -23,6 +23,8 @@
 if (!defined('ABSPATH')) {
 	exit; // avoid direct access to the file
 }
+
+use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 if (isset($_GET['post_type']) && 'cwginstocknotifier' == $_GET['post_type']) {
 	require('includes/library/WP_Persistent_Notices.php');
@@ -39,7 +41,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		 *
 		 * @var string Version
 		 */
-		public $version = '3.2';
+		public $version = '4.0.0';
 
 		/**
 		 * Instance variable
@@ -78,7 +80,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		 * Construct the class
 		 */
 		public function __construct() {
-			include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+			include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 			$this->avoid_header_sent();
 			$this->define_constant();
 			$this->initialize();
@@ -88,6 +90,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 			add_filter('woocommerce_screen_ids', array($this, 'add_screen_ids_to_woocommerce'));
 			add_filter('admin_head', array($this, 'remove_help_tab_context'));
 			add_action('plugins_loaded', array($this, 'load_plugin_textdomain'));
+			add_action('before_woocommerce_init', array($this, 'declare_wc_compatibility'));
 		}
 
 		/**
@@ -125,6 +128,8 @@ if (!class_exists('CWG_Instock_Notifier')) {
 			include('includes/class-test-mail.php');
 			include('includes/class-stock-third-party.php');
 			include('includes/class-auto-delete.php');
+			include('includes/class-cache-buster.php');
+			include('includes/class-copy-mailer.php');
 		}
 
 		public function initialize() {
@@ -188,6 +193,11 @@ if (!class_exists('CWG_Instock_Notifier')) {
 				$default_country_code = isset($get_option['default_country']) ? $get_option['default_country'] : '';
 				$custom_country_placeholder = isset($get_option['default_country_placeholder']) ? $get_option['default_country_placeholder'] : 'default';
 				$custom_placehoder_value = isset($get_option['custom_placeholder']) ? $get_option['custom_placeholder'] : '';
+				/**
+				 * Hook cwginstock localization array
+				 *
+				 * @since 1.0.0
+				 */
 				$translation_array = apply_filters('cwginstock_localization_array', array(
 					'ajax_url' => $form_submission_mode ? rest_url() . 'back-in-stock/v1/subscriber/create/' : admin_url('admin-ajax.php'),
 					'default_ajax_url' => admin_url('admin-ajax.php'),
@@ -215,7 +225,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 					$read_more = '.products .outofstock .button {display: none; }';
 					wp_add_inline_style('cwginstock_frontend_css', $read_more);
 				}
-				//google v3 recaptcha 
+				//google v3 recaptcha
 				$is_v3 = CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ? 'yes' : 'no';
 				$hide_recaptchav3_badge = 'yes' == $is_v3 && isset($get_option['recaptchav3_badge_hide']) && '' != $get_option['recaptchav3_badge_hide'] ? true : false;
 				if ($hide_recaptchav3_badge) {
@@ -238,16 +248,37 @@ if (!class_exists('CWG_Instock_Notifier')) {
 		public function load_plugin_textdomain() {
 			$domain = 'back-in-stock-notifier-for-woocommerce';
 			$dir = untrailingslashit(WP_LANG_DIR);
+			/**
+			 * Filter hook to allow other parts of the code to modify the locale value if needed
+			 * 
+			 * @since 1.0.0
+			 */
 			$locale = apply_filters('plugin_locale', get_locale(), $domain);
 			$exists = load_textdomain($domain, $dir . '/plugins/' . $domain . '-' . $locale . '.mo');
 			if ($exists) {
 				return $exists;
 			} else {
+				/**
+				 * Loads a plugin's translated strings
+				 * 
+				 * @since 1.0.0
+				 */
 				load_plugin_textdomain($domain, false, basename(dirname(__FILE__)) . '/languages/');
 			}
 		}
 
+		public function declare_wc_compatibility() {
+			if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
+				FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
+			}
+		}
+
 		public function add_screen_ids_to_woocommerce( $screen_ids) {
+			/**
+			 * Filter hook to modify or add to the array of additional screen IDs
+			 * 
+			 * @since 1.0.0
+			 */
 			$extend_screen_ids = apply_filters('cwginstock_screen_ids', array('edit-cwginstocknotifier', 'cwginstocknotifier_page_cwg-instock-mailer'));
 			$screen_ids = array_merge($screen_ids, $extend_screen_ids);
 			return $screen_ids;
@@ -270,7 +301,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 	 * @since 1.0
 	 */
 	function CWG_Instock_Notifier() {
-		include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+		include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 		if (cwg_is_woocommerce_activated()) {
 			return CWG_Instock_Notifier::instance();
 		}
@@ -279,7 +310,7 @@ if (!class_exists('CWG_Instock_Notifier')) {
 	if (!function_exists('cwg_is_woocommerce_activated')) {
 
 		function cwg_is_woocommerce_activated() {
-			include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+			include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 			if (is_plugin_active('woocommerce/woocommerce.php')) {
 				return true;
 			} elseif (is_plugin_active_for_network('woocommerce/woocommerce.php')) {

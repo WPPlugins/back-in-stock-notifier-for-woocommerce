@@ -33,14 +33,16 @@ if (!class_exists('CWG_Template')) {
 				$this->template_name
 			));
 
-
 			// Get plugins template file.
 			if (!$template) {
 				$template = $default_path . $this->template_name;
 			}
-						
+			/**
+			 * Filter for locate template
+			 * 
+			 * @since 1.0.0
+			 */
 			return apply_filters('cwginstock_locate_template', $template, $this->template_name, $template_path, $default_path, $this->args);
-			
 		}
 
 		public function get_template() {

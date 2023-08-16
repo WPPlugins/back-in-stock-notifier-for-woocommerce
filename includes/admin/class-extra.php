@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('CWG_Instock_Premium_Extensions')) {
 
 	class CWG_Instock_Premium_Extensions {
+	
 
 		public function __construct() {
 			add_action('admin_menu', array($this, 'add_settings_menu'), 999);
@@ -20,6 +21,11 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 		}
 
 		public function display_as_html() {
+			/**
+			 * Filter for add-on list
+			 * 
+			 * @since 1.0.0
+			 */
 			$array_of_extensions = apply_filters('cwginstock_addon_list_with_link', array(
 				'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/',
 				'WPML - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/wpml/',
@@ -64,7 +70,6 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 				<?php
 				$i = 1;
 				foreach ($array_of_extensions as $name => $url) {
-
 					$final_url = '' != $url ? $url : 'http://codewoogeek.online/product-category/back-in-stock-notifier/';
 					?>
 
@@ -106,7 +111,6 @@ if (!class_exists('CWG_Instock_Premium_Extensions')) {
 			</div>
 			<?php
 		}
-
 	}
 
 	new CWG_Instock_Premium_Extensions();

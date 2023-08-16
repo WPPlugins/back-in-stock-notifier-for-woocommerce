@@ -34,7 +34,11 @@ if (!class_exists('CWG_Instock_API')) {
 					'value' => ( 'AND' == $relation || $this->variation_id > '0' || $this->variation_id > 0 ) ? $this->variation_id : 'no_data_found',
 				),
 			);
-
+			/**
+			 * Filter to modify the meta query used to retrieve the list of subscribers
+			 * 
+			 * @since 1.0.0
+			 */
 			$args['meta_query'] = apply_filters('cwginstock_metaquery', $meta_query);
 			$get_posts = get_posts($args);
 
@@ -234,6 +238,21 @@ if (!class_exists('CWG_Instock_API')) {
 			return $sku;
 		}
 
+		public function get_product_price( $id) {
+			$price = '';
+			if (!get_post_meta($id, 'cwginstock_bypass_id', true)) {
+				$pid = get_post_meta($id, 'cwginstock_pid', true);
+			} else {
+				$pid = get_post_meta($id, 'cwginstock_bypass_pid', true);
+			}
+			$product = wc_get_product($pid);
+			if ($product) {
+				$price = $product->get_price();
+				$formatted_price = wc_price($price);
+			}
+			return $formatted_price;
+		}
+
 		public function get_product_image( $id, $size = 'woocommerce_thumbnail') {
 			$image = '';
 			if (!get_post_meta($id, 'cwginstock_bypass_pid', true)) {
@@ -293,10 +312,16 @@ if (!class_exists('CWG_Instock_API')) {
 						} else {
 							$query_arg = array('add-to-cart' => $pid);
 						}
+						//generate a URL 
 						$url = esc_url_raw(add_query_arg($query_arg, $get_permalink));
 					}
 				}
 			}
+			/**
+			 * Filter for cart link
+			 * 
+			 * @since 1.0.0
+			 */
 			return apply_filters('cwginstock_cart_link', $url, $pid, $id);
 		}
 

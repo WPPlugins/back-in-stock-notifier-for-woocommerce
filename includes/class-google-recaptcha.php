@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 
 	class CWG_Instock_Google_Recaptcha {
+	
 
 		public function __construct() {
 			$options = get_option('cwginstocksettings');
@@ -27,6 +28,11 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 					$variation_id = intval($variation_id);
 					$options = $this->options;
 					$bool = true;
+										/**
+										 * Filter for bypassing reCAPTCHA in the subscribe form.
+										 * 
+										 * @since 1.0.0
+										 */
 					if ($variation_id > 0 && apply_filters('cwginstock_bypass_recaptcha', $bool, $product_id, $variation_id)) {
 						?>
 						<div id="cwg-google-recaptcha"></div>
@@ -195,7 +201,6 @@ if (!class_exists('CWG_Instock_Google_Recaptcha')) {
 				<?php
 			}
 		}
-
 	}
 
 	$instock_recaptcha = new CWG_Instock_Google_Recaptcha();

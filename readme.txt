@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online/product-category/back-in-stock-notifier/
 Requires at least: 4.7
-Tested up to: 6.1.1
+Tested up to: 6.2.2
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -243,6 +243,15 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 4.0.0 on 24th June 2023
+New: HPOS Compatibility
+New: "Instockmail On" section in "All Subscribers" list table
+New: Shortcodes for '{product_price}'
+New: Cachebuster for instock URL
+New: Customizing Settings for Admin Emails
+Tweak : Removed white space in class name
+Tweak: Tested with WooCommerce 7.8.0 and WordPress 6.2.2
+
 Version 3.2 on 29th November 2022
 Fix: Theme Search Functionality
 

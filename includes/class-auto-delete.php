@@ -5,6 +5,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('CWG_Instock_Auto_Delete')) {
 
 	class CWG_Instock_Auto_Delete {
+	
 
 		public function __construct() {
 			register_activation_hook(CWGINSTOCK_FILE, array($this, 'register_schedule'));
@@ -66,7 +67,6 @@ if (!class_exists('CWG_Instock_Auto_Delete')) {
 				}
 			}
 		}
-
 	}
 
 	new CWG_Instock_Auto_Delete();

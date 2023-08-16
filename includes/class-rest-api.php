@@ -93,6 +93,11 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 						$obj->insert_custom_data($id, $body_decode_json, array('subscriber_name'));
 						$get_count = $obj->get_subscribers_count($product_id, 'cwg_subscribed');
 						update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
+						/**
+						 * Perform action after inserting the subscriber.
+						 * 
+						 * @since 1.0.0
+						 */
 						do_action('cwginstock_after_insert_subscriber', $id, $body_decode_json);
 						update_post_meta($id, 'cwginstock_created_via', 'rest_api');
 						//logger
@@ -222,10 +227,16 @@ if (!class_exists('CWG_REST_API_Instock_Notifier')) {
 				$id = $body_decode_json['ID'];
 				$id = $obj->update_subscriber($id, $status);
 				if ($id) {
+					// perform the insertion of data for a subscriber into the database
 					$obj->insert_data($id);
 					$obj->insert_custom_data($id, $body_decode_json, array('subscriber_name'));
 					$get_count = $obj->get_subscribers_count($product_id, 'cwg_subscribed');
 					update_post_meta($product_id, 'cwg_total_subscribers', $get_count);
+					/**
+					 * Perform action after insertion.
+					 * 
+					 * @since 1.0.0
+					 */
 					do_action('cwginstock_after_insert_subscriber', $id, $body_decode_json);
 					update_post_meta($id, 'cwginstock_created_via', 'rest_api');
 					//logger

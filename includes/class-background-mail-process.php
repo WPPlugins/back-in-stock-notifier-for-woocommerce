@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 
 class CWG_Instock_Mail_Process extends WP_Background_Process {
 
+
 	/**
 	 * Protected Variable
 	 *
@@ -71,5 +72,4 @@ class CWG_Instock_Mail_Process extends WP_Background_Process {
 	protected function complete() {
 		parent::complete();
 	}
-
 }

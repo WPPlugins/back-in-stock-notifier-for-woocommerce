@@ -30,7 +30,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			//WPC Variation Radio Button Plugin Compatible for variation
 			add_filter('woovr_variation_availability', array($this, 'display_subscribe_form_in_wpcradiobutton'), 10, 2);
 			add_action('woocommerce_event_ticket_manager_add_to_cart', array($this, 'display_in_simple_product'), 31);
-			//template 
+			//template
 			add_filter('cwginstock_locate_template', array($this, 'force_template_from_plugin'), 10, 5);
 			add_filter('cwginstock_success_subscription_html', array($this, 'replace_shortcode_for_message'), 10, 3);
 			add_filter('cwginstock_error_subscription_html', array($this, 'replace_shortcode_for_message'), 10, 3);
@@ -38,6 +38,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
 		public function display_in_simple_product() {
 			global $product;
+			/**
+			 * Displaying the subscribe box related to a simple product
+			 * 
+			 * @since 1.0.0
+			 */
 			$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, array());
 			echo do_shortcode($this->display_subscribe_box($product, array(), $display_filter));
 		}
@@ -48,13 +53,24 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 		}
 
 		public function display_in_grouped_product( $value, $child) {
+			/**
+			 * Displaying the subscribe box related to a grouped products.
+			 * 
+			 * @since 1.0.0
+			 */
 			$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $child, array());
 			$value = $value . $this->display_subscribe_box($child, array(), $display_filter);
 			return $value;
 		}
 
 		public function compatible_with_producttable_pro( $keyword, $table_ID, $settings, $column_settings, $product) {
+			/**
+			 * Comptible with producttable pro.
+			 * 
+			 * @since 1.0.0
+			 */
 			$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, array());
+			//checks the value of the variable $keyword is equal to the string 'stock" 
 			if ('stock' == $keyword) {
 				echo do_shortcode($this->display_subscribe_box($product, array(), $display_filter));
 			}
@@ -65,10 +81,20 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			$product_type = $product->get_type();
 			// Get Available variations?
 			if ('variable' == $product_type) {
+				/**
+				 * Filter allows to adjust the threshold at which the variation selection method is switched. 
+				 *
+				 * @since 1.0.0
+				 */
 				$get_variations = count($product->get_children()) <= apply_filters('woocommerce_ajax_variation_threshold', 30, $product);
 				$get_variations = $get_variations ? $product->get_available_variations() : false;
+				// Checks if the variable $get_variations is false, implying that there are no variations available for the product
 				if (!$get_variations) {
-
+					/**
+					 * Filter for display subscribe form
+					 * 
+					 * @since 1.0.0
+					 */
 					$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, array());
 					echo do_shortcode($this->display_subscribe_box($product, array(), $display_filter));
 				}
@@ -91,10 +117,13 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 				$variation_id = 0;
 			}
 
-
+			/**
+			 * Default allowed status
+			 * 
+			 * @since 1.0.0
+			 */
 			$default_stock_status = apply_filters('cwg_default_allowed_status', array('outofstock'), $product, $variation);
 			if ($check_guest_visibility && $check_member_visibility && ( $this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id) ) && $this->visibility_on_regular_or_sale($product, $variation) && $this->is_viewable_for_product_tag($product_id)) {
-
 				if ($display) {
 					if (!$variation && !$product->is_in_stock() || ( !$variation && in_array($stock_status, $default_stock_status) ) || ( ( !$variation && ( ( $product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1) ) || $product->is_on_backorder(1) ) && $visibility_backorder ) )) {
 						return $this->html_subscribe_form($product);
@@ -104,8 +133,18 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 				} else {
 					ob_start();
 					if (!$variation && !$product->is_in_stock() || ( !$variation && in_array($stock_status, $default_stock_status) ) || ( ( !$variation && ( ( $product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1) ) || $product->is_on_backorder(1) ) && $visibility_backorder ) )) {
+						/**
+						 * 'cwginstock_custom_form' action with two parameters: $product and $variation
+						 * 
+						 * @since 1.0.0
+						 */
 						do_action('cwginstock_custom_form', $product, $variation);
 					} elseif ($variation && !$variation->is_in_stock() || ( $variation && in_array($stock_status, $default_stock_status) ) || ( ( $variation && ( ( $variation->managing_stock() && $variation->backorders_allowed() && $variation->is_on_backorder(1) ) || $variation->is_on_backorder(1) ) && $visibility_backorder ) )) {
+						/**
+						 * 'cwginstock_custom_form' action with two parameters: $product and $variation
+						 * 
+						 * @since 1.0.0
+						 */
 						do_action('cwginstock_custom_form', $product, $variation);
 					}
 					return ob_get_clean();
@@ -128,6 +167,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 				$variation_id = 0;
 			}
 			//wp_enqueue_script('cwginstock_jquery_validation');
+			/**
+			 * Before Subscribe form
+			 * 
+			 * @since 1.0.0
+			 */
 			do_action('cwg_instock_before_subscribe_form');
 
 			$security = wp_create_nonce('codewoogeek-product_id-' . $product_id);
@@ -142,8 +186,6 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			$subscriber_name = trim($subscriber_name) != '' ? $subscriber_name : '';
 			$subscriber_phone = '';
 
-
-
 			$args = array('variation_class' => $variation_class, 'get_option' => $get_option, 'instock_api' => $instock_api, 'name_field_visibility' => $name_field_visibility, 'phone_field_visibility' => $phone_field_visibility, 'product_id' => $product_id, 'variation_id' => $variation_id, 'security' => $security, 'name_placeholder' => $name_placeholder, 'placeholder' => $placeholder, 'subscriber_name' => $subscriber_name, 'email' => $email, 'subscriber_phone' => $subscriber_phone, 'button_label' => $button_label);
 			$template = new CWG_Template('default-form.php', $args);
 			$template->get_template();
@@ -153,6 +195,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
 		public function display_in_variation( $atts, $product, $variation) {
 			$get_stock = $atts['availability_html'];
+			/**
+			 * Displaying the subscribe box related to a variable products.
+			 * 
+			 * @since 1.0.0
+			 */
 			$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, $variation);
 			$atts['availability_html'] = $get_stock . $this->display_subscribe_box($product, $variation, $display_filter);
 			return $atts;
@@ -312,8 +359,12 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 				}
 
 				if ($check_guest_visibility && $check_member_visibility && ( $this->is_viewable($product_id, $variation_id) && $this->is_viewable_for_category($product_id) ) && $this->visibility_on_regular_or_sale($product, $variation) && $this->is_viewable_for_product_tag($product_id)) {
-
 					if ($is_not_variation && $display_popup && ( !$variation && !$product->is_in_stock() || ( ( !$variation && ( ( $product->managing_stock() && $product->backorders_allowed() && $product->is_on_backorder(1) ) || $product->is_on_backorder(1) ) && $visibility_backorder ) ) )) {
+						/**
+						 * Trigger the 'cwginstock_custom_form' action hook to display a custom form for product availability
+						 * 
+						 * @since 1.0.0
+						 */
 						do_action('cwginstock_custom_form', $product, $variation);
 					}
 				}
@@ -322,6 +373,11 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
 		public function display_subscribe_form_in_wpcradiobutton( $stock_html, $variation) {
 			global $product;
+			/**
+			 * Display the subscribe form based on the specific product and variation.
+			 * 
+			 * @since 1.0.0
+			 */
 			$display_filter = apply_filters('cwginstock_display_subscribe_form', true, $product, $variation);
 			$stock_html = $stock_html . $this->display_subscribe_box($product, $variation, $display_filter);
 			return $stock_html;

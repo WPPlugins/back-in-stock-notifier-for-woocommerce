@@ -55,7 +55,11 @@ if (!class_exists('CWG_Instock_Webhook')) {
 				$pid = get_post_meta($resource_id, 'cwginstock_pid', true);
 				$sku = new CWG_Instock_API();
 				$sku = $sku->get_product_sku($resource_id);
-
+				/**
+				 * Filter for payload data
+				 * 
+				 * @since 1.0.0
+				 */
 				$subscriber_data = apply_filters('cwginstock_payload_data', array(
 					'name' => $subscriber_name,
 					'email' => $subscriber_email,
@@ -74,6 +78,11 @@ if (!class_exists('CWG_Instock_Webhook')) {
 			//post type
 			$post_type = $post->post_type;
 			if ('cwginstocknotifier' == $post_type) {
+				/**
+				 * Action for subscriber update
+				 * 
+				 * @since 1.0.0
+				 */
 				do_action('cwginstock_subscriber_updated', $post->ID);
 			}
 		}

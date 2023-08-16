@@ -25,7 +25,14 @@
 								<input type="tel" class="cwgstock_phone" name="cwgstock_phone"/>
 							<?php } ?>
 						</div>
-						<?php do_action('cwg_instock_after_email_field', $product_id, $variation_id); ?>
+						<?php
+						/**
+						 * Executed after the email input field in the form.
+						 * 
+						 * @since 1.0.0
+						 */
+						do_action('cwg_instock_after_email_field', $product_id, $variation_id);
+						?>
 						<input type="hidden" class="cwg-phone-number" name="cwg-phone-number" value=""/>
 						<input type="hidden" class="cwg-phone-number-meta" name="cwg-phone-number-meta" value=""/>
 						<input type="hidden" class="cwg-product-id" name="cwg-product-id" value="<?php echo intval($product_id); ?>"/>
@@ -33,9 +40,17 @@
 						<input type="hidden" class="cwg-security" name="cwg-security" value="<?php esc_html_e($security); ?>"/>
 						<div class="form-group center-block" style="text-align:center;">
 							<?php $additional_class_name = isset($get_option['btn_class']) && '' != $get_option['btn_class'] ? str_replace(',', ' ', $get_option['btn_class']) : ''; ?>
-							<input type="submit" name="cwgstock_submit" class="cwgstock_button <?php esc_html_e($additional_class_name); ?>" <?php echo do_shortcode(apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id)); ?> value="<?php esc_html_e($instock_api->sanitize_text_field($button_label)); ?>"/>
+							<input type="submit" name="cwgstock_submit" class="cwgstock_button <?php esc_html_e($additional_class_name); ?>" 
+							<?php
+							/**
+							 * Submit Attribute
+							 * 
+							 * @since 1.0.0
+							 */
+							echo do_shortcode(apply_filters('cwgstock_submit_attr', '', $product_id, $variation_id));
+							?>
+							 value="<?php esc_html_e($instock_api->sanitize_text_field($button_label)); ?>"/>
 						</div>
-
 						<div class="cwgstock_output"></div>
 						<?php
 						if (!isset($get_option['enable_troubleshoot']) || '1' != $get_option['enable_troubleshoot']) {
@@ -45,7 +60,11 @@
 				</div>
 							<?php
 						}
-
+						/**
+						 * Executed after the submit button
+						 *
+						 * @since 1.0.0
+						 */
 						do_action('cwginstock_after_submit_button', $product_id, $variation_id);
 						?>
 

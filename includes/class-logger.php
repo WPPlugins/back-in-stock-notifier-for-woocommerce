@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('CWG_Instock_Logger')) {
 
 	class CWG_Instock_Logger {
+	
 
 		public function __construct( $status = '', $message = '') {
 			$this->status = $status;
@@ -103,7 +104,6 @@ if (!class_exists('CWG_Instock_Logger')) {
 					break;
 			}
 		}
-
 	}
 
 }

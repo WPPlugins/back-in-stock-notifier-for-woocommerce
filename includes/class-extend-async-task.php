@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 
 class CWG_Background_Task extends WP_Async_Task {
 
+
 	protected $action = 'cwginstock_trigger_status';
 
 	/**
@@ -31,7 +32,5 @@ class CWG_Background_Task extends WP_Async_Task {
 	 * Run the async task action
 	 */
 	protected function run_action() {
-		
 	}
-
 }

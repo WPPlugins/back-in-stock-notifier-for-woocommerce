@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('CWG_Instock_Notifier_Privacy')) {
 
 	class CWG_Instock_Notifier_Privacy {
+	
 
 		public function __construct() {
 			add_filter('wp_privacy_personal_data_exporters', array($this, 'register_instock_notifier_exporter'));
@@ -137,7 +138,6 @@ if (!class_exists('CWG_Instock_Notifier_Privacy')) {
 
 			return $to_be_export;
 		}
-
 	}
 
 	new CWG_Instock_Notifier_Privacy();
