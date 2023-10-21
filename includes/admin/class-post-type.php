@@ -53,6 +53,7 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			add_action('pre_get_posts', array($this, 'sort_total_subscribers'), 999);
 			add_filter('pre_get_posts', array($this, 'custom_search_query'));
 			add_filter('wp_untrash_post_status', array($this, 'wp_untrash_post_status'), 10, 3);
+			add_action('cwginstock_manual_email_sent', array($this, 'manual_instock_mail_sent'), 999, 2);
 		}
 
 		/**
@@ -240,8 +241,11 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 					esc_html_e(gmdate('y-m-d h:i:s'));
 					break;
 				case 'instockmail_on':
-					if (get_post_status() == 'cwg_mailsent') {
-						esc_html_e(get_the_modified_time('y-m-d h:i:s'));
+					$cwginstock_mail_on = get_post_meta($post_id, 'cwginstock_mail_on', true);
+					if ($cwginstock_mail_on) {
+						echo esc_html(date_i18n('Y/m/d \a\t g:i a', $cwginstock_mail_on));
+					} elseif (get_post_status() !== 'cwg_subscribed') {
+						esc_html_e(get_the_modified_time('Y/m/d \a\t g:i a'));
 					}
 					break;
 				default:
@@ -377,6 +381,12 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 								'type' => 'success',
 								'message' => $replace,
 							));
+							/**
+							 * Action hook for retrieving the timestamp when the manual in-stock mail is triggered
+							 * 
+							 * @since 4.0.1
+							 */
+							do_action('cwginstock_manual_email_sent', $post_id, time());
 						} else {
 							$error_msg = __('Unable to send Instock mail to this {email_id}', 'back-in-stock-notifier-for-woocommerce');
 							$error_replace = str_replace('{email_id}', $get_email, $error_msg);
@@ -741,6 +751,10 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 			}
 
 			return $new_status;
+		}
+
+		public function manual_instock_mail_sent( $subscriber_id, $action_triggered_time) {
+			update_post_meta($subscriber_id, 'cwginstock_mail_on', $action_triggered_time);
 		}
 
 	}

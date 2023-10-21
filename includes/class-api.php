@@ -8,6 +8,12 @@ if (!class_exists('CWG_Instock_API')) {
 
 	class CWG_Instock_API {
 
+		private $product_id;
+		private $variation_id;
+		private $subscriber_email;
+		private $user_id;
+		private $language;
+
 		public function __construct( $product_id = 0, $variation_id = 0, $user_email = '', $user_id = 0, $language = 'en_US') {
 			$this->product_id = $product_id;
 			$this->variation_id = $variation_id;

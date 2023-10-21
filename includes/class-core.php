@@ -25,6 +25,7 @@ if (!class_exists('CWG_Instock_Core')) {
 			add_filter('cwginstock_trigger_status_variation', array($this, 'get_product_bundle_subscribers'), 10, 2);
 			add_filter('cwg_before_process_instock_email', array($this, 'product_visibility_check'), 10, 3);
 			add_filter('cwg_before_process_instock_email', array($this, 'minimum_stock_quantity_check'), 999, 3);
+			add_action('cwginstock_auto_email_sent', array($this, 'instock_mail_sent'), 999, 2);
 		}
 
 		public function initialize() {
@@ -229,6 +230,12 @@ if (!class_exists('CWG_Instock_Core')) {
 									$mail_status = $api->mail_sent_status($each_id); // update mail sent status
 									$logger = new CWG_Instock_Logger('info', "Automatic Instock Mail Triggered for ID #$each_id with #$get_email");
 									$logger->record_log();
+									/**
+									 * Action hook for retrieving the timestamp when the automatic in-stock mail is triggered
+									 * 
+									 * @since 4.0.1
+									 */
+									do_action('cwginstock_auto_email_sent', $each_id, time());
 								} else {
 									$api = new CWG_Instock_API();
 									$mail_status = $api->mail_not_sent_status($each_id);
@@ -291,6 +298,10 @@ if (!class_exists('CWG_Instock_Core')) {
 			$min_stock_value = isset($options['set_stock_quantity_for_instock_mail']) && ( '' != $options['set_stock_quantity_for_instock_mail'] || 0 < $options['set_stock_quantity_for_instock_mail'] ) ? true : false;
 			$bool = $min_stock_value && $product && $product->managing_stock() && isset($options['set_stock_quantity_for_instock_mail']) && $product->get_stock_quantity() < $options['set_stock_quantity_for_instock_mail'] ? false : $bool;
 			return $bool;
+		}
+
+		public function instock_mail_sent( $subscriber_id, $action_triggered_time) {
+			update_post_meta($subscriber_id, 'cwginstock_mail_on', $action_triggered_time);
 		}
 
 	}

@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online/product-category/back-in-stock-notifier/
 Requires at least: 4.7
-Tested up to: 6.2.2
+Tested up to: 6.3
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -79,7 +79,7 @@ We keep support this plugin based on our paid extensions. Anyone can afford to b
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/polylang/"><strong>Polylang - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $10.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/import-csv/"><strong>Import CSV - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $10.00</strong></a></li>
     <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier/edit-subscribers/"><strong>Edit Subscribers - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $10.00</strong></a></li>
-    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/"><strong>Bundle Add-ons(All Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $40.00</strong></a></li>
+    <li><a href="https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/"><strong>Bundle Add-ons(All Add-ons with discounted price) - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $49.00</strong></a></li>
     <li><a href="https://codewoogeek.online/product-category/back-in-stock-notifier/"><strong>and more coming soon</strong></a></li>
 </ol>
 &nbsp;
@@ -128,9 +128,9 @@ Import CSV add-on is for Back In Stock Notifier plugin, using this add-on you ca
 
 Edit Subscribers is an add-on for Back In Stock Notifier - Using this add-on admin can edit already subscribed user entries without any hassle. Let say you found that entries of subscriptions contain wrong information which you want to correct it, with this add-on you can able to achieve that easily.
 
-[<strong>Bundle Add-ons(All 11 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $40.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
+[<strong>Bundle Add-ons(All 11 Add-ons with discounted price) + Future any New Add-ons - Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro - $49.00</strong>](https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/)
 
-Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(11 Add-ons x 10$ = 110$) which is only $40 for all eleven add-ons + any new add-ons(future), this will also has unlimited license with premium support.
+Some people need few add-ons and some people need all add-ons, so for them we created bundle add-ons with discounted price(11 Add-ons x 10$ = 110$) which is only $49 for all eleven add-ons + any new add-ons(future), this will also has unlimited license with premium support.
 
 
 == Something Went Wrong Error ==
@@ -243,6 +243,11 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 4.0.1 on 16th August 2023
+Tweak: Formatted time for "Instockmail On" section in "All Subscribers" list table
+Fix: PHP Warning Deprecated: Creation of dynamic property is deprecated
+Tweak: Tested with WooCommerce 8.0.2 and WordPress 6.3
+
 Version 4.0.0 on 24th June 2023
 New: HPOS Compatibility
 New: "Instockmail On" section in "All Subscribers" list table
