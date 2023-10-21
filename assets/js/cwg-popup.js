@@ -13,12 +13,14 @@ var popup_notifier = {
             var current = jQuery(this);
             var product_id = current.attr('data-product_id');
             var variation_id = current.attr('data-variation_id');
+            var quantity = current.attr('data-quantity');
             var security = current.attr('data-security');
 
             var data = {
                 action: 'cwg_trigger_popup_ajax',
                 product_id: product_id,
                 variation_id: variation_id,
+                quantity: quantity,
                 security: security
             };
             if (recaptcha_enabled == '1' && is_v3_recaptcha == 'yes') {
@@ -38,12 +40,14 @@ var popup_notifier = {
                     var current = jQuery(currentel);
                     var product_id = current.attr('data-product_id');
                     var variation_id = current.attr('data-variation_id');
+                    var quantity = current.attr('data-quantity');
 
 
                     var data = {
                         action: 'cwg_trigger_popup_ajax',
                         product_id: product_id,
                         variation_id: variation_id,
+                        quantity:quantity,
                         security: token
                     };
                     popup_notifier.perform_ajax(data);

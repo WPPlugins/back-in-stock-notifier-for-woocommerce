@@ -128,3 +128,7 @@ div.cwg-section .cwg-addon-title {
     border-top:  13px solid transparent;
     border-bottom:  13px solid transparent;
 }
+
+.wp-admin.wc-wp-version-gte-53 .select2-container--default .select2-results__option--highlighted[aria-selected], .wp-admin.wc-wp-version-gte-53 .select2-container--default .select2-results__option--highlighted[data-selected] {
+	background-color: #0073aa !important;
+}

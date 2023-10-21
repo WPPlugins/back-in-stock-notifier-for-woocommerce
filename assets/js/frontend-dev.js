@@ -4,6 +4,7 @@ var security_error = cwginstock.security_error;
 var userid = cwginstock.user_id;
 var emptyname = cwginstock.empty_name;
 var emptyemail = cwginstock.empty_email;
+var emptyquantity = cwginstock.empty_quantity;
 var invalidemail = cwginstock.invalid_email;
 var recaptcha_enabled = cwginstock.enable_recaptcha;
 var recaptcha_site_key = cwginstock.recaptcha_site_key;
@@ -21,6 +22,7 @@ var subscriber_phone = '';
 var phone_meta_data = '';
 var phone_error = cwginstock.phone_field_error;
 var is_phone_field_optional = cwginstock.is_phone_field_optional;
+var is_quantity_field_optional = cwginstock.is_quantity_field_optional;
 var hide_country_placeholder = cwginstock.hide_country_placeholder;
 var default_country_code = cwginstock.default_country_code;
 
@@ -82,7 +84,7 @@ var instock_notifier = {
     generate_v3_response: function () {
         if (recaptcha_enabled == '1' && is_v3_recaptcha == 'yes') {
             grecaptcha.ready(function () {
-                grecaptcha.execute(recaptcha_site_key, {action: 'subscribe_form'}).then(function (token) {
+                grecaptcha.execute(recaptcha_site_key, { action: 'subscribe_form' }).then(function (token) {
                     var hasClass = document.getElementsByClassName("cwg-security");
                     if (hasClass.length > 0) {
                         document.getElementsByClassName("cwg-security")[0].value = token;
@@ -102,6 +104,14 @@ var instock_notifier = {
         var submit_button_obj = jQuery(this);
         var subscriber_name = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_name').val();
         var email_id = jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_email').val();
+        var quantity = jQuery(this).closest('.cwginstock-subscribe-form').find('.add_quantity_field').val();
+        if (quantity === '' || quantity <= 0) {
+            if (is_quantity_field_optional == '2') {
+                jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').fadeIn();
+                jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_output').html("<div class='cwginstockerror' style='color:red;'>" + emptyquantity + "</div>");
+                return false;
+            }
+        }
         //Customised for Phone Field
         if (phone_field == '1') {
             var subscriber_phone = iti.getNumber();//jQuery(this).closest('.cwginstock-subscribe-form').find('.cwgstock_phone').val();
@@ -159,11 +169,12 @@ var instock_notifier = {
                 user_id: userid,
                 security: security,
                 dataobj: cwginstock,
+                custom_quantity: quantity
             };
 
             //jQuery.blockUI({message: null});
             if (jQuery.fn.block) {
-                submit_button_obj.closest('.cwginstock-subscribe-form').block({message: null});
+                submit_button_obj.closest('.cwginstock-subscribe-form').block({ message: null });
             } else {
                 var overlay = jQuery('<div id="cwg-bis-overlay"> </div>');
                 overlay.appendTo(submit_button_obj.closest('.cwginstock-subscribe-form'));

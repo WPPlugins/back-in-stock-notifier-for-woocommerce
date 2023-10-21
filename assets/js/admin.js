@@ -216,6 +216,31 @@ jQuery(function ($) {
                 },
             });
         });
+        $("#submitFormUI").click(function (e) {
+            e.preventDefault();
+            var security = jQuery(this).attr('data-security');
+            jQuery(this).attr('disabled', 'disabled');
+            var backend_view = jQuery('#cwginstock_backend_ui').val();//select the current dropdown
+            var current_event = jQuery(this);
+            var uidata = {
+                action: 'cwginstock_backend_ui',
+                security: security,
+                cwginstock_view: backend_view,
+            };
+            $.ajax({
+                type: 'POST',
+                url: cwg_enhanced_selected_params.ajax_url,
+                data: uidata,
+                success: function (response) {
+                    $('.cwginstock_settings_change_info').html(response.message).css('color', 'green');
+                    current_event.removeAttr('disabled');
+                },
+                error: function (res) {
+                    $('.cwginstock_settings_change_info').html(res.responseJSON.data);
+                    current_event.removeAttr('disabled');
+                },
+            });
+        });
     });
     instock_notifier_recaptcha.init();
 });
