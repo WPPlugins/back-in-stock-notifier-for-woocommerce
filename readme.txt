@@ -3,9 +3,9 @@ Contributors: codewoogeek
 Tags: WooCommerce, waitlist, out of stock, email, notification, back in stock alerts, product restock notifications, inventory management, waitlist notifications, inventory tracking, stock availability, customer retention, restocking strategy, email notifications, WooCommerce waitlist, restock alerts
 Donate link: [https://codewoogeek.online/product-category/back-in-stock-notifier/](https://codewoogeek.online/product-category/back-in-stock-notifier/)
 Requires at least: 4.7
-Tested up to: 6.3.2
+Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 5.0.0
+Stable tag: 5.0.1
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -235,6 +235,9 @@ If your product is in stock and your subscribers didn't get emails, do the follo
 
 
 == Changelog ==
+Version 5.0.1 on 23rd October 2023
+Fix: Critical error occur on WooCommerce Subscriptions
+
 Version 5.0.0 on 21st October 2023
 New: Settings Page UI - Changeable on the Status Page.
 New: Quantity Field for the Front-End Subscription Form.

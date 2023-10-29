@@ -55,7 +55,7 @@ if ( ! class_exists( 'CWG_Instock_Post_Type' ) ) {
 			add_filter( 'wp_untrash_post_status', array( $this, 'wp_untrash_post_status' ), 10, 3 );
 			add_action( 'cwginstock_manual_email_sent', array( $this, 'manual_instock_mail_sent' ), 999, 2 );
 			add_filter( 'post_date_column_status', array( $this, 'alter_date_status' ), 10, 4 );
-			add_filter( 'post_date_column_time', array( $this, 'alter_subscribed_date' ), 10, 4 );
+			add_filter( 'post_date_column_time', array( $this, 'alter_subscribed_date' ), 10, 2 );
 		}
 
 		/**
@@ -266,7 +266,7 @@ if ( ! class_exists( 'CWG_Instock_Post_Type' ) ) {
 			}
 		}
 
-		public function alter_subscribed_date( $date, $post, $type, $mode ) {
+		public function alter_subscribed_date( $date, $post ) {
 			if ( isset( $post->post_type ) && 'cwginstocknotifier' == $post->post_type ) {
 				return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), get_post_timestamp() );
 			} else {
