@@ -2,11 +2,11 @@
 
 class CWG_Instock_Subscription extends CWG_Instock_Mailer {
 
-	public $slug;
-	public $subscriber_id;
-	public $email;
-	public $get_subject;
-	public $get_message;
+	protected $slug;
+	protected $subscriber_id;
+	protected $email;
+	protected $get_subject;
+	protected $get_message;
 
 	public function __construct( $subscriber_id ) {
 		parent::__construct();

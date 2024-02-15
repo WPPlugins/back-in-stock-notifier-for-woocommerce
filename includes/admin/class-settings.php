@@ -686,7 +686,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 				'success_sub_subject' => 'You subscribed to {product_name} at {shopname}',
 				'success_sub_message' => $success_subscribe_message,
 				'enable_instock_mail' => '1',
-				'instock_mail_subject' => 'Product {product_name} has back in stock',
+				'instock_mail_subject' => 'Product {product_name} is back in stock',
 				'instock_mail_message' => $instock_message,
 				'success_subscription' => 'You have successfully subscribed, we will inform you when this product back in stock',
 				'already_subscribed' => 'Seems like you have already subscribed to this product',
@@ -694,7 +694,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 				'invalid_phone_error' => 'Please enter valid Phone Number',
 				'phone_number_too_short' => 'Phone number is too short',
 				'phone_number_too_long' => 'Phone number is too long'
-					));
+			));
 
 			if (is_array($data) && !empty($data)) {
 				add_option('cwginstocksettings', $data);

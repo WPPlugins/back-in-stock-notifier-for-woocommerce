@@ -4,8 +4,8 @@ Tags: WooCommerce, waitlist, out of stock, email, notification, back in stock al
 Donate link: [https://codewoogeek.online/product-category/back-in-stock-notifier/](https://codewoogeek.online/product-category/back-in-stock-notifier/)
 Requires at least: 4.7
 Tested up to: 6.4
-Requires PHP: 5.6
-Stable tag: 5.1.0
+Requires PHP: 7.0
+Stable tag: 5.2.0
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -192,7 +192,7 @@ You can contact us via the support Forum of WordPress or by creating a support t
 
 = Minimum Requirements =
 
-* PHP version 5.6 or greater
+* PHP version 7.0 or greater
 * MySQL 5.6 or greater
 * WooCommerce 3.0+
 * WordPress 4.7+
@@ -235,6 +235,14 @@ If your product is in stock and your subscribers didn't get emails, do the follo
 
 
 == Changelog ==
+Version 5.2.0 on 15th February 2024
+Fix: PHP Deprecated: str_contains(): Passing null to parameter #1 ($haystack) of type string is deprecated
+Fix: PHP Deprecated: Creation of dynamic property CWG_Instock_Mail::$get_message is deprecated
+Tweak: Updated REST API support for fields 'subscriber_phone' and 'custom_quantity' in subscriber endpoints
+Tweak: Updated Webhook support for fields 'subscriber_phone' and 'quantity'
+Tweak: Updated minimum PHP version requirement to 7.0 or greater
+Tweak: Tested with WooCommerce 8.5.2 and WordPress 6.4.3
+
 Version 5.1.0 on 30th November 2023
 New: Show Subscribers Count for Product List Table option added in Troubleshoot Settings
 New: WooCommerce Composite Products Compatibility(From WooCommerce)
