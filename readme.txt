@@ -3,9 +3,9 @@ Contributors: codewoogeek
 Tags: WooCommerce, waitlist, out of stock, email, notification, back in stock alerts, product restock notifications, inventory management, waitlist notifications, inventory tracking, stock availability, customer retention, restocking strategy, email notifications, WooCommerce waitlist, restock alerts
 Donate link: [https://codewoogeek.online/product-category/back-in-stock-notifier/](https://codewoogeek.online/product-category/back-in-stock-notifier/)
 Requires at least: 4.7
-Tested up to: 6.4
+Tested up to: 6.4.3
 Requires PHP: 7.0
-Stable tag: 5.2.0
+Stable tag: 5.2.1
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -235,6 +235,13 @@ If your product is in stock and your subscribers didn't get emails, do the follo
 
 
 == Changelog ==
+Version 5.2.1 on 23rd February 2024
+New: Display "Current Stock Status" of the product in the Product column (Admin Dashboard > Instock Notifier > All Subscribers > Subscribers List Table > "Product" column > Current Stock Status)
+New: Display the "Available Quantity" of the product in the Product column if it is in stock and managed by quantity (Admin Dashboard > Instock Notifier > All Subscribers > Subscribers List Table > "Product" column > Available Quantity).
+New: Added Slovak translation files(Thanks to Vlado Laco) 
+Tweak: Modified "Quantity" column to "Required Quantity"
+Tweak: Tested with WooCommerce 8.6.1
+
 Version 5.2.0 on 15th February 2024
 Fix: PHP Deprecated: str_contains(): Passing null to parameter #1 ($haystack) of type string is deprecated
 Fix: PHP Deprecated: Creation of dynamic property CWG_Instock_Mail::$get_message is deprecated
