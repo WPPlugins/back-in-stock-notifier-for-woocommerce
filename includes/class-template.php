@@ -16,9 +16,9 @@ if ( ! class_exists( 'CWG_Template' ) ) {
 
 		public function __construct( $template_name, $args = '', $template_path = '', $default_path = '' ) {
 			$this->template_name = $template_name;
-			$this->args          = $args;
+			$this->args = $args;
 			$this->template_path = $template_path;
-			$this->default_path  = $default_path;
+			$this->default_path = $default_path;
 		}
 
 		private function locate_template() {
@@ -32,12 +32,10 @@ if ( ! class_exists( 'CWG_Template' ) ) {
 			}
 
 			// Search template file in theme folder.
-			$template = locate_template(
-				array(
-					$template_path . $this->template_name,
-					$this->template_name,
-				)
-			);
+			$template = locate_template( array(
+				$template_path . $this->template_name,
+				$this->template_name
+			) );
 
 			// Get plugins template file.
 			if ( ! $template ) {
@@ -45,7 +43,7 @@ if ( ! class_exists( 'CWG_Template' ) ) {
 			}
 			/**
 			 * Filter for locate template
-			 *
+			 * 
 			 * @since 1.0.0
 			 */
 			return apply_filters( 'cwginstock_locate_template', $template, $this->template_name, $template_path, $default_path, $this->args );
