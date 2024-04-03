@@ -25,7 +25,7 @@ if ( ! class_exists( 'CWG_Sweetalert_Popup' ) ) {
 			$additional_class_name = isset( $get_option['btn_class'] ) && '' != $get_option['btn_class'] ? str_replace( ',', ' ', $get_option['btn_class'] ) : '';
 			/**
 			 * Filter for popup button label
-			 * 
+			 *
 			 * @since 4.0.1
 			 */
 			$popup_button_label_filter = apply_filters( 'cwginstock_popup_btn_label', $button_label, $product, $variation );

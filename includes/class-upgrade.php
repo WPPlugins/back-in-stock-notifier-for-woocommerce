@@ -24,7 +24,7 @@ if ( ! class_exists( 'CWG_Instock_Upgrade' ) ) {
 					if ( $plugin == $our_plugin ) {
 						/**
 						 * Trigger update functionality here
-						 * 
+						 *
 						 * @since 1.0.0
 						 */
 						do_action( 'cwg_instock_upgrade' );
@@ -34,7 +34,7 @@ if ( ! class_exists( 'CWG_Instock_Upgrade' ) ) {
 		}
 
 		public function register_schedule() {
-			//upon update to the plugin perform some actions
+			// upon update to the plugin perform some actions
 			$api = new CWG_Instock_API();
 			$get_meta_values = $api->get_meta_values( 'cwginstock_product_id', 'cwginstocknotifier' );
 			if ( $get_meta_values ) {
@@ -64,13 +64,13 @@ if ( ! class_exists( 'CWG_Instock_Upgrade' ) ) {
 			global $wpdb;
 			$get_option = get_option( 'cwg_data_upgraded', 0 );
 			if ( 0 == $get_option || '0' == $get_option ) {
-				//do upgrade process here
+				// do upgrade process here
 				$key = 'cwg_total_subscribers';
 				$results = $wpdb->get_results( $wpdb->prepare( "SELECT count(pm.post_id) as cpid FROM {$wpdb->postmeta} pm WHERE pm.meta_key = %s", $key ) );
 				if ( $results ) {
 					$count = $results[0]->cpid;
 					if ( $count > 0 ) {
-						//delete it to remove the duplication
+						// delete it to remove the duplication
 						$delete_results = $wpdb->get_results( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE meta_key= %s", $key ) );
 						update_option( 'cwg_data_upgraded', '1' );
 					}

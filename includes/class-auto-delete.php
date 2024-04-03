@@ -49,15 +49,15 @@ if ( ! class_exists( 'CWG_Instock_Auto_Delete' ) ) {
 			$options = get_option( 'cwginstocksettings' );
 			$check_auto_delete_enable = isset( $options['enable_auto_delete'] ) && '1' == $options['enable_auto_delete'] ? true : false;
 			if ( $check_auto_delete_enable ) {
-				$get_days_delete_subscriber = isset( $options['delete_subscribers_for_x_days'] ) && $options['delete_subscribers_for_x_days'] > 0 ? $options['delete_subscribers_for_x_days'] : 7; //default 7 days
+				$get_days_delete_subscriber = isset( $options['delete_subscribers_for_x_days'] ) && $options['delete_subscribers_for_x_days'] > 0 ? $options['delete_subscribers_for_x_days'] : 7; // default 7 days
 				$args = array(
 					'numberposts' => -1,
 					'post_type' => 'cwginstocknotifier',
 					'post_status' => array( 'cwg_unsubscribed', 'cwg_mailsent', 'cwg_converted' ),
 					'fields' => 'ids',
 					'date_query' => array(
-						'before' => gmdate( 'Y-m-d', strtotime( "-$get_days_delete_subscriber days" ) )
-					)
+						'before' => gmdate( 'Y-m-d', strtotime( "-$get_days_delete_subscriber days" ) ),
+					),
 				);
 				$posts = get_posts( $args );
 				if ( is_array( $posts ) && ! empty( $posts ) ) {

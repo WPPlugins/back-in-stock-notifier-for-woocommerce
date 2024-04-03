@@ -24,7 +24,11 @@ class CWG_Background_Task extends WP_Async_Task {
 		if ( 'product' !== $get_post_type ) {
 			throw new Exception( 'We only want async tasks for products' );
 		}
-		return array( 'product_id' => $product_id, 'stock_status' => $stockstatus, 'object' => $data[3] );
+		return array(
+			'product_id' => $product_id,
+			'stock_status' => $stockstatus,
+			'object' => $data[3],
+		);
 	}
 
 	/**

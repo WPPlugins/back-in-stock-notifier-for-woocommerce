@@ -1,43 +1,43 @@
 # Copyright (C) 2023 codewoogeek
 # This file is distributed under the same license as the Back In Stock Notifier for WooCommerce | WooCommerce Waitlist Pro plugin.
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Back In Stock Notifier for WooCommerce | WooCommerce "
-"Waitlist Pro\n"
+"Waitlist Pro 5.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/back-in-stock-"
 "notifier-for-woocommerce\n"
 "POT-Creation-Date: 2024-02-15 14:27+0000\n"
-"PO-Revision-Date: 2024-02-23 17:39+0530\n"
-"Last-Translator: Vlado Laco <vlado@perties.sk>\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2024-02-29 16:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: Slovenčina\n"
 "Language: sk_SK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Loco https://localise.biz/\n"
 "X-Domain: back-in-stock-notifier-for-woocommerce\n"
+"X-Loco-Version: 2.6.6; wp-6.4.3"
 
 #. %s:
-#: includes/admin/class-post-type.php:590
+#: includes/admin/class-post-type.php:598
 #, php-format
 msgid "%s - Data(s) Manually marked status to Mail Sent"
 msgstr "%s - Ručne označený stav na Pošta odoslaná"
 
 #. %s:
-#: includes/admin/class-post-type.php:614
+#: includes/admin/class-post-type.php:622
 #, php-format
 msgid "%s - Data(s) Manually marked status to Subscribed"
-msgstr "%s - Ručne označený stav na Predplatené"
+msgstr "%s - Ručne označený stav na Registrovaný"
 
 #. %s: count
-#: includes/admin/class-post-type.php:638
+#: includes/admin/class-post-type.php:646
 #, php-format
 msgid "%s - Data(s) Manually marked status to Unsubscribed"
 msgstr "%s - Ručne označený stav na Neodhlásené"
 
-#: includes/admin/class-post-type.php:248
+#: includes/admin/class-post-type.php:256
 msgid "---"
 msgstr "---"
 
@@ -73,12 +73,12 @@ msgid ""
 "After a certain number of days, delete subscribers from the following "
 "statuses: MAIL SENT, UNSUBSCRIBED, and PURCHASED"
 msgstr ""
-"Po určitom počte dní odstráňte odberateľov z nasledujúcich stavov: MAIL "
-"SENT, UNSUBSCRIBED a PURCHASED"
+"Po určitom počte dní odstráňte odberateľov z nasledujúcich stavov: MAIL SENT,"
+" UNSUBSCRIBED a PURCHASED"
 
 #: includes/admin/class-post-type.php:75
 msgid "All Subscribers"
-msgstr "Všetci predplatitelia"
+msgstr "Všetky registrácie"
 
 #: includes/admin/class-post-type.php:67
 msgctxt "All Subscribers"
@@ -93,6 +93,10 @@ msgstr "Odberatelia"
 #: includes/class-auto-delete.php:16
 msgid "Auto Delete Settings"
 msgstr "Nastavenia automatického odstraňovania"
+
+#: includes/admin/class-post-type.php:235
+msgid "Available Quantity:"
+msgstr "Počet k dipozícii:"
 
 #: includes/admin/class-post-type.php:185
 msgid "Avatar"
@@ -134,7 +138,7 @@ msgstr "Procesný motor na pozadí"
 msgid "Background Process Engine - Advanced Settings"
 msgstr "Proces na pozadí - Rozšírené nastavenia"
 
-#: includes/admin/class-post-type.php:685
+#: includes/admin/class-post-type.php:693
 msgid "Bulk Email: "
 msgstr "Hromadný e-mail: "
 
@@ -159,10 +163,10 @@ msgid ""
 "again client reCAPTCHA response) and ignore WP Nonce"
 msgstr ""
 "V predvolenom nastavení táto možnosť nie je začiarknutá, čo znamená, že "
-"reCAPTCHA sa overuje na strane klienta a WP Nonce Overenie na strane "
-"servera, ak túto možnosť začiarknete, potom reCAPTCHA Overenie môže "
-"prebiehať na strane klienta aj servera (opäť overiť odpoveď klienta "
-"reCAPTCHA) a ignorovať WP Nonce"
+"reCAPTCHA sa overuje na strane klienta a WP Nonce Overenie na strane servera,"
+" ak túto možnosť začiarknete, potom reCAPTCHA Overenie môže prebiehať na "
+"strane klienta aj servera (opäť overiť odpoveď klienta reCAPTCHA) a "
+"ignorovať WP Nonce"
 
 #: includes/admin/class-settings.php:592
 msgid ""
@@ -172,15 +176,15 @@ msgstr ""
 "Ak povolíte túto možnosť, k zverejnenému produktu sa bude posielať e-mail o "
 "stave zásob. Stav so súkromným/návrhovým statusom produktu nebude zohľadnený."
 
-#: includes/admin/class-post-type.php:464
+#: includes/admin/class-post-type.php:472
 msgid "Change status to Mail Sent"
-msgstr "Zmena stavu na Mail Sent"
+msgstr "Zmena stavu na Email poslaný"
 
-#: includes/admin/class-post-type.php:464
+#: includes/admin/class-post-type.php:472
 msgid "Change status to Subscribed"
-msgstr "Zmena stavu na Predplatené"
+msgstr "Zmena stavu na Prihlásený"
 
-#: includes/admin/class-post-type.php:464
+#: includes/admin/class-post-type.php:472
 msgid "Change status to Unsubscribed"
 msgstr "Zmena stavu na Odhlásený"
 
@@ -199,6 +203,10 @@ msgstr "Kopírovanie správy so zápisom odberu"
 #: includes/class-copy-mailer.php:20
 msgid "Copy Subscription Mail Subject"
 msgstr "Kopírovať Predmet pošty"
+
+#: includes/admin/class-post-type.php:232
+msgid "Current Stock Status:"
+msgstr "Stav na sklade:"
 
 #: includes/admin/class-settings.php:78 includes/admin/class-settings.php:257
 msgid "Custom Placeholder"
@@ -275,7 +283,7 @@ msgstr "E-mailová adresa potrebná na vykonanie vašej žiadosti"
 
 #: includes/admin/class-settings.php:101
 msgid "Email Already Subscribed Message"
-msgstr "E-mail správa pre Už prihlásený"
+msgstr "E-mail správa pre Už registrovaného"
 
 #: includes/admin/class-settings.php:104
 msgid "Email Field Empty Error"
@@ -308,8 +316,8 @@ msgstr "Povolenie funkcie Súhlasím vo formulári na prihlásenie"
 #: includes/class-troubleshoot.php:17
 msgid "Enable if Subscribe Form Layout Problem/Input Field Overlap"
 msgstr ""
-"Povoliť, ak sa prihlásite na odber Problém s rozložením formulára/"
-"prekrývanie vstupných polí"
+"Povoliť, ak sa prihlásite na odber Problém s rozložením "
+"formulára/prekrývanie vstupných polí"
 
 #: includes/admin/class-settings.php:117
 msgid "Enable Instock Mail"
@@ -379,11 +387,11 @@ msgstr ""
 "Zadajte zástupný symbol pre pole množstva, ktoré sa má zobrazovať vo front-"
 "ende"
 
-#: includes/admin/class-post-type.php:297
+#: includes/admin/class-post-type.php:305
 msgid "Failed"
-msgstr "Neúspešné"
+msgstr "Zaslanie zlyhalo"
 
-#: includes/admin/class-post-type.php:506
+#: includes/admin/class-post-type.php:514
 msgid "Filter by products"
 msgstr "Filtrovanie podľa produktov"
 
@@ -514,7 +522,7 @@ msgid ""
 msgstr ""
 "ID nie je uvedené v žiadosti, skontrolujte svoje údaje a skúste to znova"
 
-#: includes/admin/class-post-type.php:323
+#: includes/admin/class-post-type.php:331
 msgid "ID:"
 msgstr "ID:"
 
@@ -534,6 +542,10 @@ msgstr ""
 "Ignorovanie nastavenia viditeľnosti vypredaných zásob WooCommerce pre "
 "variácie"
 
+#: includes/admin/class-post-type.php:229
+msgid "In Stock"
+msgstr "Naskladnené"
+
 #: includes/admin/class-settings.php:140
 msgid "Inline Subscribe Form"
 msgstr "Inline formulár na prihlásenie"
@@ -542,8 +554,8 @@ msgstr "Inline formulár na prihlásenie"
 msgid "Instock Mail Message"
 msgstr "Instock Mail Správa"
 
-#: includes/admin/class-post-type.php:391
-#: includes/admin/class-post-type.php:662
+#: includes/admin/class-post-type.php:399
+#: includes/admin/class-post-type.php:670
 msgid "Instock mail sent to {email_id} successfully"
 msgstr "Instock mail úspešne odoslaný na adresu {email_id}"
 
@@ -564,7 +576,7 @@ msgstr "Chyba Neplatný e-mail"
 msgid "Invalid Phone Number Error"
 msgstr "Chyba Neplatné telefónne číslo"
 
-#: includes/admin/class-post-type.php:285
+#: includes/admin/class-post-type.php:293
 msgid "Mail Sent"
 msgstr "Odoslaná pošta"
 
@@ -614,7 +626,7 @@ msgstr "Upozornenia o naskladnení"
 msgid "New Subscriber"
 msgstr "Nový odberateľ"
 
-#: includes/admin/class-post-type.php:238
+#: includes/admin/class-post-type.php:246
 msgid "No"
 msgstr "Nie"
 
@@ -633,6 +645,10 @@ msgstr "V koši nebol nájdený žiadny odberateľ"
 #. Description of the plugin
 msgid "Notify subscribed users when products back in stock"
 msgstr "Upozorniť prihlásených používateľov, keď sú produkty opäť na sklade"
+
+#: includes/admin/class-post-type.php:229
+msgid "Out of Stock"
+msgstr "Nenaskladnené"
 
 #: includes/admin/class-post-type.php:77
 msgid "Parent:"
@@ -695,7 +711,7 @@ msgstr "Pop-Up formulár na prihlásenie"
 #: includes/admin/class-post-type.php:123
 msgctxt "post"
 msgid "Failed"
-msgstr "Neúspešné"
+msgstr "Zaslanie zlyhalo"
 
 #: includes/admin/class-post-type.php:113
 msgctxt "post"
@@ -729,7 +745,7 @@ msgstr "Produkt"
 msgid "Product ID required to perform your request"
 msgstr "ID produktu potrebné na vykonanie vašej požiadavky"
 
-#: includes/admin/class-post-type.php:293
+#: includes/admin/class-post-type.php:301
 msgid "Purchased"
 msgstr "Zakúpené"
 
@@ -805,11 +821,15 @@ msgstr ""
 msgid "Requested ID is not a Subscriber ID"
 msgstr "Požadované ID nie je ID účastníka"
 
+#: includes/class-quantity-field.php:117
+msgid "Required Quantity"
+msgstr "Požadované mnžstvo"
+
 #: includes/admin/class-post-type.php:76
 msgid "Search Subscribers"
 msgstr "Vyhľadávanie odberateľov"
 
-#: includes/admin/class-post-type.php:430
+#: includes/admin/class-post-type.php:438
 msgid "Security Check Failed, Please try later"
 msgstr "Kontrola zabezpečenia zlyhala, skúste to neskôr"
 
@@ -892,13 +912,13 @@ msgstr ""
 "Vyberte túto možnosť, ak chcete zobraziť stĺpec \"Počet odberateľov\" v "
 "tabuľke zoznamu produktov (Admin Dashboard>Produkty) "
 
-#: includes/admin/class-post-type.php:464
+#: includes/admin/class-post-type.php:472
 msgid "Send Email"
 msgstr "Zaslať email"
 
-#: includes/admin/class-post-type.php:333
+#: includes/admin/class-post-type.php:341
 msgid "Send Instock Mail"
-msgstr "Odoslať poštu na sklade"
+msgstr "Odoslať email o naskladnený"
 
 #: includes/admin/class-settings.php:20
 msgid "Settings"
@@ -928,8 +948,8 @@ msgstr "Zobraziť formulár na prihlásenie sa na spätné objednávky"
 #: includes/admin/class-settings.php:86
 msgid "Show Subscribe Now Button in Catalog Page(shop/category)"
 msgstr ""
-"Zobraziť tlačidlo Prihlásiť sa k odberu na stránke katalógu (obchod/"
-"kategória)"
+"Zobraziť tlačidlo Prihlásiť sa k odberu na stránke katalógu "
+"(obchod/kategória)"
 
 #: includes/class-troubleshoot.php:25
 msgid "Show Subscribers Count"
@@ -975,14 +995,14 @@ msgstr "Staus"
 msgid "Subscribe Now"
 msgstr "Prihlásiť sa na odber"
 
-#: includes/admin/class-post-type.php:281
+#: includes/admin/class-post-type.php:289
 msgid "Subscribed"
 msgstr "Prihlásený"
 
 #: includes/admin/class-post-type.php:190
-#: includes/admin/class-post-type.php:263
+#: includes/admin/class-post-type.php:271
 msgid "Subscribed on"
-msgstr "Prihlásenie sa"
+msgstr "Prihlásenie"
 
 #: includes/class-rest-api.php:207
 msgid "Subscriber ID missing in your request"
@@ -992,7 +1012,7 @@ msgstr "Vo vašej žiadosti chýba ID účastníka"
 msgid "Subscriber phone required to perform your request"
 msgstr "Telefón účastníka potrebný na vykonanie vašej požiadavky"
 
-#: includes/admin/class-post-type.php:707
+#: includes/admin/class-post-type.php:715
 msgid "Subscribers Count"
 msgstr "Počet odberateľov"
 
@@ -1062,13 +1082,13 @@ msgid "Unable to CREATE Subscriber please check your details valid"
 msgstr ""
 "Nie je možné vytvoriť odberateľa, skontrolujte prosím platnosť svojich údajov"
 
-#: includes/admin/class-post-type.php:407
-#: includes/admin/class-post-type.php:669
+#: includes/admin/class-post-type.php:415
+#: includes/admin/class-post-type.php:677
 msgid "Unable to send Instock mail to this {email_id}"
 msgstr "Nie je možné odoslať správu o naskladnení pre {email_id}"
 
-#: includes/admin/class-post-type.php:418
-#: includes/admin/class-post-type.php:677
+#: includes/admin/class-post-type.php:426
+#: includes/admin/class-post-type.php:685
 msgid ""
 "Unable to send Instock mail to this {email_id} as stock product does not "
 "exists/deleted !!!"
@@ -1088,7 +1108,7 @@ msgstr ""
 msgid "Unable to verify details, please try again after some time"
 msgstr "Podrobnosti sa nepodarilo overiť, skúste to po určitom čase znova"
 
-#: includes/admin/class-post-type.php:289
+#: includes/admin/class-post-type.php:297
 msgid "Unsubscribed"
 msgstr "Odhlásený"
 
@@ -1123,7 +1143,7 @@ msgstr ""
 msgid "View Subscriber"
 msgstr "Zobraziť predplatiteľa"
 
-#: includes/admin/class-post-type.php:362
+#: includes/admin/class-post-type.php:370
 msgid "View Subscribers"
 msgstr "Zobrazenie odberateľov"
 
@@ -1135,7 +1155,7 @@ msgstr "Nastavenia viditeľnosti"
 msgid "Visibility Settings for Subscriber Form Frontend"
 msgstr "Nastavenia viditeľnosti pre frontend formulára odberateľa"
 
-#: includes/admin/class-post-type.php:301
+#: includes/admin/class-post-type.php:309
 msgid "Waiting for Confirmation"
 msgstr "Čakanie na potvrdenie"
 
@@ -1151,7 +1171,7 @@ msgstr "Wordpress AJAX(predvolené)"
 msgid "Wordpress REST API Route"
 msgstr "Trasa rozhrania API Wordpress REST"
 
-#: includes/admin/class-post-type.php:236
+#: includes/admin/class-post-type.php:244
 msgid "Yes"
 msgstr "Áno"
 

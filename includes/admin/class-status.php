@@ -60,11 +60,13 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 								'enable_success_sub_mail' =>
 									array(
 										'1' => __( 'Success Subscription Mail::Enabled', 'back-in-stock-notfier-for-woocommerce' ),
-										'0' => __( 'Success Subscription Mail::Disabled', 'back-in-stock-notifier-for-woocommerce' ) ),
+										'0' => __( 'Success Subscription Mail::Disabled', 'back-in-stock-notifier-for-woocommerce' ),
+									),
 								'enable_instock_mail' =>
 									array(
 										'1' => __( 'Back In Stock Email::Enabled', 'back-in-stock-notfier-for-woocommerce' ),
-										'0' => __( 'Back in Stock Email::Disabled', 'back-in-stock-notifier-for-woocommerce' ) )
+										'0' => __( 'Back in Stock Email::Disabled', 'back-in-stock-notifier-for-woocommerce' ),
+									),
 							),
 						'inputfield' =>
 							array(
@@ -168,7 +170,7 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 								'CWG_Instock_Import_CSV' => 'Import CSV',
 								'CWG_Instock_Notifier_Edit_Subscribers' => 'Edit Subscribers',
 								'CWG_Instock_Notifier_Polylang' => 'Polylang',
-								'CWG_Bundle_List_Table' => 'Bundle Add-ons'
+								'CWG_Bundle_List_Table' => 'Bundle Add-ons',
 							);
 
 							if ( is_array( $active_addons ) && ! empty( $active_addons ) ) {
@@ -223,7 +225,10 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 							?>
 							<select name='cwginstock_backend_ui' id='cwginstock_backend_ui'>
 								<?php
-								$settings_options = array( 'default_ui' => 'Default UI', 'tabbed_ui' => 'Tabbed UI' );
+								$settings_options = array(
+									'default_ui' => 'Default UI',
+									'tabbed_ui' => 'Tabbed UI',
+								);
 								$saved_option = get_option( 'cwginstock_backend_ui', 'tabbed_ui' );
 
 								foreach ( $settings_options as $option_key => $option_name ) {
@@ -252,22 +257,25 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 		public function hide_notice() {
 			/**
 			 * Filter for add-on list
-			 * 
+			 *
 			 * @since 1.0.0
 			 */
-			$active_addons = apply_filters( 'cwginstock_addon_list', array(
-				'CWG_Instock_Mailchimp' => 'Mailchimp Add-on',
-				'CWG_Instock_Notifier_Custom_CSS' => 'Custom CSS Add-on',
-				'CWG_Instock_Notifier_Unsubscribe' => 'Unsubscribe Add-on',
-				'CWG_Instock_Notifier_WPML' => 'WPML Add-on',
-				'CWG_Doubleopt_in' => 'Double Opt-In Add-on',
-				'CWG_Instock_Notifier_Export_CSV' => 'Export CSV Add-on',
-				'CWG_Instock_Notifier_Ban_Emails' => 'Ban Email Add-on',
-				'CWG_Instock_Notifier_Track_Sales' => 'Track Sales',
-				'CWG_Instock_Import_CSV' => 'Import CSV',
-				'CWG_Instock_Notifier_Edit_Subscribers' => 'Edit Subscribers',
-				'CWG_Instock_Notifier_Polylang' => 'Polylang'
-			) );
+			$active_addons = apply_filters(
+				'cwginstock_addon_list',
+				array(
+					'CWG_Instock_Mailchimp' => 'Mailchimp Add-on',
+					'CWG_Instock_Notifier_Custom_CSS' => 'Custom CSS Add-on',
+					'CWG_Instock_Notifier_Unsubscribe' => 'Unsubscribe Add-on',
+					'CWG_Instock_Notifier_WPML' => 'WPML Add-on',
+					'CWG_Doubleopt_in' => 'Double Opt-In Add-on',
+					'CWG_Instock_Notifier_Export_CSV' => 'Export CSV Add-on',
+					'CWG_Instock_Notifier_Ban_Emails' => 'Ban Email Add-on',
+					'CWG_Instock_Notifier_Track_Sales' => 'Track Sales',
+					'CWG_Instock_Import_CSV' => 'Import CSV',
+					'CWG_Instock_Notifier_Edit_Subscribers' => 'Edit Subscribers',
+					'CWG_Instock_Notifier_Polylang' => 'Polylang',
+				)
+			);
 			$is_active = false;
 
 			foreach ( $active_addons as $each_addon_class => $addon_name ) {
@@ -288,15 +296,21 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 
 		public function test_email_callback() {
 			if ( isset( $_POST ) ) {
-				//nonce validation
+				// nonce validation
 				if ( isset( $_POST['security'] ) && wp_verify_nonce( sanitize_text_field( $_POST['security'] ), 'cwginstock_test_email' ) ) {
 					$test_obj = new CWG_Instock_Test_Email();
 					$response = $test_obj->send();
 					if ( ( $response ) ) {
-						//if success
-						$status_detail = array( 'status' => 'success', 'checked_on' => gmdate( 'Y-m-d h:i:s' ) );
+						// if success
+						$status_detail = array(
+							'status' => 'success',
+							'checked_on' => gmdate( 'Y-m-d h:i:s' ),
+						);
 					} else {
-						$status_detail = array( 'status' => 'failure', 'checked_on' => gmdate( 'Y-m-d h:i:s' ) );
+						$status_detail = array(
+							'status' => 'failure',
+							'checked_on' => gmdate( 'Y-m-d h:i:s' ),
+						);
 					}
 					update_option( 'cwginstock_test_email_status', $status_detail );
 
@@ -312,10 +326,13 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 
 		public function change_backend_ui() {
 			if ( isset( $_POST ) ) {
-				//nonce validation
+				// nonce validation
 				if ( isset( $_POST['security'], $_POST['cwginstock_view'] ) && wp_verify_nonce( sanitize_text_field( $_POST['security'] ), 'cwginstock_backend_ui' ) ) {
 					update_option( 'cwginstock_backend_ui', sanitize_text_field( $_POST['cwginstock_view'] ) );
-					$status_info = array( 'status' => 'success', 'message' => __( 'Settings UI changed successfully', 'back-in-stock-notifier-for-woocommerce' ) );
+					$status_info = array(
+						'status' => 'success',
+						'message' => __( 'Settings UI changed successfully', 'back-in-stock-notifier-for-woocommerce' ),
+					);
 					wp_send_json( $status_info );
 				} else {
 					$error = esc_html__( 'Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce' );

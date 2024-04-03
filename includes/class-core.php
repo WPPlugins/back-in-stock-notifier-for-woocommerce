@@ -35,13 +35,13 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 		public function action_based_on_stock_status( $id, $stockstatus, $obj = '' ) {
 			/**
 			 * Filter allows processing (returns true) if the stock status is "in-stock".             
-			 * 
+			 *
 			 * @since 1.0.0
 			 */
 			if ( apply_filters( 'cwg_before_process_instock_email', true, $id, $stockstatus ) && 'instock' == $stockstatus ) {
 				/**
 				 * Action based on stock status.
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				do_action( 'cwginstock_trigger_status', $id, $stockstatus, $obj );
@@ -49,7 +49,7 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 		}
 
 		public function trigger_instock_status( $id, $stockstatus, $obj ) {
-			//perform action or trigger dispatch process
+			// perform action or trigger dispatch process
 			if ( ! $obj ) {
 				$obj = wc_get_product( $id );
 			}
@@ -77,17 +77,17 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 				}
 				/**
 				 * Filter for trigger status variation
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				$get_posts = apply_filters( 'cwginstock_trigger_status_variation', $list_of_subscribers, $id );
 				$this->background_process_core( $get_posts, true, $id );
 			} else {
-				//for simple
+				// for simple
 				$main_obj = new CWG_Instock_API( $id, 0 );
 				/**
 				 * Filter for trigger status product
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				$get_posts = apply_filters( 'cwginstock_trigger_status_product', $main_obj->get_list_of_subscribers(), $id );
@@ -98,8 +98,8 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 		public function alter_data_when_sync_variation_stock( $get_data, $id ) {
 			$object = wc_get_product( $id );
 			if ( $object && ( $object->is_type( 'variable' ) && $object->child_is_in_stock() ) ) {
-				$count = $object->get_children(); //if variable product contain one variation some theme has consider as variable product id instead of variation
-				$count = count( $count ); //somecase it yields fatal error when call directly in if condition
+				$count = $object->get_children(); // if variable product contain one variation some theme has consider as variable product id instead of variation
+				$count = count( $count ); // somecase it yields fatal error when call directly in if condition
 				if ( $count > 1 ) {
 					$get_data = array();
 				}
@@ -138,15 +138,15 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 		}
 
 		public function replace_shortcode_with_parameters( $content, $subscriber_id ) {
-			//return $content;
+			// return $content;
 			$obj = new CWG_Instock_API();
 			$prefix = '{product_image=';
 			$suffix = '}';
 			$get_the_shortcode_content = $obj->get_match_based_on_prefix_suffix( $content, $prefix, $suffix );
 			if ( is_array( $get_the_shortcode_content ) && ! empty( $get_the_shortcode_content ) ) {
-				//exits
+				// exits
 				foreach ( $get_the_shortcode_content as $each_parameters ) {
-					$explode_data = explode( 'x', $each_parameters ); //if param value contain something like widthxheight(ex 300x200)
+					$explode_data = explode( 'x', $each_parameters ); // if param value contain something like widthxheight(ex 300x200)
 					$count = count( $explode_data );
 					$shortcode = $prefix . $each_parameters . $suffix;
 					$each_parameters = $count > 1 ? array( (int) $explode_data[0], (int) $explode_data[1] ) : $each_parameters;
@@ -167,11 +167,11 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 			$product_bg_log = 'Product id #{id} Instock Background Process started - Total: {total}';
 
 			if ( $is_variation ) {
-				//variation_log
+				// variation_log
 				$queue_log = $variation_log;
 				$started_log = $variation_bg_log;
 			} else {
-				//product_log
+				// product_log
 				$queue_log = $product_log;
 				$started_log = $product_bg_log;
 			}
@@ -186,7 +186,7 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 					}
 					$this->process_mail->save()->dispatch();
 				} else {
-					//for woocommerce background process
+					// for woocommerce background process
 					$chunk_data = array_chunk( $get_posts, 5 );
 					foreach ( $chunk_data as $each_array ) {
 						as_schedule_single_action( time(), 'cwginstock_notify_process', array( 'pid' => $each_array ) );
@@ -232,7 +232,7 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 									$logger->record_log();
 									/**
 									 * Action hook for retrieving the timestamp when the automatic in-stock mail is triggered
-									 * 
+									 *
 									 * @since 4.0.1
 									 */
 									do_action( 'cwginstock_auto_email_sent', $each_id, time() );
@@ -252,25 +252,27 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 			}
 		}
 
-		//compatible to woocommerce product bundle plugin
+		// compatible to woocommerce product bundle plugin
 		public function get_product_bundle_subscribers( $subscribers, $product_id ) {
-			$product = wc_get_product( $product_id ); //if this
+			$product = wc_get_product( $product_id ); // if this
 
 			if ( $product && ! $product->is_type( 'bundle' ) ) { // this product type to be excluded because the below code applicable on other product types
-				//now check this product exists in bundle product or not
+				// now check this product exists in bundle product or not
 				if ( function_exists( 'wc_pb_is_bundled_cart_item' ) ) {
 					$product_ids = array( $product_id );
-					$results = WC_PB_DB::query_bundled_items( array(
-						'return' => 'id=>bundle_id',
-						'product_id' => $product_ids,
-					) );
+					$results = WC_PB_DB::query_bundled_items(
+						array(
+							'return' => 'id=>bundle_id',
+							'product_id' => $product_ids,
+						)
+					);
 					if ( is_array( $results ) && ! empty( $results ) ) {
-						//now we matched with bundle data
+						// now we matched with bundle data
 						foreach ( $results as $each_item_key => $bundle_id ) {
-							//bundle id is parent id upon send instock email check the bundle product is instock
+							// bundle id is parent id upon send instock email check the bundle product is instock
 							$bundle = wc_get_product( $bundle_id );
-							if ( $bundle && $bundle->is_in_stock() ) { //if it is true it check stock for bundled items as well
-								//fetch subscribers only when the bundle product items back in stock
+							if ( $bundle && $bundle->is_in_stock() ) { // if it is true it check stock for bundled items as well
+								// fetch subscribers only when the bundle product items back in stock
 								$main_obj = new CWG_Instock_API( $bundle_id, 0 );
 								$get_list_of_subscribers = $main_obj->get_list_of_subscribers();
 								if ( is_array( $get_list_of_subscribers ) && ! empty( $get_list_of_subscribers ) ) {

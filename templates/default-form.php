@@ -34,7 +34,7 @@
 						<?php
 						/**
 						 * Executed after the email input field in the form.
-						 * 
+						 *
 						 * @since 1.0.0
 						 */
 						do_action( 'cwg_instock_after_email_field', $product_id, $variation_id );
@@ -54,7 +54,7 @@
 																		 <?php
 																			/**
 																			 * Submit Attribute
-																			 * 
+																			 *
 																			 * @since 1.0.0
 																			 */
 																			echo do_shortcode( apply_filters( 'cwgstock_submit_attr', '', $product_id, $variation_id ) );

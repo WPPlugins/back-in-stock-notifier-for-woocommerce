@@ -12,7 +12,7 @@ if ( ! class_exists( 'CWG_Instock_Privacy_Checkbox' ) ) {
 		public function __construct() {
 			$settings = get_option( 'cwginstock_iagree_settings' );
 			$is_enable = isset( $settings['enable_iagree'] ) ? $settings['enable_iagree'] : false;
-			//register settings
+			// register settings
 			add_action( 'cwginstock_register_settings', array( $this, 'register_settings' ), 998 );
 			add_action( 'cwginstock_settings_default', array( $this, 'default_values' ) );
 			if ( $is_enable ) {
@@ -75,7 +75,7 @@ if ( ! class_exists( 'CWG_Instock_Privacy_Checkbox' ) ) {
 		}
 
 		public function default_values() {
-			//delete_option('cwginstock_iagree_settings');
+			// delete_option('cwginstock_iagree_settings');
 			$get_option = get_option( 'cwginstock_iagree_settings', array() );
 			$privacy_url = function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '#';
 			$default_text = "I Agree to the <a href='#'>terms</a> and <a href='$privacy_url'>privacy policy</a>";

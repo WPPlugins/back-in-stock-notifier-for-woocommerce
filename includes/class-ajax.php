@@ -26,54 +26,101 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 		public function ajax_subscription( $perform_security = true, $rest_api = false ) {
 			if ( isset( $_POST ) ) {
 				$obj = new CWG_Instock_API();
-				$array_error = array( 'msg' => '-1', 'code' => 'cwg_nonce_verify_failed' );
+				$array_error = array(
+					'msg' => '-1',
+					'code' => 'cwg_nonce_verify_failed',
+				);
 				$post_data = $obj->post_data_validation( $_REQUEST );
 				$product_id = $post_data['product_id'];
 				$get_option = get_option( 'cwginstocksettings' );
 				$check_is_security = isset( $post_data['security'] ) && '' != $post_data['security'] ? 'yes' : 'no';
 				if ( 'no' == $check_is_security ) {
-					//block ajax request as it may be a bot
+					// block ajax request as it may be a bot
 					if ( ! $rest_api ) {
 						wp_send_json( $array_error, 403 );
 					} else {
-						return array( 'msg' => $array_error, 'status' => 403 );
+						return array(
+							'msg' => $array_error,
+							'status' => 403,
+						);
 					}
 				}
-				$check_is_recaptcha_enabled = isset( $get_option['enable_recaptcha'] ) && '1' == $get_option['enable_recaptcha'] ? '1' : '2';
-				$check_recaptcha_server_verify = isset( $get_option['enable_recaptcha_verify'] ) && '1' == $get_option['enable_recaptcha_verify'] ? '1' : '2';
-				$check_secret_key = CWG_Instock_Google_Recaptcha::get_secret_key() != '' ? CWG_Instock_Google_Recaptcha::get_secret_key() : '2';
-				//if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
-				if ( '2' == $check_is_recaptcha_enabled || ( '1' == $check_is_recaptcha_enabled && ( ! CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ) && '2' == $check_recaptcha_server_verify ) ) {
-					if ( ( $perform_security && ( ! ( check_ajax_referer( 'codewoogeek-product_id-' . $product_id, 'security', false ) ) && ! wp_verify_nonce( $post_data['security'], 'codewoogeek-product_id-' . $product_id ) ) ) ) {
-						if ( ! $rest_api ) {
-							wp_send_json( $array_error, 403 );
-						} else {
-							return array( 'msg' => $array_error, 'status' => 403 );
-						}
-					}
-				} elseif ( '1' == $check_is_recaptcha_enabled && ( ( ! CWG_Instock_Google_Recaptcha::is_recaptcha_v3() && '1' == $check_recaptcha_server_verify ) || CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ) && '2' != $check_secret_key ) {
-					$verify_gresponse = $this->verify_recaptcha_client_response( $post_data, $get_option );
-					if ( is_wp_error( $verify_gresponse ) ) {
-						if ( ! $rest_api ) {
-							wp_send_json( $array_error, 403 );
-						} else {
-							return array( 'msg' => $array_error, 'status' => 403 );
-						}
-					} else {
-						$gresponse_body = json_decode( wp_remote_retrieve_body( $verify_gresponse ) );
-						$gresponse_status = $gresponse_body->success;
-						if ( ! $gresponse_status ) {
+
+				if ( 'recaptcha' == CWG_Instock_Bot_Protection::get_bot_protection_type() ) {
+					$check_is_recaptcha_enabled = isset( $get_option['enable_recaptcha'] ) && '1' == $get_option['enable_recaptcha'] ? '1' : '2';
+					$check_recaptcha_server_verify = isset( $get_option['enable_recaptcha_verify'] ) && '1' == $get_option['enable_recaptcha_verify'] ? '1' : '2';
+					$check_secret_key = CWG_Instock_Bot_Protection::get_secret_key() != '' ? CWG_Instock_Bot_Protection::get_secret_key() : '2';
+					// if it is recaptcha ignore nonce and try verify recaptcha from google(avoid something went wrong error cause because of mainly from cache)
+					if ( '2' == $check_is_recaptcha_enabled || ( '1' == $check_is_recaptcha_enabled && ( ! CWG_Instock_Bot_Protection::is_recaptcha_v3() ) && '2' == $check_recaptcha_server_verify ) ) {
+						if ( ( $perform_security && ( ! ( check_ajax_referer( 'codewoogeek-product_id-' . $product_id, 'security', false ) ) && ! wp_verify_nonce( $post_data['security'], 'codewoogeek-product_id-' . $product_id ) ) ) ) {
 							if ( ! $rest_api ) {
 								wp_send_json( $array_error, 403 );
 							} else {
-								return array( 'msg' => $array_error, 'status' => 403 );
+								return array(
+									'msg' => $array_error,
+									'status' => 403,
+								);
+							}
+						}
+					} elseif ( '1' == $check_is_recaptcha_enabled && ( ( ! CWG_Instock_Bot_Protection::is_recaptcha_v3() && '1' == $check_recaptcha_server_verify ) || CWG_Instock_Bot_Protection::is_recaptcha_v3() ) && '2' != $check_secret_key ) {
+						$verify_gresponse = $this->verify_recaptcha_client_response( $post_data, $get_option );
+						if ( is_wp_error( $verify_gresponse ) ) {
+							if ( ! $rest_api ) {
+								wp_send_json( $array_error, 403 );
+							} else {
+								return array(
+									'msg' => $array_error,
+									'status' => 403,
+								);
+							}
+						} else {
+							$gresponse_body = json_decode( wp_remote_retrieve_body( $verify_gresponse ) );
+							$gresponse_status = $gresponse_body->success;
+							if ( ! $gresponse_status ) {
+								if ( ! $rest_api ) {
+									wp_send_json( $array_error, 403 );
+								} else {
+									return array(
+										'msg' => $array_error,
+										'status' => 403,
+									);
+								}
+							}
+						}
+					}
+				} else {
+					// turnstile in future any other new bot protection can be listed as else if
+					$check_is_turnstile_enabled = CWG_Instock_Bot_Protection::is_turnstile_enabled();
+					if ( '1' == $check_is_turnstile_enabled ) {
+						$verify_tresponse = $this->verify_turnstile_client_response( $post_data, $get_option );
+						if ( is_wp_error( $verify_tresponse ) ) {
+							if ( ! $rest_api ) {
+								wp_send_json( $array_error, 403 );
+							} else {
+								return array(
+									'msg' => $array_error,
+									'status' => 403,
+								);
+							}
+						} else {
+							$tresponse_body = json_decode( wp_remote_retrieve_body( $verify_tresponse ) );
+							$tresponse_status = $tresponse_body->success;
+							if ( ! $tresponse_status ) {
+								if ( ! $rest_api ) {
+									wp_send_json( $array_error, 403 );
+								} else {
+									return array(
+										'msg' => $array_error,
+										'status' => 403,
+									);
+								}
 							}
 						}
 					}
 				}
 				/**
 				 * Action for success subscription
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				do_action( 'cwginstock_ajax_data', $post_data, $rest_api );
@@ -82,7 +129,7 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 				$success_message = "<div class='cwginstocksuccess' style='color:green;'>$success</div>";
 				/**
 				 * Filter for HTML success subscription
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				$success_message = apply_filters( 'cwginstock_success_subscription_html', $success_message, $success, $post_data );
@@ -90,7 +137,10 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 				if ( ! $rest_api ) {
 					wp_send_json( $array_success, 200 );
 				} else {
-					return array( 'msg' => $array_success, 'status' => 200 );
+					return array(
+						'msg' => $array_success,
+						'status' => 200,
+					);
 				}
 			}
 			die();
@@ -109,7 +159,7 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 			if ( ! $check_is_already_subscribed ) {
 				/**
 				 * Filter for insert subscriber
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				if ( apply_filters( 'cwginstocknotifier_insert_subscriber', true, $post_data ) ) {
@@ -118,7 +168,7 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 						$obj->insert_data( $id );
 						/**
 						 * Filter for insert custom meta data
-						 * 
+						 *
 						 * @since 1.0.0
 						 */
 						$custom_datas = apply_filters( 'cwginstocknotifier_insert_custom_meta_data', array( 'subscriber_name', 'subscriber_phone', 'subscriber_phone_meta' ) );
@@ -127,18 +177,18 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 						update_post_meta( $product_id, 'cwg_total_subscribers', $get_count );
 						/**
 						 * Actions after a subscriber is inserted
-						 * 
+						 *
 						 * @since 1.0.0
 						 */
 						do_action( 'cwginstock_after_insert_subscriber', $id, $post_data );
-						//logger
+						// logger
 						$logger = new CWG_Instock_Logger( 'success', "Subscriber #$get_email successfully subscribed - #$id" );
 						$logger->record_log();
 					}
 				} else {
 					/**
 					 * Double opt-in
-					 * 
+					 *
 					 * @since 1.9
 					 */
 					do_action( 'cwginstocknotifier_double_optin', $post_data );
@@ -151,7 +201,7 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 				$error = "<div class='cwginstockerror' style='color:red;'>$error</div>";
 				/**
 				 * Filter for HTML error subscription
-				 * 
+				 *
 				 * @since 1.0.0
 				 */
 				$error = apply_filters( 'cwginstock_error_subscription_html', $error, $raw_error, $post_data );
@@ -184,9 +234,28 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 
 		private function verify_recaptcha_client_response( $post, $options ) {
 			$verify_url = 'https://www.google.com/recaptcha/api/siteverify';
-			$site_key = CWG_Instock_Google_Recaptcha::get_secret_key();
+			$site_key = CWG_Instock_Bot_Protection::get_secret_key();
 			$gresponse = $post['security'];
-			$args = array( 'body' => array( 'secret' => $site_key, 'response' => $gresponse ) );
+			$args = array(
+				'body' => array(
+					'secret' => $site_key,
+					'response' => $gresponse,
+				),
+			);
+			$response = wp_remote_post( $verify_url, $args );
+			return $response;
+		}
+
+		private function verify_turnstile_client_response( $post, $options ) {
+			$verify_url = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+			$secret_key = CWG_Instock_Bot_Protection::get_turnstile_secret_key();
+			$tresponse = $post['security'];
+			$args = array(
+				'body' => array(
+					'secret' => $secret_key,
+					'response' => $tresponse,
+				),
+			);
 			$response = wp_remote_post( $verify_url, $args );
 			return $response;
 		}
@@ -227,18 +296,22 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 			}
 			/**
 			 * Filter for search tags
-			 * 
+			 *
 			 * @since 1.0.0
 			 */
 			wp_send_json( apply_filters( 'woocommerce_json_search_found_tags', $found_tags ) );
 		}
 
 		public function register_rest_route() {
-			register_rest_route( 'back-in-stock/v1/subscriber', '/create/', array(
-				'methods' => 'POST',
-				'callback' => array( $this, 'ajax_submission_mode' ),
-				'permission_callback' => array( $this, 'permission_callback' )
-			) );
+			register_rest_route(
+				'back-in-stock/v1/subscriber',
+				'/create/',
+				array(
+					'methods' => 'POST',
+					'callback' => array( $this, 'ajax_submission_mode' ),
+					'permission_callback' => array( $this, 'permission_callback' ),
+				)
+			);
 		}
 
 		public function permission_callback( $request ) {
@@ -257,7 +330,7 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 
 		public function cwg_ajax_verification() {
 			if ( ! isset( $_POST['security'] ) || ( isset( $_POST['security'] ) && ! wp_verify_nonce( sanitize_text_field( $_POST['security'] ), 'cwg_trigger_popup_ajax' ) ) ) {
-				if ( '1' == CWG_Instock_Google_Recaptcha::is_recaptcha_enabled() && CWG_Instock_Google_Recaptcha::is_recaptcha_v3() ) {
+				if ( '1' == CWG_Instock_Bot_Protection::is_recaptcha_enabled() && CWG_Instock_Bot_Protection::is_recaptcha_v3() ) {
 					$verify_gresponse = $this->verify_recaptcha_client_response( $_REQUEST, false );
 					if ( is_wp_error( $verify_gresponse ) ) {
 						esc_html_e( 'Unable to verify details, please try again after some time', 'back-in-stock-notifier-for-woocommerce' );

@@ -3,9 +3,9 @@ Contributors: codewoogeek
 Tags: email, notification, outofstock, waitlist, stock
 Donate link: [https://codewoogeek.online/product-category/back-in-stock-notifier/](https://codewoogeek.online/product-category/back-in-stock-notifier/)
 Requires at least: 4.7
-Tested up to: 6.4.3
+Tested up to: 6.5
 Requires PHP: 7.0
-Stable tag: 5.2.2
+Stable tag: 5.3.0
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -229,6 +229,14 @@ You can contact us via the support Forum of WordPress or by creating a support t
 
 == Changelog ==
 
+= 5.3.0 2024-04-03 =
+* New: Added New Bot Protection Settings and moved Google reCAPTCHA under Bot Protection
+* New: Added Cloudflare Turnstile Captcha(Supported Visible Captcha)
+* New: Added {subscriber_firstname} and {subscriber_lastname} shortcode in Mail Settings
+* Tweak: POT file updated
+* Tweak: Tested with WooCommerce 8.7.0
+* Tweak: Tested with WordPress 6.5
+
 = 5.2.2 2024-02-27 =
 * New: Added new webhook topic "Subscriber upon Mailsent Status (Back In Stock)"
 * Tweak: Enhanced subscriber name retrieval
@@ -258,4 +266,4 @@ You can contact us via the support Forum of WordPress or by creating a support t
 * Tweak: POT File Updated
 * Tweak: Tested with WooCommerce 8.3.0
 
-[See changelog for all versions](https://drive.google.com/file/d/1sTXePpuD0ox_GbCuv7Rq2ImG7ii53kge/view?usp=sharing).
+[See changelog for all versions](https://docs.google.com/document/d/1U8aLomiLPpQ16qfqvnPwC0w1jRQAkLyCA87vToTPqkI/edit?usp=sharing).
