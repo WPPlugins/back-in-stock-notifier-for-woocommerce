@@ -65,7 +65,8 @@ if ( ! class_exists( 'CWG_Instock_Bot_Protection' ) ) {
 						<?php
 					} else {
 						?>
-						<div class="cf-turnstile" data-theme="light" data-sitekey="<?php echo do_shortcode( self::get_turnstile_site_key() ); ?>"
+						<div class="cf-turnstile" data-theme="light"
+							data-sitekey="<?php echo do_shortcode( self::get_turnstile_site_key() ); ?>"
 							data-callback="cwginstock_turnstile_callback"></div>
 						<?php
 					}
@@ -137,10 +138,10 @@ if ( ! class_exists( 'CWG_Instock_Bot_Protection' ) ) {
 			<?php
 		}
 
-		public function recaptcha_settings_heading() {
-			$url = "<a href='https://www.google.com/recaptcha/'>" . __( 'Check this for more information about google reCAPTCHA' ) . '</a>';
-			$captcha_heading = __( 'Add Google reCAPTCHA to the Subscribe Form', 'back-in-stock-notifier-for-woocommerce' );
-			echo esc_url_raw( $captcha_heading . '  ' . $url );
+		public function bot_protection_settings_heading() {
+
+			$url = __( 'Add Google reCAPTCHA to the Subscribe Form - Check this link for more information https://www.google.com/recaptcha/ about google reCAPTCHA or Add Cloudflare Turnstile Captcha to the Subscribe Form - check this link for more information https://www.cloudflare.com/products/turnstile/', 'back-in-stock-notifier-for-woocommerce' );
+			echo esc_html( $url );
 		}
 
 		public function enable_recaptcha() {

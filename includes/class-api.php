@@ -443,7 +443,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 					} elseif ( $full == 'first' ) {
 						$full_name = $get_user->first_name;
 					} else {
-						//lastname
+						// lastname
 						$full_name = $get_user->last_name;
 					}
 					return $full_name;
@@ -462,7 +462,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 					} elseif ( $full == 'first' ) {
 						$full_name = $get_user->first_name;
 					} else {
-						//lastname
+						// lastname
 						$full_name = $get_user->last_name;
 					}
 					return $full_name;

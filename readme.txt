@@ -5,7 +5,7 @@ Donate link: [https://codewoogeek.online/product-category/back-in-stock-notifier
 Requires at least: 4.7
 Tested up to: 6.5
 Requires PHP: 7.0
-Stable tag: 5.3.0
+Stable tag: 5.3.1
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -228,6 +228,10 @@ You can contact us via the support Forum of WordPress or by creating a support t
 
 
 == Changelog ==
+
+= 5.3.1 2024-04-04 =
+* Fix: Critical error on access Bot Protection Section in Default UI Settings
+* Tweak: POT file updated
 
 = 5.3.0 2024-04-03 =
 * New: Added New Bot Protection Settings and moved Google reCAPTCHA under Bot Protection
