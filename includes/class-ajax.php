@@ -354,8 +354,8 @@ if ( ! class_exists( 'CWG_Instock_Ajax' ) ) {
 
 		private function subscribe_form_shortcode( $post ) {
 
-			$product_id = isset( $post['product_id'] ) ? sanitize_text_field( $post['product_id'] ) : '';
-			$variation_id = isset( $post['variation_id'] ) ? sanitize_text_field( $post['variation_id'] ) : '';
+			$product_id = (int) ( isset( $post['product_id'] ) ? sanitize_text_field( $post['product_id'] ) : '' );
+			$variation_id = (int) ( isset( $post['variation_id'] ) ? sanitize_text_field( $post['variation_id'] ) : '' );
 			$shortcode = "[cwginstock_subscribe_form product_id='" . $product_id . "' variation_id='" . $variation_id . "']";
 			return $shortcode;
 		}
