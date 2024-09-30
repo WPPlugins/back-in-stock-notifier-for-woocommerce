@@ -109,7 +109,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 
 			$check_guest_visibility = isset($get_option['hide_form_guests']) && '' != $get_option['hide_form_guests'] && !is_user_logged_in() ? false : true;
 			$check_member_visibility = isset($get_option['hide_form_members']) && '' != $get_option['hide_form_members'] && is_user_logged_in() ? false : true;
-			$guest_message = isset($get_option['hide_form_for_guest_msg']) ? esc_html($get_option['hide_form_for_guest_msg']) : '';
+			$guest_message = isset($get_option['hide_form_for_guest_msg']) ? $get_option['hide_form_for_guest_msg'] : '';
 
 			$product_id = $product->get_id();
 			$variation_class = '';
@@ -129,7 +129,7 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			if (!$check_guest_visibility && !is_user_logged_in() && 'outofstock' == $stock_status) {
 				if (!empty($guest_message)) {
 					ob_start();
-					echo '<p class="cwg-guest-message">' . esc_html($guest_message) . '</p>';
+					echo '<p class="cwg-guest-message">' . do_shortcode($guest_message) . '</p>';
 					return ob_get_clean();
 				}
 				return;
