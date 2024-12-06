@@ -32,6 +32,8 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 			add_action('woocommerce_event_ticket_manager_add_to_cart', array($this, 'display_in_simple_product'), 31);
 			//template 
 			add_filter('cwginstock_locate_template', array($this, 'force_template_from_plugin'), 10, 5);
+			add_filter('cwginstock_success_subscription_html', array($this, 'replace_shortcode_for_message'), 10, 3);
+			add_filter('cwginstock_error_subscription_html', array($this, 'replace_shortcode_for_message'), 10, 3);
 		}
 
 		public function display_in_simple_product() {
@@ -332,6 +334,21 @@ if (!class_exists('CWG_Instock_Notifier_Product')) {
 				$template = $default_path . $template_name;
 			}
 			return $template;
+		}
+
+		public function replace_shortcode_for_message( $message_html, $message, $post_data) {
+			$id = $post_data && isset($post_data['product_id']) && isset($post_data['variation_id']) ? ( $post_data['variation_id'] > 0 ? $post_data['variation_id'] : $post_data['product_id'] ) : false;
+			if ($id) {
+				$obj = wc_get_product($id);
+				if ($obj) {
+					$product_name = $obj->get_formatted_name();
+					$only_product_name = $obj->get_name();
+					$find_shortcode = array('{product_name}', '{only_product_name}');
+					$replce_shortcode = array($product_name, $only_product_name);
+					$message_html = str_replace($find_shortcode, $replce_shortcode, $message_html);
+				}
+			}
+			return $message_html;
 		}
 
 	}

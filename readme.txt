@@ -3,7 +3,7 @@ Contributors: codewoogeek
 Tags: woocommerce, waitlist, out of stock, email, notification
 Donate link: https://codewoogeek.online/product-category/back-in-stock-notifier/
 Requires at least: 4.7
-Tested up to: 5.9.1
+Tested up to: 6.0
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPL-3.0+
@@ -243,6 +243,15 @@ Yes we accept customization work with respect to any WordPress/WooCommerce Plugi
 
 
 == Changelog ==
+Version 3.0 on 11th June 2022
+New:   Custom Placeholder for Default Country in Phone Field
+New:   Shortcodes {product_name}, {only_product_name} supported for Success Message and Error Message of Subscribe Form
+Tweak: Improvements made on ajaxurl
+Tweak: POT File updated
+Tweak: Tested with WooCommerce 6.5.1 and WordPress 6.0
+Fix:   Fatal Error Undefined Function wc_clean() upon view subscribers(back-end)
+
+
 Version 2.7 on 10th March 2022
 New:   Force Load Template from Plugin Option added in Troubleshoot Settings
 Tweak: Added Information on Status Page for "Override Template from Theme"

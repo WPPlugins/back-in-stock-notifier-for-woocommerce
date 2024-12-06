@@ -55,6 +55,8 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwginstock_show_phone', __('Show Phone', 'back-in-stock-notifier-for-woocommerce'), array($this, 'show_phone_field'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_show_phone_optional', __('Phone field optional', 'back-in-stock-notifier-for-woocommerce'), array($this, 'phone_field_optional'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			add_settings_field('cwginstock_phone_default_country', __('Default Country for Phone Field', 'back-in-stock-notifier-for-woocommerce'), array($this, 'default_country'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+			add_settings_field('cwginstock_phone_country_placeholder', __('Default Country for Phone Field Placeholder', 'back-in-stock-notifier-for-woocommerce'), array($this, 'default_country_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
+			add_settings_field('cwginstock_phone_custom_placeholder', __('Custom Placeholder', 'back-in-stock-notifier-for-woocommerce'), array($this, 'custom_placeholder'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 
 			add_settings_field('cwginstock_visibility_guest', __('Hide Subscribe Form for Guests', 'back-in-stock-notifier-for-woocommerce'), array($this, 'hide_form_for_guest'), 'cwginstocknotifier_settings', 'cwginstock_section_visibility');
 			// since version 1.7
@@ -93,8 +95,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			add_settings_field('cwg_instock_success_subscription_message', __('Success Subscription Mail Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'success_subscription_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_success_subscription_copy', __('Additionally Send this Subscription mail as a copy to specific email ids', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_copy_subscription'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_success_subscription_copy_recipients', __('Enter Email Ids separated by commas that you want to receive subscription copy mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'subscription_copy_recipients'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
-
-			add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
+            add_settings_field('cwg_instock_mail', __('Enable Instock Mail', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_product_visibility_status', __('Consider Only Published Product Status', 'back-in-stock-notifier-for-woocommerce'), array($this, 'enable_instock_mail_for_product_status'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_subject', __('Instock Mail Subject', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_subject'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
 			add_settings_field('cwg_instock_mail_message', __('Instock Mail Message', 'back-in-stock-notifier-for-woocommerce'), array($this, 'instock_mail_message'), 'cwginstocknotifier_settings', 'cwginstock_section_mail');
@@ -204,6 +205,23 @@ if (!class_exists('CWG_Instock_Settings')) {
 				}
 				?>
 			</select>
+			<?php
+		}
+
+		public function default_country_placeholder() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<select class="cwg_default_country_placeholder" name="cwginstocksettings[default_country_placeholder]" style='width: 200px;'>
+				<option value="default" <?php echo isset($options['default_country_placeholder']) && 'default' == $options['default_country_placeholder'] ? 'selected=selected' : ''; ?>><?php esc_html_e('Default/Automatic', 'back-in-stock-notifier-for-woocommerce'); ?></option>
+				<option value="custom" <?php echo isset($options['default_country_placeholder']) && 'custom' == $options['default_country_placeholder'] ? 'selected=selected' : ''; ?>><?php esc_html_e('Custom Placeholder', 'back-in-stock-notifier-for-woocommerce'); ?></option>
+			</select>
+			<?php
+		}
+
+		public function custom_placeholder() {
+			$options = get_option('cwginstocksettings');
+			?>
+			<input type='text' class="cwg_custom_placeholder" style='width: 400px;' name='cwginstocksettings[custom_placeholder]' value='<?php echo wp_kses_post(isset($options['custom_placeholder']) ? $options['custom_placeholder'] : ''); ?>'/>
 			<?php
 		}
 
@@ -452,7 +470,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<input type='checkbox' name='cwginstocksettings[enable_instock_mail_for_product_status]' <?php isset($options['enable_instock_mail_for_product_status']) ? checked($options['enable_instock_mail_for_product_status'], 1) : ''; ?> value="1"/>
-			<p><i><?php esc_html_e('By enble this option, instock email will be send to the published product. Status with private/draft product status will not be considered.', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
+			<p><i><?php esc_html_e('By enable this option, instock email will be send to the published product. Status with private/draft product status will not be considered.', 'back-in-stock-notifier-for-woocommerce'); ?></i></p>
 			<?php
 		}
 
@@ -497,6 +515,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<input type='text' style='width: 400px;' name='cwginstocksettings[success_subscription]' value="<?php echo wp_kses_post($this->api->sanitize_text_field($options['success_subscription'])); ?>"/>
+			<i><p>Supported Shortcodes {product_name}, {only_product_name}</p></i>
 			<?php
 		}
 
@@ -504,6 +523,7 @@ if (!class_exists('CWG_Instock_Settings')) {
 			$options = get_option('cwginstocksettings');
 			?>
 			<input type='text' style='width: 400px;' name='cwginstocksettings[already_subscribed]' value="<?php echo wp_kses_post($this->api->sanitize_text_field($options['already_subscribed'])); ?>"/>
+			<i><p>Supported Shortcodes {product_name}, {only_product_name}</p></i>
 			<?php
 		}
 

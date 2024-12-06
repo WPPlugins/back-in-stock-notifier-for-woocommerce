@@ -468,12 +468,12 @@ if (!class_exists('CWG_Instock_Post_Type')) {
 						'relation' => 'OR',
 						array(
 							'key' => 'cwginstock_pid',
-							'value' => wc_clean($_GET['cwg_filter_by_products']),
+							'value' => array_map('intval', $_GET['cwg_filter_by_products']),
 							'compare' => 'IN',
 						),
 						array(
 							'key' => 'cwginstock_product_id',
-							'value' => wc_clean($_GET['cwg_filter_by_products']),
+							'value' => array_map('intval', $_GET['cwg_filter_by_products']),
 							'compare' => 'IN',
 					));
 					$query->query_vars['meta_query'] = $meta_query;
