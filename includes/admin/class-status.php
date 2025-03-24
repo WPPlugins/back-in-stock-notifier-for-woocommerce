@@ -3,19 +3,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 
 	class CWG_Instock_Status {
 
+
+
+
 		public function __construct() {
 			add_action( 'admin_menu', array( $this, 'add_settings_menu' ) );
-			add_action( 'admin_enqueue_scripts', array( $this, 'hide_notice' ) );
+			add_action( 'admin_head', array( $this, 'hide_notice' ) );
 			add_action( 'wp_ajax_cwginstock_test_email', array( $this, 'schedule_test_email_callback' ) );
 			add_action( 'cwginstock_send_test_email', array( $this, 'send_scheduled_test_email' ) );
 			add_action( 'wp_ajax_cwginstock_backend_ui', array( $this, 'change_backend_ui' ) );
-			add_action( 'wp_ajax_cwginstock_delete_all_posts', array( $this, 'delete_subscribers_data' ) );
 		}
+
 		public function add_settings_menu() {
 			add_submenu_page( 'edit.php?post_type=cwginstocknotifier', __( 'Status', 'back-in-stock-notifier-for-woocommerce' ), __( 'Status', 'back-in-stock-notifier-for-woocommerce' ), 'manage_woocommerce', 'cwg-instock-status', array( $this, 'manage_settings' ) );
 		}
@@ -33,10 +35,10 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 						<td>
 							<?php
 							if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-								$message     = 'WP_CRON was disabled';
+								$message = 'WP_CRON was disabled';
 								$status_code = 0;
 							} else {
-								$message     = 'WP_CRON ACTIVE';
+								$message = 'WP_CRON ACTIVE';
 								$status_code = 1;
 							}
 							?>
@@ -54,9 +56,7 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 			<table class="form-table">
 				<tbody>
 					<?php
-					$wc_subscription_settings = get_option( 'woocommerce_cwg_bis_subscription_settings', array() );
-					$wc_instock_settings      = get_option( 'woocommerce_cwg_bis_instock_settings', array() );
-					$legacy_option            = get_option( 'cwginstocksettings', array() );
+					$option = get_option( 'cwginstocksettings' );
 
 					$settings_information = array(
 						'checkbox' =>
@@ -106,35 +106,11 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 						foreach ( $settings_information as $key => $value ) {
 							if ( is_array( $value ) && ! empty( $value ) ) {
 								foreach ( $value as $checkbox_key => $checkbox_data ) {
-									$is_enabled = 0;
-
-									switch ( $checkbox_key ) {
-										case 'enable_success_sub_mail':
-											$is_enabled = isset( $wc_subscription_settings['enabled'] ) ? ( 'yes' === $wc_subscription_settings['enabled'] ? 1 : 0 ) : ( isset( $legacy_option['enable_success_sub_mail'] ) && 1 == $legacy_option['enable_success_sub_mail'] ? 1 : 0 );
-											break;
-										case 'enable_instock_mail':
-											$is_enabled = isset( $wc_instock_settings['enabled'] ) ? ( 'yes' === $wc_instock_settings['enabled'] ? 1 : 0 ) : ( isset( $legacy_option['enable_instock_mail'] ) && 1 == $legacy_option['enable_instock_mail'] ? 1 : 0 );
-											break;
-										case 'keep_status_subscribed':
-											$is_enabled = isset( $legacy_option['keep_status_subscribed'] ) && 1 == $legacy_option['keep_status_subscribed'] ? 1 : 0;
-											break;
-										case 'success_sub_subject':
-											$is_enabled = isset( $wc_subscription_settings['subject'] ) && '' !== trim( $wc_subscription_settings['subject'] ) ? 1 : 0;
-											break;
-										case 'success_sub_message':
-											$is_enabled = isset( $wc_subscription_settings['additional_content'] ) && '' !== trim( $wc_subscription_settings['additional_content'] ) ? 1 : 0;
-											break;
-										case 'instock_mail_subject':
-											$is_enabled = isset( $wc_instock_settings['subject'] ) && '' !== trim( $wc_instock_settings['subject'] ) ? 1 : 0;
-											break;
-										case 'instock_mail_message':
-											$is_enabled = isset( $wc_instock_settings['additional_content'] ) && '' !== trim( $wc_instock_settings['additional_content'] ) ? 1 : 0;
-											break;
-									}
+									$is_enabled = 'checkbox' == $key ? ( isset( $option[ $checkbox_key ] ) ? $option[ $checkbox_key ] : 0 ) : ( isset( $option[ $checkbox_key ] ) && $option[ $checkbox_key ] ? 1 : 0 );
 									if ( isset( $checkbox_data[ $is_enabled ] ) ) {
 										$split_by_colon = explode( '::', $checkbox_data[ $is_enabled ] );
-										$heading        = $split_by_colon[0];
-										$status_info    = $split_by_colon[1];
+										$heading = $split_by_colon[0];
+										$status_info = $split_by_colon[1];
 										?>
 										<tr>
 											<th scope="row">
@@ -160,46 +136,22 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 					<?php
 					$nonce = wp_create_nonce( 'cwginstock_test_email' );
 					wp_enqueue_script( 'jquery' );
-					$saved_info          = get_option( 'cwginstock_test_email_status' );
-					$test_recipient      = CWG_Instock_Test_Email::get_test_recipient();
+					$saved_info = get_option( 'cwginstock_test_email_status' );
 					$detailed_status_msg = '';
-					$status              = '';
+					$status = '';
 					if ( $saved_info && isset( $saved_info['status'] ) ) {
-						$status         = $saved_info['status'];
-						$status_format  = ucwords( $status );
+						$status = $saved_info['status'];
+						$status_format = ucwords( $status );
 						$last_tested_on = $saved_info['checked_on'];
-						$sent_to        = isset( $saved_info['email'] ) && '' !== $saved_info['email'] ? $saved_info['email'] : '';
-						if ( 'failure' == $status ) {
-							$detailed_status_msg = '' !== $sent_to
-								/* translators: %s: recipient email address */
-								? sprintf( __( 'Email sending Failed to %s, last tested on:', 'back-in-stock-notifier-for-woocommerce' ), $sent_to ) . " $last_tested_on"
-								: __( 'Email sending Failed, last tested on:', 'back-in-stock-notifier-for-woocommerce' ) . " $last_tested_on";
-						} else {
-							$detailed_status_msg = '' !== $sent_to
-								/* translators: %s: recipient email address */
-								? sprintf( __( 'Email sent successfully to %s, last tested on:', 'back-in-stock-notifier-for-woocommerce' ), $sent_to ) . " $last_tested_on"
-								: __( 'Email sent successfully, last tested on:', 'back-in-stock-notifier-for-woocommerce' ) . " $last_tested_on";
-						}
+						$detailed_status_msg = 'failure' == $status ? __( 'Email sending Failed, last tested on:', 'back-in-stock-notifier-for-woocommerce' ) . " $last_tested_on" : __( 'Email sent successfully, last tested on:', 'back-in-stock-notifier-for-woocommerce' ) . " $last_tested_on";
 					}
 					?>
 					<tr>
 						<th scope="row">Email Status</th>
 						<td>
 							<button id="submitForm" data-security="<?php echo do_shortcode( $nonce ); ?>"> Test Email</button>
-							<p class="cwginstock_test_email_target">
-								<?php
-								/* translators: %s: recipient email address */
-								printf( esc_html__( 'Test email will be sent to: %s', 'back-in-stock-notifier-for-woocommerce' ), '<strong>' . esc_html( $test_recipient ) . '</strong>' );
-								?>
-							</p>
-							<?php if ( function_exists( 'cwg_instock_smtp_plugin_active' ) && ! cwg_instock_smtp_plugin_active() ) : ?>
-							<p class="cwginstock_smtp_notice" style="color:#996800; max-width:600px;">
-								<span class="dashicons dashicons-warning"></span>
-								<?php esc_html_e( 'No SMTP plugin detected. Emails are sent using the server\'s PHP mail() function, so a "sent successfully" status only means your server accepted the email. Actual delivery to the inbox is not guaranteed. For reliable delivery, configure an SMTP plugin such as WP Mail SMTP or FluentSMTP.', 'back-in-stock-notifier-for-woocommerce' ); ?>
-							</p>
-							<?php endif; ?>
 							<p class="cwginstock_test_email_info <?php echo do_shortcode( $status ); ?>">
-								<?php echo esc_html( $detailed_status_msg ); ?>
+								<?php echo do_shortcode( $detailed_status_msg ); ?>
 							</p>
 						</td>
 					</tr>
@@ -229,7 +181,6 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 								'CWG_Instock_Notifier_Polylang' => 'Polylang Add-on',
 								'CWG_Instock_Twilio_SMS' => 'Twilio SMS Add-on',
 								'CWG_Instock_Klaviyo' => 'Klaviyo Add-on',
-								'CWG_Instock_Never_Restock_Notifier' => 'Never Restock Add-on',
 								'CWG_Bundle_List_Table' => 'Bundle Add-ons',
 							);
 
@@ -260,7 +211,7 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 						<th scope="row">Is Subscribe Form Template Override/loaded from Theme?</th>
 						<td>
 							<?php
-							$template_dir        = 'back-in-stock-notifier-for-woocommerce';
+							$template_dir = 'back-in-stock-notifier-for-woocommerce';
 							$template_theme_file = get_stylesheet_directory() . '/' . $template_dir . '/default-form.php';
 							if ( file_exists( $template_theme_file ) ) {
 								echo "<p style='color:green;'>YES</p>";
@@ -274,7 +225,6 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 			</table>
 
 			<hr>
-
 			<table class="form-table">
 				<tbody>
 					<tr>
@@ -290,7 +240,7 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 									'default_ui' => 'Default UI',
 									'tabbed_ui' => 'Tabbed UI',
 								);
-								$saved_option     = get_option( 'cwginstock_backend_ui', 'tabbed_ui' );
+								$saved_option = get_option( 'cwginstock_backend_ui', 'tabbed_ui' );
 
 								foreach ( $settings_options as $option_key => $option_name ) {
 									?>
@@ -311,23 +261,6 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 					</tr>
 				</tbody>
 			</table>
-
-			<hr>
-			<table class="form-table">
-				<tbody>
-					<tr>
-						<th scope="row">Delete All Subscription Posts & Related Data</th>
-						<td>
-							<button id="cwginstock_delete_all_posts_btn" style="background:#d63638;color:#fff;">Delete All Posts &
-								Related
-								Data</button>
-							<p id="cwginstock_delete_all_posts_status"></p>
-
-						</td>
-					</tr>
-				</tbody>
-			</table>
-
 
 			<?php
 		}
@@ -354,7 +287,7 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 					'CWG_Instock_Notifier_Polylang' => 'Polylang',
 				)
 			);
-			$is_active     = false;
+			$is_active = false;
 
 			foreach ( $active_addons as $each_addon_class => $addon_name ) {
 				if ( class_exists( $each_addon_class ) ) {
@@ -362,7 +295,13 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 				}
 			}
 			if ( $is_active ) {
-				cwg_instock_add_inline_css( 'cwginstock-admin-notice', '.cwg_marketing_notice { display: none; }' );
+				?>
+				<style type='text/css'>
+					.cwg_marketing_notice {
+						display: none;
+					}
+				</style>
+				<?php
 			}
 		}
 		public function send_scheduled_test_email() {
@@ -372,25 +311,22 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 			if ( $response ) {
 				update_option( 'cwginstock_test_email_status', array(
 					'status' => 'success',
-					'email' => $test_obj->get_recipient_email(),
 					'checked_on' => gmdate( 'Y-m-d h:i:s' ),
 				) );
 			} else {
 				update_option( 'cwginstock_test_email_status', array(
 					'status' => 'failure',
-					'email' => $test_obj->get_recipient_email(),
 					'checked_on' => gmdate( 'Y-m-d h:i:s' ),
 				) );
 			}
 		}
 		public function schedule_test_email_callback() {
-			if ( current_user_can( 'manage_woocommerce' ) && isset( $_POST['security'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'cwginstock_test_email' ) ) {
+			if ( isset( $_POST['security'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'cwginstock_test_email' ) ) {
 				$timestamp = time() + 10;
 				as_schedule_single_action( $timestamp, 'cwginstock_send_test_email', array(), 'back-in-stock-notifier-for-woocommerce' );
 				wp_send_json( array(
 					'status' => 'success',
-					/* translators: %s: recipient email address */
-					'message' => sprintf( __( 'The test email has been scheduled and will be sent to %s shortly. Reload this page after a minute to see the result.', 'back-in-stock-notifier-for-woocommerce' ), CWG_Instock_Test_Email::get_test_recipient() )
+					'message' => __( 'The test email has been scheduled to send shortly.', 'back-in-stock-notifier-for-woocommerce' )
 				) );
 			} else {
 				wp_send_json_error( array(
@@ -405,7 +341,7 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 		public function change_backend_ui() {
 			if ( isset( $_POST ) ) {
 				// nonce validation
-				if ( current_user_can( 'manage_woocommerce' ) && isset( $_POST['security'], $_POST['cwginstock_view'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'cwginstock_backend_ui' ) ) {
+				if ( isset( $_POST['security'], $_POST['cwginstock_view'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'cwginstock_backend_ui' ) ) {
 					update_option( 'cwginstock_backend_ui', sanitize_text_field( wp_unslash( $_POST['cwginstock_view'] ) ) );
 					$status_info = array(
 						'status' => 'success',
@@ -420,56 +356,6 @@ if ( ! class_exists( 'CWG_Instock_Status' ) ) {
 				die();
 			}
 		}
-
-		public function delete_subscribers_data() {
-			if (
-				! current_user_can( 'manage_woocommerce' ) ||
-				! isset( $_POST['security'] ) ||
-				! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'cwginstock_delete_all_posts_and_related' )
-			) {
-				wp_send_json_error( array( 'message' => esc_html__( 'Unauthorized request.', 'back-in-stock-notifier-for-woocommerce' ) ) );
-			}
-
-			global $wpdb;
-
-			// Get all post IDs of type 'cwginstocknotifier'
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$post_ids = $wpdb->get_col(
-				$wpdb->prepare(
-					"SELECT ID FROM {$wpdb->posts} WHERE post_type = %s",
-					'cwginstocknotifier'
-				)
-			);
-
-			if ( empty( $post_ids ) ) {
-				wp_send_json_success( array( 'message' => esc_html__( 'No posts found to delete.', 'back-in-stock-notifier-for-woocommerce' ) ) );
-			}
-
-			// Build placeholder string like: %d, %d, %d
-			$placeholders = implode( ', ', array_fill( 0, count( $post_ids ), '%d' ) );
-
-			// Build queries with safe bindings
-			$tables_and_columns = array(
-				$wpdb->term_relationships => 'object_id',
-				$wpdb->postmeta => 'post_id',
-				$wpdb->posts => 'ID',
-			);
-
-			// Table and column names come from the fixed list above, never from input,
-			// and every id is bound through prepare().
-			foreach ( $tables_and_columns as $table => $column ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
-				$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE {$column} IN ($placeholders)", $post_ids ) );
-			}
-
-			wp_send_json_success( array( 'message' => esc_html__( 'All subscription posts and related data deleted successfully.', 'back-in-stock-notifier-for-woocommerce' ) ) );
-		}
-
-
-
-
-
-
 	}
 
 	new CWG_Instock_Status();
