@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87
+class ComposerStaticInit34f65571098abc2bc0d478cac4032562
 {
     public static $files = array (
         'e69f7f6ee287b969198c3c9d6777bd38' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/bootstrap.php',
@@ -23,6 +23,7 @@ class ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87
         ),
         'D' => 
         array (
+            'Doctrine\\Deprecations\\' => 22,
             'Doctrine\\Common\\Lexer\\' => 22,
         ),
     );
@@ -40,6 +41,10 @@ class ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87
         array (
             0 => __DIR__ . '/..' . '/egulias/email-validator/src',
         ),
+        'Doctrine\\Deprecations\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/doctrine/deprecations/src',
+        ),
         'Doctrine\\Common\\Lexer\\' => 
         array (
             0 => __DIR__ . '/..' . '/doctrine/lexer/src',
@@ -54,9 +59,9 @@ class ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitc089e1796ffd59a8d72aff8b53ed0d87::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit34f65571098abc2bc0d478cac4032562::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit34f65571098abc2bc0d478cac4032562::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit34f65571098abc2bc0d478cac4032562::$classMap;
 
         }, null, ClassLoader::class);
     }

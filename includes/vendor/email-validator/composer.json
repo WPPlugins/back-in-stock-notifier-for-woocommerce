@@ -1,5 +1,5 @@
 {
     "require": {
-        "egulias/email-validator": "^4.0"
+        "egulias/email-validator": "^3.2"
     }
 }
