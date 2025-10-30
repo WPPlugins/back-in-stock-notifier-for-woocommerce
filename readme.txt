@@ -5,7 +5,7 @@ Donate link: https://donate.stripe.com/cNi28r1PXfcY1kQawmaMU00
 Requires at least: 4.7
 Tested up to: 6.8.3
 Requires PHP: 7.4
-Stable tag: 6.2.0
+Stable tag: 6.2.1
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -264,6 +264,10 @@ You can contact us via the support Forum of WordPress or by creating a support t
 
 
 == Changelog ==
+= 6.2.1 2025-10-30 =
+* Fix: Deprecated notice for jQuery BlockUI
+* Tweak: Tested with WooCommerce v10.3.3
+
 = 6.2.0 2025-10-24 =
 * Fix: Prevented custom post statuses from being injected into WooCommerce product queries, which previously caused SQL errors in MariaDB
 * Tweak: Tested with WooCommerce v10.3.0
