@@ -3,9 +3,9 @@ Contributors: codewoogeek, propluginslab
 Tags: email, notification, outofstock, waitlist, stock
 Donate link: https://donate.stripe.com/cNi28r1PXfcY1kQawmaMU00
 Requires at least: 4.7
-Tested up to: 6.8.3
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 6.2.2
+Stable tag: 6.2.3
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -264,6 +264,10 @@ You can contact us via the support Forum of WordPress or by creating a support t
 
 
 == Changelog ==
+= 6.2.3 2025-12-04 =
+* Tweak: Tested with WooCommerce v10.3.6
+* Tweak: Tested with WordPress v6.9
+
 = 6.2.2 2025-11-13 =
 * Fix: View Subscribers Count showing 0 in Product display
 * Tweak: Removed unwanted code
