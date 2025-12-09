@@ -305,7 +305,7 @@ if ( ! class_exists( 'CWG_Instock_Post_Type' ) ) {
 					if ( $cwginstock_mail_on ) {
 						echo esc_attr( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $cwginstock_mail_on ) );
 					} else {
-						echo esc_attr( '---', 'back-in-stock-notifier-for-woocommerce' );
+						esc_attr_e( '---', 'back-in-stock-notifier-for-woocommerce' );
 					}
 					break;
 				default:
@@ -943,7 +943,7 @@ add_action(
 			add_action(
 				'all_admin_notices',
 				function () {
-					?>
+				?>
 			<div class="notice notice-success cwg_marketing_notice">
 				<p>
 					<strong>Pay Once, Benefit Forever</strong>: All Add-ons Included, No Monthly Commitment - Just $49! <a
@@ -955,8 +955,8 @@ add_action(
 						href="https://donate.stripe.com/cNi28r1PXfcY1kQawmaMU00" target="_blank">Donate Now</a>
 				</p>
 			</div>
-					<?php
-				}
+			<?php
+			}
 			);
 		}
 	}
