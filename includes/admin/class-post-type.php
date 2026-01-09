@@ -943,7 +943,7 @@ add_action(
 			add_action(
 				'all_admin_notices',
 				function () {
-				?>
+					?>
 			<div class="notice notice-success cwg_marketing_notice">
 				<p>
 					<strong>Pay Once, Benefit Forever</strong>: All Add-ons Included, No Monthly Commitment - Just $49! <a
@@ -955,8 +955,8 @@ add_action(
 						href="https://donate.stripe.com/cNi28r1PXfcY1kQawmaMU00" target="_blank">Donate Now</a>
 				</p>
 			</div>
-			<?php
-			}
+					<?php
+				}
 			);
 		}
 	}

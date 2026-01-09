@@ -29,6 +29,7 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 			add_settings_field( 'cwg_instock_stock_update_recurrence', __( 'Third-Party Stock Update Cron Recurrence', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'third_party_cron_recurrence' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_remove_view_subscriber_count', __( 'Remove View Subscribers Link in Product List Table(Admin Dashboard -> Products)', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'remove_view_subscriber_count_producttable' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_trigger_mail_any_variation', __( 'Trigger mail to variable product subscribers when any other variation of that product is back in stock', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'trigger_any_variation_variable_backinstock' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
+			add_settings_field( 'cwg_instock_variable_product_stock_check', __( 'Variable Product Stock Check: Limits multiple emails for variations.', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'variable_product_stock_check_for_variation' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_override_form_from_theme', __( 'Force load Template from Plugin - This option ignores the template override from theme', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'load_template_from_plugin' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_enable_cache_buster', __( 'Enable Cache Buster', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'cache_buster' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_show_subscribers_count_column', __( 'Show Subscribers Count', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'show_subscribers_count_column' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
@@ -172,7 +173,17 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 		public function trigger_any_variation_variable_backinstock() {
 			$options = get_option( 'cwginstocksettings' );
 			?>
-			<input type='checkbox' name='cwginstocksettings[variable_any_variation_backinstock]' <?php isset( $options['variable_any_variation_backinstock'] ) ? checked( $options['variable_any_variation_backinstock'], 1 ) : ''; ?> value="1" />
+			<input class='cwginstock_trigger_variable_email' type='checkbox' name='cwginstocksettings[variable_any_variation_backinstock]' <?php isset( $options['variable_any_variation_backinstock'] ) ? checked( $options['variable_any_variation_backinstock'], 1 ) : ''; ?> value="1" />
+			<?php
+		}
+
+		public function variable_product_stock_check_for_variation() {
+			$options = get_option( 'cwginstocksettings' );
+			?>
+			<input class='cwginstock_variable_product_stock_check' type='checkbox' name='cwginstocksettings[variable_product_stock_check]' <?php isset( $options['variable_product_stock_check'] ) ? checked( $options['variable_product_stock_check'], 1 ) : ''; ?> value="1" />
+			<p><i>
+					<?php esc_html_e( 'Enable this option to prevent multiple emails from being sent to variable product subscribers when any variation is back in stock.', 'back-in-stock-notifier-for-woocommerce' ); ?>
+				</i></p>
 			<?php
 		}
 
