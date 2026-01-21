@@ -83,7 +83,7 @@ if ( ! class_exists( 'CWG_Instock_Core' ) ) {
 					// Prevent duplicate sends if already processed recently
 					$parent_product = wc_get_product( $parent_id );
 					$parent_stock_status = $parent_product ? $parent_product->get_stock_status() : 'outofstock';
-					$variable_stock_check = ( isset($options['variable_product_stock_check']) && '1' == $options['variable_product_stock_check'] ) ? true : false;
+					$variable_stock_check = ( isset( $options['variable_product_stock_check'] ) && '1' == $options['variable_product_stock_check'] ) ? true : false;
 
 					if ( get_transient( $flag_key ) || ( $variable_stock_check && 'outofstock' != $parent_stock_status ) ) {
 						$logger = new CWG_Instock_Logger( 'error', __( 'Transient for Parent Variable Product is present try after 3 minutes', 'back-in-stock-notifier-for-woocommerce' ) );

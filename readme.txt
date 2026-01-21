@@ -5,7 +5,7 @@ Donate link: https://donate.stripe.com/cNi28r1PXfcY1kQawmaMU00
 Requires at least: 4.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 6.3.0
+Stable tag: 6.3.1
 License: GPL-3.0+
 License URI: [https://www.gnu.org/licenses/gpl-3.0.txt](https://www.gnu.org/licenses/gpl-3.0.txt)
 
@@ -264,6 +264,10 @@ You can contact us via the support Forum of WordPress or by creating a support t
 
 
 == Changelog ==
+= 6.3.1 2026-01-21 =
+* New: Added custom From Name, From Email, and Reply-To Email settings
+* Tweak: POT File updated
+
 = 6.3.0 2026-01-09 =
 * New: Dashboard Report Widget enhanced
 * Tweak: Added option to check variable level stock when "Trigger mail to variable product subscribers when any other variation of that product is back in stock" option enabled
