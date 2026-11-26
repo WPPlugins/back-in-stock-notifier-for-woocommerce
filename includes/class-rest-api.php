@@ -48,7 +48,7 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 				array(
 					'methods' => 'GET',
 					'callback' => array( $this, 'delete_subscriber' ),
-					'permission_callback' => array( $this, 'check_permission' ),
+					'permission_callback' => array( $this, 'check_delete_permission' ),
 				)
 			);
 			register_rest_route(
@@ -63,19 +63,25 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 		}
 
 		public function create_subscriber( WP_REST_Request $request ) {
+			// Messages returned here are shown on the form, so they must be in the
+			// language the visitor is browsing in.
+			if ( function_exists( "cwg_instock_apply_request_language" ) ) {
+				cwg_instock_apply_request_language();
+			}
+
 			/*
 												 * SAMPLE JSON REQUEST
 												 * {
 												 * "subscriber_name" : "subscriber name",
-												  "email" : "xxxxxxx@gmail.com",
+												  "email" : "email address",
 												  "product_id": "valid product id",
 												  "variation_id" : "valid variation id",
 												  "status" : "valid registered status",
-												  "subscriber_phone" : "+1 2015550123",
+												  "subscriber_phone" : "Your phone number",
 												  "custom_quantity" : "3"
 												  } */
 
-			$body = $request->get_body();
+			$body             = $request->get_body();
 			$body_decode_json = json_decode( $body, true );
 
 			// validation
@@ -93,11 +99,10 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 				}
 			}
 
-			$product_id = $body_decode_json['product_id'];
+			$product_id   = isset( $body_decode_json['product_id'] ) ? absint( $body_decode_json['product_id'] ) : 0;
 			$variation_id = isset( $body_decode_json['variation_id'] ) && $body_decode_json['variation_id'] > 0 ? (int) $body_decode_json['variation_id'] : 0;
-			$email_id = $body_decode_json['email'];
-			$name = $body_decode_json['name'];
-			$status = $body_decode_json['status'];
+			$email_id     = isset( $body_decode_json['email'] ) ? sanitize_email( $body_decode_json['email'] ) : '';
+			$status       = isset( $body_decode_json['status'] ) ? sanitize_key( $body_decode_json['status'] ) : '';
 
 			$is_valid_email = is_email( $email_id ) ? true : false;
 			if ( ! $is_valid_email ) {
@@ -105,10 +110,10 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 			}
 
 			$validate_product = $variation_id > 0 ? $variation_id : $product_id;
-			$product_obj = wc_get_product( $validate_product );
+			$product_obj      = wc_get_product( $validate_product );
 			if ( $product_obj ) {
 				// insert subscriber
-				$obj = new CWG_Instock_API( $product_id, $variation_id, $email_id );
+				$obj                         = new CWG_Instock_API( $product_id, $variation_id, $email_id );
 				$check_is_already_subscribed = $obj->is_already_subscribed();
 				if ( ! $check_is_already_subscribed ) {
 					$id = $obj->insert_subscriber( $status );
@@ -143,7 +148,7 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 		}
 
 		public function format_response( $response ) {
-			$data = array();
+			$data    = array();
 			$default = array(
 				'ID' => 'id',
 				'post_date' => 'subscribed_date',
@@ -158,9 +163,27 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 			return rest_ensure_response( $data );
 		}
 
+		/**
+		 * Creating or updating a subscriber. Subscriber records hold customer
+		 * email addresses, so only store managers may change them.
+		 *
+		 * @return true|WP_Error
+		 */
 		public function check_create_permission() {
-			if ( ! wc_rest_check_post_permissions( $this->post_type, 'create' ) ) {
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
 				return new WP_Error( 'woocommerce_rest_cannot_view', __( 'Sorry, you cannot list resources.', 'back-in-stock-notifier-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
+			}
+			return true;
+		}
+
+		/**
+		 * Deleting a subscriber. Before 7.5.0 this route only needed read access.
+		 *
+		 * @return true|WP_Error
+		 */
+		public function check_delete_permission() {
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				return new WP_Error( 'woocommerce_rest_cannot_delete', __( 'Sorry, you are not allowed to delete resources.', 'back-in-stock-notifier-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 			}
 			return true;
 		}
@@ -180,7 +203,7 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 		}
 
 		public function format_subscriber_data_schema( $response, $multi = false ) {
-			$data = array();
+			$data    = array();
 			$default = array(
 				'ID' => 'id',
 				'post_modified' => 'last_modified_date',
@@ -202,8 +225,14 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 			return rest_ensure_response( $data );
 		}
 
+		/**
+		 * Reading or listing subscribers, which exposes customer email
+		 * addresses: store managers only.
+		 *
+		 * @return true|WP_Error
+		 */
 		public function check_permission() {
-			if ( ! wc_rest_check_post_permissions( $this->post_type, 'read' ) ) {
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
 				return new WP_Error( 'woocommerce_rest_cannot_view', __( 'Sorry, you cannot list resources.', 'back-in-stock-notifier-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 			}
 			return true;
@@ -211,18 +240,17 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 
 		public function update_subscriber( WP_REST_Request $request ) {
 			/*
-												 * SAMPLE JSON REQUEST
+												* SAMPLE JSON REQUEST
 												 * {
-												 * "ID": "",
-												  "subscriber_name" : "subscriber name",
-												  "email" : "xxxxxxx@gmail.com",
+												 * "subscriber_name" : "subscriber name",
+												  "email" : "email address",
 												  "product_id": "valid product id",
 												  "variation_id" : "valid variation id",
 												  "status" : "valid registered status",
-												  "subscriber_phone" : "+1 2015550123",
+												  "subscriber_phone" : "Your phone number",
 												  "custom_quantity" : "3"
 												  } */
-			$body = $request->get_body();
+			$body             = $request->get_body();
 			$body_decode_json = json_decode( $body, true );
 
 			// validation
@@ -241,22 +269,24 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 				}
 			}
 
-			$product_id = $body_decode_json['product_id'];
-			$variation_id = isset( $body_decode_json['variation_id'] ) && $body_decode_json['variation_id'] > 0 ? (int) $body_decode_json['variation_id'] : 0;
-			$email_id = $body_decode_json['email'];
-			$name = $body_decode_json['name'];
-			$status = $body_decode_json['status'];
+			$product_id     = isset( $body_decode_json['product_id'] ) ? absint( $body_decode_json['product_id'] ) : 0;
+			$variation_id   = isset( $body_decode_json['variation_id'] ) && $body_decode_json['variation_id'] > 0 ? (int) $body_decode_json['variation_id'] : 0;
+			$email_id       = isset( $body_decode_json['email'] ) ? sanitize_email( $body_decode_json['email'] ) : '';
+			$status         = isset( $body_decode_json['status'] ) ? sanitize_key( $body_decode_json['status'] ) : '';
 			$is_valid_email = is_email( $email_id ) ? true : false;
 			if ( ! $is_valid_email ) {
 				return new WP_Error( 'woocommerce_rest_cannot_view', __( 'Sorry invalid email in your given request', 'back-in-stock-notifier-for-woocommerce' ), array( 'status' => '403' ) );
 			}
 			$validate_product = $variation_id > 0 ? $variation_id : $product_id;
-			$product_obj = wc_get_product( $validate_product );
+			$product_obj      = wc_get_product( $validate_product );
 			if ( $product_obj ) {
 				// insert subscriber
 				$obj = new CWG_Instock_API( $product_id, $variation_id, $email_id );
-				$id = $body_decode_json['ID'];
-				$id = $obj->update_subscriber( $id, $status );
+				$id  = isset( $body_decode_json['ID'] ) ? absint( $body_decode_json['ID'] ) : 0;
+				if ( ! $id || 'cwginstocknotifier' !== get_post_type( $id ) ) {
+					return new WP_Error( 'woocommerce_rest_cannot_view', __( 'Requested ID is not a Subscriber ID', 'back-in-stock-notifier-for-woocommerce' ), array( 'status' => '404' ) );
+				}
+				$id  = $obj->update_subscriber( $id, $status );
 				if ( $id ) {
 					// perform the insertion of data for a subscriber into the database
 					$obj->insert_data( $id );
@@ -288,7 +318,7 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 				if ( $get_post ) {
 					$post_type = $get_post->post_type;
 					if ( 'cwginstocknotifier' == $post_type ) {
-						$id = $request['id'];
+						$id     = $request['id'];
 						$logger = new CWG_Instock_Logger( 'success', "Subscriber deleted successfully via REST API - #$id" );
 						$logger->record_log();
 						$data = wp_delete_post( $request['id'], true );
@@ -312,11 +342,11 @@ if ( ! class_exists( 'CWG_REST_API_Instock_Notifier' ) ) {
 												  "status" : array('cwg_subscribed','cwg_unsubscribed'),
 												  }
 												 */
-			$body = $request->get_body();
+			$body             = $request->get_body();
 			$body_decode_json = json_decode( $body, true );
-			$status = isset( $body_decode_json['status'] ) ? $body_decode_json['status'] : 'any';
-			$product_id = isset( $body_decode_json['p_ids'] ) ? $body_decode_json['p_ids'] : array();
-			$args = array(
+			$status           = isset( $body_decode_json['status'] ) ? map_deep( $body_decode_json['status'], 'sanitize_key' ) : 'any';
+			$product_id       = isset( $body_decode_json['p_ids'] ) ? array_map( 'absint', (array) $body_decode_json['p_ids'] ) : array();
+			$args             = array(
 				'numberposts' => -1,
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => $status,

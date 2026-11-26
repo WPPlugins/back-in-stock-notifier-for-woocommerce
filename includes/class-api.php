@@ -15,15 +15,15 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 		private $language;
 
 		public function __construct( $product_id = 0, $variation_id = 0, $user_email = '', $user_id = 0, $language = 'en_US' ) {
-			$this->product_id = $product_id;
-			$this->variation_id = $variation_id;
+			$this->product_id       = $product_id;
+			$this->variation_id     = $variation_id;
 			$this->subscriber_email = $user_email;
-			$this->user_id = $user_id;
-			$this->language = $language;
+			$this->user_id          = $user_id;
+			$this->language         = $language;
 		}
 
 		public function get_list_of_subscribers( $relation = 'OR' ) {
-			$args = array(
+			$args       = array(
 				'post_type' => 'cwginstocknotifier',
 				'fields' => 'ids',
 				'posts_per_page' => -1,
@@ -86,16 +86,51 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 
 		public function insert_custom_data( $id, $post_data, $custom_datas ) {
 			if ( is_array( $custom_datas ) && ! empty( $custom_datas ) ) {
+				/**
+				 * Submitted fields whose value is merged into a mail template and
+				 * therefore must not be able to carry shortcode syntax.
+				 *
+				 * @since 7.5.3
+				 */
+				$shortcode_unsafe_fields = apply_filters(
+					'cwginstock_shortcode_unsafe_fields',
+					array( 'subscriber_name', 'subscriber_phone' )
+				);
 				foreach ( $custom_datas as $each_data_key ) {
 					if ( isset( $post_data[ $each_data_key ] ) && ! empty( $post_data[ $each_data_key ] ) ) {
-						update_post_meta( $id, 'cwginstock_' . $each_data_key, wc_clean( $post_data[ $each_data_key ] ) );
+						$clean_value = wc_clean( $post_data[ $each_data_key ] );
+						if ( in_array( $each_data_key, $shortcode_unsafe_fields, true ) ) {
+							$clean_value = self::remove_shortcode_syntax( $clean_value );
+						}
+						update_post_meta( $id, 'cwginstock_' . $each_data_key, $clean_value );
 					}
 				}
 			}
 		}
 
+		/**
+		 * Remove shortcode delimiters from a submitted value.
+		 *
+		 * Subscriber supplied text is merged into mail templates, so the square
+		 * brackets that make up shortcode markup are dropped before the value is
+		 * stored. Only the delimiters go; the rest of the text is left alone.
+		 *
+		 * @since 7.5.3
+		 * @param mixed $value Value to clean. Arrays are cleaned element by element.
+		 * @return mixed
+		 */
+		public static function remove_shortcode_syntax( $value ) {
+			if ( is_array( $value ) ) {
+				return array_map( array( __CLASS__, 'remove_shortcode_syntax' ), $value );
+			}
+			if ( ! is_string( $value ) ) {
+				return $value;
+			}
+			return str_replace( array( '[', ']' ), '', $value );
+		}
+
 		public function is_already_subscribed( $status = array( 'cwg_subscribed' ) ) {
-			$args = array(
+			$args       = array(
 				'post_type' => 'cwginstocknotifier',
 				'fields' => 'ids',
 				'posts_per_page' => -1,
@@ -114,12 +149,12 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 			);
 			//phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			$args['meta_query'] = $meta_query;
-			$get_posts = get_posts( $args );
+			$get_posts          = get_posts( $args );
 			return $get_posts;
 		}
 
 		public function is_already_doubleoptin() {
-			$args = array(
+			$args       = array(
 				'post_type' => 'cwginstocknotifier',
 				'fields' => 'ids',
 				'posts_per_page' => -1,
@@ -138,7 +173,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 			);
 			//phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			$args['meta_query'] = $meta_query;
-			$get_posts = get_posts( $args );
+			$get_posts          = get_posts( $args );
 			return $get_posts;
 		}
 
@@ -148,7 +183,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => $status,
 			);
-			$id = wp_update_post( $args );
+			$id   = wp_update_post( $args );
 			return $id;
 		}
 
@@ -158,7 +193,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => 'cwg_subscribed',
 			);
-			$id = wp_update_post( $args );
+			$id   = wp_update_post( $args );
 			return $id;
 		}
 
@@ -168,17 +203,28 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => 'cwg_unsubscribed',
 			);
-			$id = wp_update_post( $args );
+			$id   = wp_update_post( $args );
 			return $id;
 		}
 
 		public function mail_sent_status( $subscribe_id ) {
+			$subscriber_id = absint( $subscribe_id );
+			if ( ! $subscriber_id ) {
+				return false;
+			}
+
 			$args = array(
-				'ID' => $subscribe_id,
+				'ID' => $subscriber_id,
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => 'cwg_mailsent',
 			);
-			$id = wp_update_post( $args );
+			$id   = wp_update_post( $args );
+
+			if ( ! is_wp_error( $id ) && $id ) {
+				// Store UTC epoch, the admin column formats it with wp_date() in site timezone.
+				update_post_meta( $subscriber_id, 'cwginstock_mail_on', time() );
+			}
+
 			return $id;
 		}
 
@@ -188,7 +234,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => 'cwg_mailnotsent',
 			);
-			$id = wp_update_post( $args );
+			$id   = wp_update_post( $args );
 			return $id;
 		}
 
@@ -214,7 +260,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				$pid = get_post_meta( $id, 'cwginstock_bypass_pid', true );
 			}
 
-			$options = get_option( 'cwginstocksettings' );
+			$options                            = get_option( 'cwginstocksettings' );
 			$variable_any_variation_backinstock = ( isset( $options['variable_any_variation_backinstock'] ) && '1' == $options['variable_any_variation_backinstock'] ) ? true : false;
 
 			$product = wc_get_product( $pid );
@@ -292,7 +338,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 
 		public function get_subscriber_name( $subscriber_id ) {
 			$subscriber_name = get_post_meta( $subscriber_id, 'cwginstock_subscriber_name', true );
-			$email = get_post_meta( $subscriber_id, 'cwginstock_subscriber_email', true );
+			$email           = get_post_meta( $subscriber_id, 'cwginstock_subscriber_email', true );
 			if ( '' == $subscriber_name ) {
 				$get_user_id = get_post_meta( $subscriber_id, 'cwginstock_user_id', true );
 				if ( $get_user_id > 0 ) {
@@ -306,7 +352,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 
 		public function get_subscriber_firstname( $subscriber_id ) {
 			$subscriber_name = get_post_meta( $subscriber_id, 'cwginstock_subscriber_name', true );
-			$email = get_post_meta( $subscriber_id, 'cwginstock_subscriber_email', true );
+			$email           = get_post_meta( $subscriber_id, 'cwginstock_subscriber_email', true );
 
 			if ( '' == $subscriber_name ) {
 				$get_user_id = get_post_meta( $subscriber_id, 'cwginstock_user_id', true );
@@ -316,8 +362,8 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 					$subscriber_name = $this->get_name_by_email( $email, 'first' );
 				}
 			} else {
-				$get_firstname = explode( ' ', $subscriber_name );
-				$get_firstname = is_array( $get_firstname ) && isset( $get_firstname[0] ) ? $get_firstname[0] : $subscriber_name;
+				$get_firstname   = explode( ' ', $subscriber_name );
+				$get_firstname   = is_array( $get_firstname ) && isset( $get_firstname[0] ) ? $get_firstname[0] : $subscriber_name;
 				$subscriber_name = $get_firstname;
 			}
 			return $subscriber_name;
@@ -325,7 +371,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 
 		public function get_subscriber_lastname( $subscriber_id ) {
 			$subscriber_name = get_post_meta( $subscriber_id, 'cwginstock_subscriber_name', true );
-			$email = get_post_meta( $subscriber_id, 'cwginstock_subscriber_email', true );
+			$email           = get_post_meta( $subscriber_id, 'cwginstock_subscriber_email', true );
 
 			if ( '' == $subscriber_name ) {
 				$get_user_id = get_post_meta( $subscriber_id, 'cwginstock_user_id', true );
@@ -335,8 +381,8 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 					$subscriber_name = $this->get_name_by_email( $email, 'last' );
 				}
 			} else {
-				$get_lastname = explode( ' ', $subscriber_name );
-				$get_lastname = is_array( $get_lastname ) && isset( $get_lastname[1] ) ? $get_lastname[1] : $subscriber_name;
+				$get_lastname    = explode( ' ', $subscriber_name );
+				$get_lastname    = is_array( $get_lastname ) && isset( $get_lastname[1] ) ? $get_lastname[1] : $subscriber_name;
 				$subscriber_name = $get_lastname;
 			}
 			return $subscriber_name;
@@ -371,7 +417,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 						$get_permalink = $object->get_permalink();
 						if ( $object->is_type( 'variation' ) ) {
 							$get_parent_id = $object->get_parent_id();
-							$query_arg = array(
+							$query_arg     = array(
 								'variation_id' => $pid,
 								'add-to-cart' => $get_parent_id,
 							);
@@ -429,6 +475,9 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				'variation_id' => intval( sanitize_text_field( $value ) ),
 				'user_id' => intval( sanitize_text_field( $value ) ),
 				'user_email' => sanitize_email( $value ),
+				// These two end up in mail templates, so shortcode syntax is dropped here.
+				'subscriber_name' => self::remove_shortcode_syntax( sanitize_text_field( $value ) ),
+				'subscriber_phone' => self::remove_shortcode_syntax( sanitize_text_field( $value ) ),
 			);
 			if ( isset( $list_of_fields[ $key ] ) ) {
 				return $list_of_fields[ $key ];
@@ -491,8 +540,8 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 			$cwg_statuses = array_filter( get_post_stati(), function ( $status ) {
 				return strpos( $status, 'cwg_' ) === 0;
 			} );
-			$status = 'any' == $status ? $cwg_statuses : $status;
-			$args = array(
+			$status       = 'any' == $status ? $cwg_statuses : $status;
+			$args         = array(
 				'post_type' => 'cwginstocknotifier',
 				'post_status' => $status,
 				//phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
@@ -505,7 +554,7 @@ if ( ! class_exists( 'CWG_Instock_API' ) ) {
 				),
 				'numberposts' => -1,
 			);
-			$query = get_posts( $args );
+			$query        = get_posts( $args );
 			return count( $query );
 		}
 

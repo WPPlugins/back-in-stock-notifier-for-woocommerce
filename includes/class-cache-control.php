@@ -15,18 +15,19 @@ if ( ! class_exists( 'CWG_Instock_Cache_Control' ) ) {
 
 		public function auto_purge_cache_for_product( $id, $stock_status, $obj ) {
 			//Auto Purge settings is enabled or not before purging cache
-			$options = get_option( 'cwginstocksettings' );
+			$options               = get_option( 'cwginstocksettings' );
 			$check_auto_purge_w3tc = isset( $options['auto_purge_w3tc'] ) && '1' == $options['auto_purge_w3tc'] ? true : false;
 			if ( ! $check_auto_purge_w3tc ) {
 				return;
 			}
 			//get the parent id if the product is variation
-			$product_obj = wc_get_product( $id ); //sometimes obj in parameter may return empty
+			// Load the product fresh, the $obj parameter can arrive empty when the
+			// stock hook is triggered externally, so use $product_obj (not $obj)
+			// to avoid calling methods on null.
+			$product_obj = wc_get_product( $id );
 			if ( $product_obj ) {
-				$get_type = 'variation' == $obj->get_type() ? true : false;
-				if ( $get_type ) {
-					$get_parent_id = $obj->get_parent_id();
-					$id = $get_parent_id;
+				if ( $product_obj->is_type( 'variation' ) ) {
+					$id = $product_obj->get_parent_id();
 				}
 			}
 

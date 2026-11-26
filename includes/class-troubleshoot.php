@@ -24,8 +24,10 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 			add_settings_section( 'cwginstock_section_troubleshoot', __( 'Troubleshoot Settings (Experimental)', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'troubleshoot_settings_heading' ), 'cwginstocknotifier_settings' );
 			add_settings_field( 'cwg_instock_subscriptionform_submission', __( 'Frontend Subscribe Form Submission via', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'submit_subscriptionform_via' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_enable_troubleshoot', __( 'Enable if Subscribe Form Layout Problem/Input Field Overlap', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'enable_troubleshoot' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
+			add_settings_field( 'cwg_instock_enable_accessibility_compliance', __( 'Enable Accessibility Compliance for Subscribe Form', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'enable_accessibility_compliance' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_enable_button_troubleshoot', __( 'Additional Class Name for Subscribe Button(seperated by commas)', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'enable_button_for_class' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_hide_subscribecount', __( 'Hide Subscriber Count(Admin Side)', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'hide_subscribercount' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
+			add_settings_field( 'cwg_instock_subscriber_count_mode', __( 'Admin Menu Counter Shows', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'subscriber_count_mode' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_stock_update_from_thirdparty', __( 'Enable this option if you have updated the stock from a third-party inventory plugin', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'update_stock_third_party' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_stock_update_recurrence', __( 'Third-Party Stock Update Cron Recurrence', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'third_party_cron_recurrence' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
 			add_settings_field( 'cwg_instock_delete_subscriber_recurrence', __( 'Delete Subscriber Cron Recurrence', 'back-in-stock-notifier-for-woocommerce' ), array( $this, 'delete_subscribers_cron_recurrence' ), 'cwginstocknotifier_settings', 'cwginstock_section_troubleshoot' );
@@ -60,7 +62,7 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 		}
 
 		public function troubleshoot_settings_heading() {
-			$troubleshoot_heading = __( 'If frontend Subscribe Form layout breaks/input field overlap? then enable below checkbox option to troubleshoot this issue. If it is not work out then please open a support ticket with us https://codewoogeek.online', 'back-in-stock-notifier-for-woocommerce' );
+			$troubleshoot_heading = __( 'If frontend Subscribe Form layout breaks/input field overlap? then enable below checkbox option to troubleshoot this issue. If it is not work out then please open a support ticket with us https://propluginslab.io/contact-us/', 'back-in-stock-notifier-for-woocommerce' );
 			echo do_shortcode( $troubleshoot_heading );
 		}
 
@@ -88,6 +90,16 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 			<?php
 		}
 
+		public function enable_accessibility_compliance() {
+			$options = get_option( 'cwginstocksettings' );
+			?>
+			<input type='checkbox' name='cwginstocksettings[enable_accessibility_compliance]' <?php isset( $options['enable_accessibility_compliance'] ) ? checked( $options['enable_accessibility_compliance'], 1 ) : ''; ?> value="1" />
+			<p><i>
+					<?php esc_html_e( 'Enable accessible labels, screen-reader messaging, and safe submit behavior for the subscribe form.', 'back-in-stock-notifier-for-woocommerce' ); ?>
+				</i></p>
+			<?php
+		}
+
 		public function enable_button_for_class() {
 			$options = get_option( 'cwginstocksettings' );
 			?>
@@ -106,16 +118,37 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 			<?php
 		}
 
+		public function subscriber_count_mode() {
+			$options  = get_option( 'cwginstocksettings' );
+			$selected = isset( $options['subscriber_count_mode'] ) && '' != $options['subscriber_count_mode'] ? $options['subscriber_count_mode'] : 'new_since_visit';
+			?>
+			<select name="cwginstocksettings[subscriber_count_mode]">
+				<option value="new_since_visit" <?php selected( $selected, 'new_since_visit' ); ?>>
+					<?php esc_html_e( 'New subscribers since your last visit', 'back-in-stock-notifier-for-woocommerce' ); ?>
+				</option>
+				<option value="total" <?php selected( $selected, 'total' ); ?>>
+					<?php esc_html_e( 'Total number of subscribers', 'back-in-stock-notifier-for-woocommerce' ); ?>
+				</option>
+			</select>
+			<p><i>
+					<?php esc_html_e( 'Choose what the number badge on the Instock Notifier menu means. "New subscribers since your last visit" shows how many arrived since you last opened the Subscribers list and clears when you view it. "Total number of subscribers" always shows the current subscriber count. This has no effect when the count is hidden above.', 'back-in-stock-notifier-for-woocommerce' ); ?>
+				</i></p>
+			<?php
+		}
+
 		public function update_stock_third_party() {
 			$options = get_option( 'cwginstocksettings' );
 			?>
 			<input class='cwg_thirdparty_stock_update' type='checkbox' name='cwginstocksettings[update_stock_third_party]' <?php isset( $options['update_stock_third_party'] ) ? checked( $options['update_stock_third_party'], 1 ) : ''; ?>
 				value="1" />
+			<p class="description">
+				<?php esc_html_e( 'Only needed when stock is updated outside WooCommerce, for example by an ERP or inventory system writing straight to the database, where WooCommerce fires no stock event. Subscribers are notified when a product changes from out of stock to in stock, checked at the recurrence below. Leave this off if you update stock through WooCommerce.', 'back-in-stock-notifier-for-woocommerce' ); ?>
+			</p>
 			<?php
 		}
 
 		public function third_party_cron_recurrence() {
-			$options = get_option( 'cwginstocksettings' );
+			$options  = get_option( 'cwginstocksettings' );
 			$selected = isset( $options['third_party_cron_recurrence'] ) ? $options['third_party_cron_recurrence'] : 'every_5_minutes';
 			?>
 			<select class='cwg_third_party_recurrence' name="cwginstocksettings[third_party_cron_recurrence]">
@@ -136,7 +169,7 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 		}
 
 		public function delete_subscribers_cron_recurrence() {
-			$options = get_option( 'cwginstocksettings' );
+			$options  = get_option( 'cwginstocksettings' );
 			$selected = isset( $options['delete_sub_cron_recurrence'] ) ? $options['delete_sub_cron_recurrence'] : 'every_5_minutes';
 			?>
 			<select class='cwg_delete_subscriber_recurrence' name="cwginstocksettings[delete_sub_cron_recurrence]">
@@ -159,7 +192,10 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 
 
 		public function get_third_party_cron_interval_seconds( $recurrence ) {
+			return self::recurrence_to_seconds( $recurrence );
+		}
 
+		public static function recurrence_to_seconds( $recurrence ) {
 			switch ( $recurrence ) {
 				case 'every_5_minutes':
 					return 5 * MINUTE_IN_SECONDS;
@@ -173,17 +209,10 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 		}
 
 		public function maybe_update_third_party_cron( $old_value, $new_value ) {
-			$old_recurrence = isset( $old_value['third_party_cron_recurrence'] ) ? $old_value['third_party_cron_recurrence'] : 'every_5_minutes';
-			$new_recurrence = isset( $new_value['third_party_cron_recurrence'] ) ? $new_value['third_party_cron_recurrence'] : 'every_5_minutes';
-
-			if ( $old_recurrence !== $new_recurrence ) {
-				// Recurrence has changed, so update the scheduled action
-				$time_to_set = $this->get_third_party_cron_interval_seconds( $new_recurrence );
-				as_unschedule_all_actions( 'cwginstock_third_party' );
-				if ( ! as_next_scheduled_action( 'cwginstock_third_party' ) ) {
-					as_schedule_recurring_action( time(), $time_to_set, 'cwginstock_third_party' );
-				}
-			}
+			// Scheduling lives in CWG_Instock_Third_Party_Support::maybe_schedule(),
+			// which runs on the next request (the redirect after saving) and
+			// covers enabling, disabling and a changed recurrence.
+			delete_transient( 'cwginstock_third_party_verified' );
 		}
 
 		public function maybe_update_delete_subscriber_cron( $old_value, $new_value ) {
@@ -268,7 +297,7 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 		}
 
 		public function stop_sending_email_staging_domain() {
-			$options = get_option( 'cwginstocksettings' );
+			$options         = get_option( 'cwginstocksettings' );
 			$staging_domains = isset( $options['staging_domains'] ) ? $options['staging_domains'] : '';
 			?>
 			<textarea class="staging_domains" name="cwginstocksettings[staging_domains]" rows="4"
@@ -299,8 +328,8 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 			$options = get_option( 'cwginstocksettings' );
 			if ( isset( $options['enable_delete_on_product_delete'] ) && 1 == $options['enable_delete_on_product_delete'] ) {
 				$variation_id = 0;
-				$cwg_api = new CWG_Instock_API( $product_id, $variation_id );
-				$subscribers = $cwg_api->get_list_of_subscribers( 'AND' );
+				$cwg_api      = new CWG_Instock_API( $product_id, $variation_id );
+				$subscribers  = $cwg_api->get_list_of_subscribers( 'AND' );
 
 				if ( ! empty( $subscribers ) ) {
 					$logger = new CWG_Instock_Logger( 'info', 'Simple Product ID: ' . $product_id . ' - Found Subscribers: ' . wp_json_encode( $subscribers ) );
@@ -319,7 +348,7 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 			}
 		}
 		public function check_deleted_variation( $variation_id ) {
-			$options = get_option( 'cwginstocksettings' );
+			$options                          = get_option( 'cwginstocksettings' );
 			$delete_on_product_delete_enabled = isset( $options['enable_delete_on_product_delete'] ) && 1 == $options['enable_delete_on_product_delete'];
 			if ( $delete_on_product_delete_enabled ) {
 
@@ -327,7 +356,7 @@ if ( ! class_exists( 'CWG_Instock_Troubleshoot' ) ) {
 				if ( $variation ) {
 					$parent_id = $variation->get_parent_id();
 
-					$cwg_api = new CWG_Instock_API( $parent_id, $variation_id );
+					$cwg_api     = new CWG_Instock_API( $parent_id, $variation_id );
 					$subscribers = $cwg_api->get_list_of_subscribers( 'AND' );
 					if ( ! empty( $subscribers ) ) {
 						$logger = new CWG_Instock_Logger( 'info', 'Variable Product ID: ' . $parent_id . ' Variation ID: ' . $variation_id . ' - Found Subscribers: ' . wp_json_encode( $subscribers ) );
