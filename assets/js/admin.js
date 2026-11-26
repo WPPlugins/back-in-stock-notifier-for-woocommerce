@@ -162,6 +162,72 @@ jQuery(
         }
         show_hide_guest_msg.init();
 
+        var third_party_stock_update = {
+            init: function() {
+                var ele = '.cwg_thirdparty_stock_update';
+                third_party_stock_update.show_hide(ele);
+                jQuery(document).on(
+                    'click',
+                    '.cwg_thirdparty_stock_update',
+                    function () {
+                        var element = this;
+                        third_party_stock_update.show_hide(element);
+                    }
+                );
+            },
+            show_hide: function(element) {
+                if (jQuery(element).is(':checked')) {
+                    jQuery('.cwg_third_party_recurrence').parent().parent().show();
+                } else {
+                    jQuery('.cwg_third_party_recurrence').parent().parent().hide();
+                }
+            }
+        }
+        third_party_stock_update.init();
+
+        // Popup design only applies when the form is displayed as a popup.
+        var popup_design_visibility = {
+            init: function () {
+                popup_design_visibility.show_hide();
+                jQuery(document).on('change', '.cwg_form_display_type', function () {
+                    popup_design_visibility.show_hide();
+                });
+            },
+            show_hide: function () {
+                var mode = jQuery('.cwg_form_display_type').val();
+                var row  = jQuery('.cwg_popup_design').parent().parent();
+                if ('2' === String(mode)) {
+                    row.show();
+                } else {
+                    row.hide();
+                }
+            }
+        }
+        popup_design_visibility.init();
+
+        var trigger_variable_product_email = {
+            init: function () {
+                var ele = '.cwginstock_trigger_variable_email';
+                trigger_variable_product_email.show_hide(ele);
+                jQuery(document).on(
+                    'click',
+                    '.cwginstock_trigger_variable_email',
+                    function () {
+                        var element = this;
+                        trigger_variable_product_email.show_hide(element);
+                    }
+                );
+            },
+            show_hide: function (element) {
+                if (jQuery(element).is(':checked')) {
+                    jQuery('.cwginstock_variable_product_stock_check').parent().parent().show();
+                } else {
+                    jQuery('.cwginstock_variable_product_stock_check').parent().parent().hide();
+                }
+            }
+        };
+        trigger_variable_product_email.init();
+
         var stop_sending_email_staging = {
             init: function () {
                 var ele = '.stop_sending_email_staging';
@@ -328,10 +394,11 @@ jQuery(
                         url: cwg_enhanced_selected_params.ajax_url,
                         data: data,
                         success: function (response) {
+                            var message = response.message ? response.message : '';
                             if (response.status == 'failure') {
-                                $('.cwginstock_test_email_info').html("Email sending Failed").css('color', 'red');
+                                $('.cwginstock_test_email_info').text(message ? message : "Email sending Failed").css('color', 'red');
                             } else {
-                                $('.cwginstock_test_email_info').html("Email sent successfully").css('color', 'green');
+                                $('.cwginstock_test_email_info').text(message ? message : "The test email has been scheduled to send shortly.").css('color', 'green');
                             }
                             current_event.removeAttr('disabled');
                         },
@@ -343,6 +410,71 @@ jQuery(
                 );
             }
         );
+
+        jQuery(document).ready(function ($) {
+            const { __ } = wp.i18n;
+
+            $('#cwginstock_delete_all_posts_btn').on('click', function (e) {
+                e.preventDefault();
+
+                const randomText = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+                Swal.fire({
+                    title: __('Are you absolutely sure?', 'back-in-stock-notifier-for-woocommerce'),
+                    html:
+                        '<p>' + __('This will delete ALL subscription posts and related data.', 'back-in-stock-notifier-for-woocommerce') + '</p>' +
+                        '<p>' + __('Type the following code to confirm:', 'back-in-stock-notifier-for-woocommerce') + ' <strong>' + randomText + '</strong></p>' +
+                        '<input id="swal-input" class="swal2-input" placeholder="' + __('Enter confirmation code', 'back-in-stock-notifier-for-woocommerce') + '">' +
+                        '<label style="display:block;margin-top:10px;">' +
+                        '<input type="checkbox" id="swal-checkbox"> ' +
+                        __('I understand this cannot be undone.', 'back-in-stock-notifier-for-woocommerce') +
+                        '</label>',
+                    showCancelButton: true,
+                    confirmButtonText: __('Confirm', 'back-in-stock-notifier-for-woocommerce'),
+                    cancelButtonText: __('Cancel', 'back-in-stock-notifier-for-woocommerce'),
+                    preConfirm: () => {
+                        const inputVal = document.getElementById('swal-input').value.trim();
+                        const checkbox = document.getElementById('swal-checkbox').checked;
+
+                        if (!checkbox) {
+                            Swal.showValidationMessage(__('You must check the box to proceed.', 'back-in-stock-notifier-for-woocommerce'));
+                            return false;
+                        }
+
+                        if (inputVal !== randomText) {
+                            Swal.showValidationMessage(__('The confirmation code does not match.', 'back-in-stock-notifier-for-woocommerce'));
+                            return false;
+                        }
+
+                        return true;
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $('#cwginstock_delete_all_posts_status').html(__('Processing...', 'back-in-stock-notifier-for-woocommerce'));
+                        $.ajax({
+                            type: 'POST',
+                            url: ajaxurl,
+                            data: {
+                                action: 'cwginstock_delete_all_posts',
+                                security: cwg_enhanced_selected_params.confirm_nonce
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    $('#cwginstock_delete_all_posts_status').html('<span style="color:green;">' + response.data.message + '</span>');
+                                } else {
+                                    $('#cwginstock_delete_all_posts_status').html('<span style="color:red;">' + response.data.message + '</span>');
+                                }
+                            },
+                            error: function () {
+                                $('#cwginstock_delete_all_posts_status').html('<span style="color:red;">' + __('An error occurred. Please try again.', 'back-in-stock-notifier-for-woocommerce') + '</span>');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+
+
         $("#submitFormUI").click(
             function (e) {
                 e.preventDefault();
