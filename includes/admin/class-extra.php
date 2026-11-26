@@ -7,9 +7,8 @@ if ( ! class_exists( 'CWG_Instock_Premium_Extensions' ) ) {
 
 	class CWG_Instock_Premium_Extensions {
 
-
 		public function __construct() {
-			add_action( 'admin_menu', array( $this, 'add_settings_menu' ), 999 );
+			//add_action( 'admin_menu', array( $this, 'add_settings_menu' ), 999 );
 		}
 
 		public function add_settings_menu() {
@@ -23,24 +22,30 @@ if ( ! class_exists( 'CWG_Instock_Premium_Extensions' ) ) {
 		public function display_as_html() {
 			/**
 			 * Filter for add-on list
-			 * 
+			 *
 			 * @since 1.0.0
 			 */
-			$array_of_extensions = apply_filters( 'cwginstock_addon_list_with_link', array(
-				'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier-bundle-add-ons/',
-				'WPML - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/wpml/',
-				'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/unsubscribe/',
-				'Double Opt-In - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/doubleoptin/',
-				'Ban Email Domains and Email Addresses - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/ban-emails/',
-				'Export CSV - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/export-csv/',
-				'Custom CSS - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/custom-css/',
-				'Mailchimp - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/mailchimp/',
-				'Track Sales - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/track-sales/',
-				'Import CSV - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/import-csv/',
-				'Edit Subscribers - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/edit-subscribers/',
-				'PolyLang - Back In Stock Notifier for WooCommerce' => 'https://codewoogeek.online/shop/back-in-stock-notifier/polylang/',
-				'More Addons coming soon' => '',
-			) );
+			$array_of_extensions = apply_filters(
+				'cwginstock_addon_list_with_link',
+				array(
+					'Bundle Add-ons - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/bundle-add-ons/',
+					'WPML - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/wpml/',
+					'Unsubscribe - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/unsubscribe/',
+					'Double Opt-In - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/doubleoptin/',
+					'Ban Email Domains and Email Addresses - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/ban-emails/',
+					'Export CSV - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/export-csv/',
+					'Custom CSS - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/custom-css/',
+					'Mailchimp - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/mailchimp/',
+					'Track Sales - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/track-sales/',
+					'Import CSV - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/import-csv/',
+					'Edit Subscribers - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/edit-subscribers/',
+					'PolyLang - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/polylang/',
+					'Twilio SMS - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/twilio-sms/',
+					'Klaviyo - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/klaviyo/',
+					'ActiveCampaign - Back In Stock Notifier for WooCommerce' => 'https://propluginslab.io/shop/add-ons/back-in-stock-notifier/active-campaign/',
+					'More Addons coming soon' => '',
+				)
+			);
 			?>
 			<div class="wrap cwg-addon-wrap">
 
@@ -51,6 +56,49 @@ if ( ! class_exists( 'CWG_Instock_Premium_Extensions' ) ) {
 					We have created a few add-ons below that enhance the core product with extended functionality.
 				</p>
 
+				<?php
+				$i = 1;
+				foreach ( $array_of_extensions as $name => $url ) {
+					$final_url = '' != $url ? $url : 'https://propluginslab.io/product-category/back-in-stock-notifier/';
+					?>
+
+					<div class="cwg-section">
+						<a href="<?php echo esc_url_raw( $final_url ); ?>" target="__blank">
+							<span style="width: 200px;height: 200px;position: absolute;">
+								<span class="cwg-addon-title">
+									<?php echo esc_attr( $name ); ?>
+								</span>
+								<?php if ( '' != $url ) { ?>
+									<?php
+									if ( 1 == $i ) {
+										$price_tag = '$49';
+									} else {
+										$price_tag = '$19';
+									}
+									?>
+									<span class="pricetag">
+										<?php echo do_shortcode( $price_tag ); ?>
+									</span>
+									<span class="cwg-addon-bottom" style="font-weight:bold;">
+
+										<?php
+										if ( 1 == $i ) {
+											$text = 'Single Site for $49';
+										} else {
+											$text = 'Single Site for $19';
+										}
+										echo do_shortcode( get_submit_button( $text ) );
+										?>
+									</span>
+								<?php } ?>
+							</span>
+						</a>
+					</div>
+					<?php
+					$i++;
+				}
+				?>
+				<div class="clear"></div>
 				<h3>Additional Advantages of our Add-ons:</h3>
 
 				<p>- <strong>Effortless Integration</strong>: Seamlessly integrate these add-ons into your existing system with
@@ -65,7 +113,7 @@ if ( ! class_exists( 'CWG_Instock_Premium_Extensions' ) ) {
 				<p>- <strong>Regular Updates</strong>: Stay up-to-date with regular updates that keep your add-ons in sync with the
 					latest industry trends.</p>
 
-				<p>- <strong>Cost-Effective</strong>: These add-ons are available for an exclusive limited-time price of just $10.00
+				<p>- <strong>Cost-Effective</strong>: These add-ons are available for an exclusive limited-time price of just $9.99
 					each, providing incredible value.</p>
 
 				<p>- <strong>Unmatched Convenience</strong>: Say goodbye to recurring payments with our one-time fee structure.</p>
@@ -76,55 +124,12 @@ if ( ! class_exists( 'CWG_Instock_Premium_Extensions' ) ) {
 				<p>- <strong>Flexible Options</strong>: Choose individual add-ons or opt for our bundle to tailor your experience to
 					your exact needs.</p>
 
-				<p>- <strong>Expand Your Potential</strong>: With unlimited site usage and enhanced functionality, these add-ons
-					empower you to achieve more with your Back In Stock Notifier.</p>
 
-				<?php
-				$i = 1;
-				foreach ( $array_of_extensions as $name => $url ) {
-					$final_url = '' != $url ? $url : 'http://codewoogeek.online/product-category/back-in-stock-notifier/';
-					?>
-
-					<div class="cwg-section">
-						<a href="<?php echo esc_url_raw( $final_url ); ?>" target="__blank">
-							<span style="width: 200px;height: 200px;position: absolute;">
-								<span class="cwg-addon-title">
-									<?php esc_html_e( $name ); ?>
-								</span>
-								<?php if ( '' != $url ) { ?>
-									<?php
-									if ( 1 == $i ) {
-										$price_tag = '$30.00';
-									} else {
-										$price_tag = '$10.00';
-									}
-									?>
-									<span class="pricetag">
-										<?php echo do_shortcode( $price_tag ); ?>
-									</span>
-									<span class="cwg-addon-bottom" style="font-weight:bold;">
-
-										<?php
-										if ( 1 == $i ) {
-											$text = 'Unlimited Sites for $30.00';
-										} else {
-											$text = 'Unlimited Sites for $10.00';
-										}
-										echo do_shortcode( get_submit_button( $text ) );
-										?>
-									</span>
-								<?php } ?>
-							</span>
-						</a>
-					</div>
-					<?php
-					$i++;
-				}
-				?>
 				<div class="clear"></div>
 			</div>
 			<?php
 		}
+
 	}
 
 	new CWG_Instock_Premium_Extensions();

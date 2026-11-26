@@ -4,6 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Public function, class, hook and template variable names below are part of the
+// plugin's published API (themes and add-ons use them), so they keep their names.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+
 class CWG_Background_Task extends WP_Async_Task {
 
 	protected $action = 'cwginstock_trigger_status';
@@ -18,13 +22,17 @@ class CWG_Background_Task extends WP_Async_Task {
 	 * @return array
 	 */
 	protected function prepare_data( $data ) {
-		$product_id = $data[0];
-		$stockstatus = $data[1];
+		$product_id    = $data[0];
+		$stockstatus   = $data[1];
 		$get_post_type = get_post_type( $product_id );
 		if ( 'product' !== $get_post_type ) {
 			throw new Exception( 'We only want async tasks for products' );
 		}
-		return array( 'product_id' => $product_id, 'stock_status' => $stockstatus, 'object' => $data[3] );
+		return array(
+			'product_id' => $product_id,
+			'stock_status' => $stockstatus,
+			'object' => $data[3],
+		);
 	}
 
 	/**

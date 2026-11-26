@@ -1,10 +1,10 @@
 input.cwgstock_phone {
     width: 100%;
-    text-align: center;
+    text-align: center
 }
 
 .iti {
-    width: 100%;
+    width: 100%
 }
 
 .cwginstock-panel-heading h4 {
@@ -17,6 +17,8 @@ input.cwgstock_phone {
     margin-left: auto
 }
 
+.cwginstock-panel-body input[type=email],
+.cwginstock-panel-body input[type=text],
 .form-group {
     margin-bottom: 15px
 }
@@ -28,9 +30,8 @@ input.cwgstock_phone {
     width: 100%;
     height: 100%;
     background-color: #000;
-    filter: alpha(opacity=50);
-    -moz-opacity: .5;
-    -khtml-opacity: .5;
+    -moz-opacity: 0.5;
+    -khtml-opacity: 0.5;
     opacity: .5;
     z-index: 10000
 }
@@ -38,11 +39,7 @@ input.cwgstock_phone {
 .cwgstock_button {
     width: 100%;
     padding-top: 5px;
-    background: skyblue;
-    color: white
+    background: #87ceeb;
+    color: #fff
 }
-
-.cwginstock-panel-body input[type=text],
-.cwginstock-panel-body input[type=email] {
-    margin-bottom: 15px
-}
+.cwgstock_button,.cwg_popup_submit{white-space:normal;overflow-wrap:break-word;word-break:break-word;height:auto;line-height:1.4;text-align:center;cursor:pointer}
